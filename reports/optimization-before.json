@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-03-12T21:45:30.330Z",
+  "snapshot": "before",
+  "counts": {
+    "htmlPages": 35,
+    "cssFiles": 9,
+    "jsFiles": 11,
+    "imageFiles": 3,
+    "videoFiles": 17
+  },
+  "sizeSummary": {
+    "htmlBytes": 555332,
+    "cssBytes": 167156,
+    "jsBytes": 156484,
+    "imageBytes": 418165,
+    "videoBytes": 66103249,
+    "totalPublicBytes": 67408786
+  },
+  "seo": {
+    "pagesWithTitle": 34,
+    "pagesWithDescription": 12,
+    "pagesWithCanonical": 9,
+    "pagesWithH1": 33,
+    "pagesWithSchema": 0,
+    "pagesWithSiteConfig": 9,
+    "hasRobots": true,
+    "hasSitemap": true
+  },
+  "performance": {
+    "totalImg": 46,
+    "lazyImg": 9,
+    "lazyImgCoveragePct": 19.57,
+    "totalVideo": 34,
+    "preloadAutoVideo": 1,
+    "eagerVideoAutoplay": 0,
+    "pagesWithLazyImagesOnly": 2
+  },
+  "backendDelivery": {
+    "hasCompression": false,
+    "hasHsts": false,
+    "hasCsp": false,
+    "hasRateLimit": true,
+    "hasHttpsRedirect": false,
+    "staticCacheConfigured": false
+  }
+}

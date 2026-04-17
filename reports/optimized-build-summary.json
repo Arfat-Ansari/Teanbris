@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-03-12T22:32:31.879Z",
+  "public": {
+    "totalBytes": 67436455,
+    "htmlBytes": 556502,
+    "cssBytes": 168502,
+    "jsBytes": 161544
+  },
+  "public-build": {
+    "totalBytes": 67122666,
+    "htmlBytes": 365837,
+    "cssBytes": 99536,
+    "jsBytes": 107386
+  },
+  "delta": {
+    "totalBytesSaved": 313789,
+    "totalPctSaved": 0.47,
+    "htmlPctSaved": 34.26,
+    "cssPctSaved": 40.93,
+    "jsPctSaved": 33.53
+  }
+}

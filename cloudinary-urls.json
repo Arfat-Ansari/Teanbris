@@ -1,0 +1,14 @@
+{
+  "logo.png": "https://res.cloudinary.com/dvhqib73l/image/upload/v1768940664/Teanbris%20Web/logo.png",
+  "logo.jpg": "https://res.cloudinary.com/dvhqib73l/image/upload/v1768940665/Teanbris%20Web/logo.jpg",
+  "footer-logo.jpg": "https://res.cloudinary.com/dvhqib73l/image/upload/v1768940666/Teanbris%20Web/footer-logo.jpg",
+  "styles.css": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940667/Teanbris%20Web/styles.css",
+  "animations.css": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940668/Teanbris%20Web/animations.css",
+  "chatbot.css": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940669/Teanbris%20Web/chatbot.css",
+  "script.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940670/Teanbris%20Web/script.js",
+  "animations.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940670/Teanbris%20Web/animations.js",
+  "chatbot.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940671/Teanbris%20Web/chatbot.js",
+  "site-config.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940672/Teanbris%20Web/site-config.js",
+  "supabase-auth.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940673/Teanbris%20Web/supabase-auth.js",
+  "user-auth-ui.js": "https://res.cloudinary.com/dvhqib73l/raw/upload/v1768940674/Teanbris%20Web/user-auth-ui.js"
+}

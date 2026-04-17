@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Teanbris Studio</title>
+    <meta name="description" content="Secure internal admin access for Teanbris Studio operations only.">
+    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, admin portal">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/admin">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="admin-form-builder.css">
+    <script src="admin-form-builder.js"></script>
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="admin-base.css">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(188, 216, 255, 0.3) rgba(255, 255, 255, 0.04);
+        }
+
+        *::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: rgba(188, 216, 255, 0.25);
+            border-radius: 999px;
+        }
+
+        /* Admin login extras */
+        .admin-login-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .admin-login-divider::before,
+        .admin-login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .admin-login-divider span {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .admin-google-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 0.85rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .admin-google-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-access-note {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+            margin-top: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .admin-access-note .admin-allowed-email {
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 500;
+        }
+
+        /* Create project form */
+        .create-project-form {
+            max-width: 640px;
+        }
+
+        .create-project-form .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .create-project-form label {
+            display: block;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.4rem;
+            font-weight: 400;
+        }
+
+        .create-project-form input,
+        .create-project-form select,
+        .create-project-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            outline: none;
+        }
+
+        .create-project-form input::placeholder,
+        .create-project-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .create-project-form input:focus,
+        .create-project-form select:focus {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .create-project-form select option {
+            background: #111;
+            color: #fff;
+        }
+
+        .create-project-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            border: none;
+            background: #fff;
+            color: #0a0a0a;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .create-project-btn:hover {
+            background: #e8e8e8;
+            transform: translateY(-2px);
+        }
+
+        .toggle-form-btn {
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            background: rgba(96, 165, 250, 0.08);
+            color: #60a5fa;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-bottom: 1.5rem;
+        }
+
+        .toggle-form-btn:hover {
+            background: rgba(96, 165, 250, 0.15);
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        /* Approve/reject buttons */
+        .action-btn {
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.72rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-weight: 500;
+        }
+
+        .action-btn.approve {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.25);
+        }
+
+        .action-btn.approve:hover {
+            background: rgba(52, 211, 153, 0.25);
+        }
+
+        .action-btn.reject {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .action-btn.reject:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        /* Status badge inline */
+        .inline-badge {
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .inline-badge.pending {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .inline-badge.approved,
+        .inline-badge.completed {
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            color: #34d399;
+        }
+
+        .inline-badge.rejected {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .inline-badge.in-progress,
+        .inline-badge.recording {
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+        }
+
+        .inline-badge.active {
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            color: #34d399;
+        }
+
+        /* Modal */
+        .admin-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-modal-overlay.active {
+            display: flex;
+        }
+
+        .admin-modal {
+            background: #111113;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            width: 90%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .admin-modal h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .admin-modal .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .admin-modal label {
+            display: block;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.35rem;
+        }
+
+        .admin-modal input,
+        .admin-modal select,
+        .admin-modal textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            outline: none;
+        }
+
+        .admin-modal select option {
+            background: #111;
+            color: #fff;
+        }
+
+        .admin-modal-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Project action buttons */
+        .project-actions {
+            display: flex;
+            gap: 0.4rem;
+            margin-left: auto;
+        }
+
+        .project-actions button {
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.72rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: rgba(96, 165, 250, 0.12);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.2) !important;
+        }
+
+        .btn-edit:hover {
+            background: rgba(96, 165, 250, 0.22);
+        }
+
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2) !important;
+        }
+
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.22);
+        }
+
+        /* Form builder */
+        .form-builder-fields {
+            margin-top: 1rem;
+        }
+
+        .fb-field-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 0.85rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .fb-field-card .fb-field-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fb-field-card .fb-field-header .fb-type-badge {
+            font-size: 0.68rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .fb-field-card .fb-remove {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: none;
+            border-radius: 4px;
+            padding: 0.15rem 0.4rem;
+            cursor: pointer;
+            font-size: 0.72rem;
+        }
+
+        .fb-add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(96, 165, 250, 0.08);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.15);
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .fb-add-btn:hover {
+            background: rgba(96, 165, 250, 0.15);
+        }
+
+        .fb-add-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        /* File attachment */
+        .msg-attachment {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(96, 165, 250, 0.06);
+            border: 1px solid rgba(96, 165, 250, 0.12);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+        }
+
+        .msg-attachment a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .msg-attachment a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="admin-body">
+    <!-- Login View -->
+    <div id="admin-login-view" class="admin-login-wrapper">
+        <div class="admin-login-card">
+            <img loading="lazy" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio"
+                style="width:48px;height:48px;border-radius:12px;margin-bottom:1.25rem;">
+            <h2>Admin Panel</h2>
+            <p class="login-subtitle">Sign in to manage everything</p>
+
+            <!-- Google Sign In -->
+            <button class="admin-google-btn" id="admin-google-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                Sign in with Google
+            </button>
+
+            <div class="admin-login-divider"><span>or</span></div>
+
+            <!-- Email / Password Sign In -->
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-email">Email</label>
+                    <input type="email" id="admin-email" placeholder="official@teanbrisstudio.in" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Your password" required>
+                </div>
+                <button type="submit" class="admin-login-btn" id="admin-login-btn">Sign In</button>
+            </form>
+
+            <p class="admin-login-error" id="admin-login-error"></p>
+
+            <p class="admin-access-note">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="vertical-align:middle;margin-right:4px;">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg> Access restricted to<br>
+                <span class="admin-allowed-email">official@teanbrisstudio.in</span>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Dashboard View (hidden until login) -->
+    <div id="admin-dashboard" style="display:none;">
+        <!-- Navigation -->
+        <nav class="admin-nav">
+            <div class="admin-nav-inner">
+                <div class="admin-nav-left">
+                    <img loading="lazy" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio">
+                    <h1>Teanbris Studio</h1>
+                    <span class="admin-badge">Admin</span>
+                </div>
+                <div class="admin-nav-right">
+                    <span id="admin-user-email" style="font-size:0.82rem;color:rgba(255,255,255,0.5);"></span>
+                    <a href="/">← Back to Site</a>
+                    <button id="admin-logout-btn">Sign Out</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Stats -->
+            <div class="admin-stats" id="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="stat-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M18 20V10M12 20V4M6 20v-6" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-total">--</div>
+                    <div class="stat-label">Total Registrations</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-vendors">--</div>
+                    <div class="stat-label">Vendors Registered</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon purple"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-projects">--</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <path d="M20 8v6M23 11h-6" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-participants">--</div>
+                    <div class="stat-label">Total Participants</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon" style="background:rgba(244,114,182,0.12);color:#f472b6;"><svg width="16"
+                            height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="23" />
+                            <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-speakers">--</div>
+                    <div class="stat-label">Total Speakers</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-icon" style="background:rgba(52,211,153,0.12);color:#34d399;"><svg width="16"
+                            height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg></div>
+                    <div class="stat-value" id="stat-contacts">--</div>
+                    <div class="stat-label">Contact Submissions</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs" style="overflow-x:auto;">
+                <button class="admin-tab active" data-panel="manage-projects">Manage Projects</button>
+                <button class="admin-tab" data-panel="participants">Participants</button>
+                <button class="admin-tab" data-panel="work-tracking">Work Tracking</button>
+                <button class="admin-tab" data-panel="messages">Messages</button>
+                <button class="admin-tab" data-panel="registrations">Registrations</button>
+                <button class="admin-tab" data-panel="contacts">Contacts</button>
+                <button class="admin-tab" data-panel="signins">Sign-in Logs</button>
+                <button class="admin-tab" data-panel="system-health" style="color:#f472b6;">⚡ System Health</button>
+            </div>
+
+            <!-- ======================== MANAGE PROJECTS ======================== -->
+            <div class="admin-panel-section active" id="panel-manage-projects">
+                <button class="toggle-form-btn" id="toggle-create-form">+ Create New Project</button>
+
+                <div id="create-project-wrapper" style="display:none;margin-bottom:2rem;">
+                    <div class="admin-reg-card" style="padding:2rem;">
+                        <h3
+                            style="font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;">
+                            Create New Project</h3>
+                        <form class="create-project-form" id="create-project-form">
+                            <div class="form-group">
+                                <label>Project Name *</label>
+                                <input type="text" id="cp-name" required
+                                    placeholder="e.g. Indian Language Speaker Recording">
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                                <div class="form-group">
+                                    <label>Work Type *</label>
+                                    <select id="cp-work-type" required onchange="
+                                            document.getElementById('cp-work-type-custom').style.display = this.value === 'Other' ? 'block' : 'none';
+                                            var langGroup = document.getElementById('cp-languages-group');
+                                            var needsLang = ['Recording','Annotation','Translation','Transcription'].includes(this.value);
+                                            langGroup.style.display = needsLang ? 'block' : 'none';
+                                            if (!needsLang) document.getElementById('cp-languages').removeAttribute('required');
+                                            else document.getElementById('cp-languages').setAttribute('required','');
+                                        ">
+                                        <option value="Recording">Voice Recording</option>
+                                        <option value="Annotation">Audio Annotation</option>
+                                        <option value="Translation">Translation</option>
+                                        <option value="Transcription">Transcription</option>
+                                        <option value="Image Collection">Image Collection</option>
+                                        <option value="Object Collection">Object Collection</option>
+                                        <option value="Data Entry">Data Entry</option>
+                                        <option value="Survey">Survey</option>
+                                        <option value="Other">Other (Custom)</option>
+                                    </select>
+                                    <input type="text" id="cp-work-type-custom" placeholder="Enter custom work type"
+                                        style="display:none;margin-top:0.5rem;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Status *</label>
+                                    <select id="cp-status" required>
+                                        <option value="active">Active</option>
+                                        <option value="upcoming">Upcoming</option>
+                                        <option value="completed">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                                <div class="form-group">
+                                    <label>Rate</label>
+                                    <input type="text" id="cp-rate" placeholder="e.g. 1000/hour">
+                                </div>
+                                <div class="form-group">
+                                    <label>Team Size Needed</label>
+                                    <input type="text" id="cp-team-size" placeholder="e.g. 50 Speakers">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label style="display:flex;align-items:center;gap:0.5rem;">Deadline
+                                    <label
+                                        style="font-size:0.78rem;color:rgba(255,255,255,0.4);font-weight:400;display:flex;align-items:center;gap:0.35rem;cursor:pointer;">
+                                        <input type="checkbox" id="cp-no-deadline"
+                                            onchange="document.getElementById('cp-deadline').disabled = this.checked; if(this.checked) document.getElementById('cp-deadline').value='';">
+                                        No deadline
+                                    </label>
+                                </label>
+                                <input type="text" id="cp-deadline" placeholder="e.g. 20 March 2026">
+                            </div>
+                            <div class="form-group" id="cp-languages-group">
+                                <label>Languages (comma separated) *</label>
+                                <input type="text" id="cp-languages" required
+                                    placeholder="Tamil, Telugu, Bengali, Hindi">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="cp-description" rows="3" placeholder="Project description..."
+                                    style="resize:vertical;"></textarea>
+                            </div>
+
+                            <!-- Google Forms-style Form Builder -->
+                            <div class="fb-container" id="cp-form-builder"></div>
+
+                    </div>
+
+                    <div style="display:flex;gap:0.5rem;margin-top:1.25rem;">
+                        <button type="submit" class="create-project-btn" id="cp-submit-btn">Create
+                            Project</button>
+                        <button type="button" class="toggle-form-btn" id="cancel-create"
+                            style="margin:0;">Cancel</button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Project Modal -->
+            <div class="admin-modal-overlay" id="edit-project-overlay">
+                <div class="admin-modal">
+                    <h3 id="edit-modal-title">Edit Project</h3>
+                    <form id="edit-project-form" class="create-project-form">
+                        <input type="hidden" id="ep-id">
+                        <div class="form-group">
+                            <label>Project Name *</label>
+                            <input type="text" id="ep-name" required>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                            <div class="form-group">
+                                <label>Work Type *</label>
+                                <select id="ep-work-type" required onchange="
+                                    document.getElementById('ep-work-type-custom').style.display = this.value === 'Other' ? 'block' : 'none';
+                                    var langGroup = document.getElementById('ep-languages-group');
+                                    var needsLang = ['Recording','Annotation','Translation','Transcription'].includes(this.value);
+                                    langGroup.style.display = needsLang ? 'block' : 'none';
+                                    if (!needsLang) document.getElementById('ep-languages').removeAttribute('required');
+                                    else document.getElementById('ep-languages').setAttribute('required','');
+                                ">
+                                    <option value="">-- Select Type --</option>
+                                    <option value="Recording">Voice Recording</option>
+                                    <option value="Annotation">Audio Annotation</option>
+                                    <option value="Translation">Translation</option>
+                                    <option value="Transcription">Transcription</option>
+                                    <option value="Image Collection">Image Collection</option>
+                                    <option value="Object Collection">Object Collection</option>
+                                    <option value="Data Entry">Data Entry</option>
+                                    <option value="Survey">Survey</option>
+                                    <option value="Other">Other (Custom)</option>
+                                </select>
+                                <input type="text" id="ep-work-type-custom" placeholder="Enter custom work type"
+                                    style="display:none; margin-top:0.5rem;">
+                            </div>
+                            <div class="form-group">
+                                <label>Status *</label>
+                                <select id="ep-status" required>
+                                    <option value="active">Active</option>
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="paused">Paused</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                            <div class="form-group">
+                                <label>Rate</label>
+                                <input type="text" id="ep-rate">
+                            </div>
+                            <div class="form-group">
+                                <label>Team Size</label>
+                                <input type="text" id="ep-team-size">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Deadline</label>
+                            <input type="text" id="ep-deadline">
+                        </div>
+                        <div class="form-group" id="ep-languages-group">
+                            <label>Languages (comma separated)</label>
+                            <input type="text" id="ep-languages">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="ep-description" rows="3" style="resize:vertical;"></textarea>
+                        </div>
+
+                        <!-- Google Forms-style Form Builder -->
+                        <div class="fb-container" id="ep-form-builder"></div>
+
+
+                        <div class="admin-modal-actions">
+                            <button type="submit" class="create-project-btn" id="ep-submit-btn">Save
+                                Changes</button>
+                            <button type="button" class="toggle-form-btn" style="margin:0;"
+                                onclick="closeEditModal()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Confirm Modal -->
+            <div class="admin-modal-overlay" id="delete-project-overlay">
+                <div class="admin-modal" style="max-width:420px;text-align:center;">
+                    <h3>Delete Project</h3>
+                    <p style="color:rgba(255,255,255,0.5);font-size:0.88rem;margin-bottom:1rem;">Are you sure you
+                        want to delete <strong id="delete-project-name" style="color:#f87171;"></strong>? This
+                        action cannot be undone.</p>
+                    <div class="admin-modal-actions" style="justify-content:center;">
+                        <button class="action-btn reject" id="confirm-delete-btn"
+                            style="padding:0.6rem 1.5rem;font-size:0.85rem;">Delete</button>
+                        <button class="action-btn"
+                            style="padding:0.6rem 1.5rem;font-size:0.85rem;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.08);"
+                            onclick="closeDeleteModal()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-projects-list">
+                <div class="admin-skeleton"></div>
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== PARTICIPANTS ======================== -->
+        <div class="admin-panel-section" id="panel-participants">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="participant-search" type="text"
+                    placeholder="Search participants by name, company, language...">
+                <select class="admin-filter-select" id="participant-project-filter">
+                    <option value="all">All Projects</option>
+                </select>
+                <button class="admin-refresh-btn" id="refresh-participants">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Per-project speaker stats -->
+            <div id="project-speaker-stats" style="margin-bottom:1.5rem;"></div>
+
+            <div id="participants-table-container">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== WORK TRACKING ======================== -->
+        <div class="admin-panel-section" id="panel-work-tracking">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="work-search" type="text"
+                    placeholder="Search by vendor, project, type...">
+                <button class="admin-refresh-btn" id="refresh-work">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+            <div id="work-table-container">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== REGISTRATIONS ======================== -->
+        <div class="admin-panel-section" id="panel-registrations">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="reg-search" type="text" placeholder="Search by name, email, project...">
+                <select class="admin-filter-select" id="reg-filter">
+                    <option value="all">All Types</option>
+                    <option value="individual">Individual</option>
+                    <option value="vendor">Vendor / Company</option>
+                </select>
+                <button class="admin-refresh-btn" id="refresh-registrations">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+            <div class="admin-card-grid" id="registrations-list">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== CONTACTS ======================== -->
+        <div class="admin-panel-section" id="panel-contacts">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="contact-search" type="text" placeholder="Search contacts...">
+                <button class="admin-refresh-btn" id="refresh-contacts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+            <div class="admin-card-grid" id="contacts-list">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== SIGN-INS ======================== -->
+        <div class="admin-panel-section" id="panel-signins">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="signin-search" type="text" placeholder="Search sign-in logs...">
+                <button class="admin-refresh-btn" id="refresh-signins">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+            <div id="signins-list">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== MESSAGES ======================== -->
+        <div class="admin-panel-section" id="panel-messages">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="message-search" type="text"
+                    placeholder="Search messages by name, email, subject...">
+                <button class="admin-refresh-btn" id="refresh-messages">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+            <div id="messages-container">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
+        <!-- ======================== SYSTEM HEALTH ======================== -->
+        <div class="admin-panel-section" id="panel-system-health">
+            <div class="admin-toolbar">
+                <input class="admin-search" id="health-search" type="text" placeholder="Search health logs by type, page, severity...">
+                <select class="admin-filter-select" id="health-severity-filter">
+                    <option value="all">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="warning">Warning</option>
+                    <option value="info">Info</option>
+                </select>
+                <button class="admin-refresh-btn" id="refresh-health">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6" />
+                        <path d="M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Health Summary Cards -->
+            <div id="health-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;margin-bottom:1.5rem;"></div>
+
+            <!-- ======================== AI MONITOR DASHBOARD ======================== -->
+            <div style="margin-bottom:1.5rem;padding:1.5rem;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(59,130,246,0.06));border:1px solid rgba(139,92,246,0.2);border-radius:14px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;">
+                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                        <span style="font-size:1.4rem;">🤖</span>
+                        <h3 style="font-size:1.1rem;font-weight:600;color:#c4b5fd;margin:0;">Gemma 4 AI Monitor</h3>
+                        <span id="ai-status-badge" style="font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:999px;background:rgba(52,211,153,0.12);color:#34d399;border:1px solid rgba(52,211,153,0.2);text-transform:uppercase;letter-spacing:0.05em;">Active</span>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <button id="btn-ai-analyze-logs" onclick="runAIAnalyzeLogs()" style="padding:0.45rem 0.9rem;border-radius:8px;border:1px solid rgba(139,92,246,0.3);background:rgba(139,92,246,0.12);color:#c4b5fd;font-size:0.78rem;cursor:pointer;font-weight:500;transition:all 0.2s;">
+                            🧠 Analyze Logs
+                        </button>
+                        <button id="btn-ai-site-check" onclick="runAISiteCheck()" style="padding:0.45rem 0.9rem;border-radius:8px;border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.12);color:#93c5fd;font-size:0.78rem;cursor:pointer;font-weight:500;transition:all 0.2s;">
+                            🌐 Full Site Scan
+                        </button>
+                        <button id="btn-ai-refresh" onclick="loadAIReports()" style="padding:0.45rem 0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);font-size:0.78rem;cursor:pointer;font-weight:500;">
+                            ↻ Refresh Reports
+                        </button>
+                    </div>
+                </div>
+                <p style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin:0 0 1rem 0;">AI-powered monitoring via Google Gemma 4 31B (NVIDIA Cloud). Scheduled checks every hour · Real-time user issue detection · On-demand analysis.</p>
+                
+                <!-- AI Reports Container -->
+                <div id="ai-reports-container" style="max-height:500px;overflow-y:auto;">
+                    <div style="text-align:center;padding:1.5rem;color:rgba(255,255,255,0.3);font-size:0.85rem;">
+                        Loading AI reports...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Logs List -->
+            <div id="health-logs-list">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // ============================================
+        // Admin Panel — Firebase Integration
+        // ONLY official@teanbrisstudio.in can access
+        // ============================================
+        import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import {
+            getAuth, signInWithEmailAndPassword, signInWithPopup,
+            GoogleAuthProvider, onAuthStateChanged, signOut
+        } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+        import {
+            getFirestore, collection, getDocs, getDoc, doc, query, orderBy, limit,
+            onSnapshot, addDoc, updateDoc, deleteDoc, serverTimestamp, where
+        } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+        // ============================================
+        // Config
+        // ============================================
+        const ADMIN_EMAILS = ['official@teanbrisstudio.in'];
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
+            authDomain: "teanbris-studio.firebaseapp.com",
+            projectId: "teanbris-studio",
+            storageBucket: "teanbris-studio.firebasestorage.app",
+            messagingSenderId: "767155722425",
+            appId: "1:767155722425:web:30b4173fd549c3c0326368",
+            measurementId: "G-RTW93ZC0S1"
+        };
+
+        let app;
+        const existingApps = getApps();
+        app = existingApps.length > 0 ? existingApps[0] : initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // State
+        let allRegistrations = [];
+        let allSignins = [];
+        let allContacts = [];
+        let allProjects = [];
+        let allParticipants = [];
+        let allSubmissions = [];
+        let allMessages = [];
+        let allHealthLogs = [];
+
+        // ============================================
+        // Elements
+        // ============================================
+        const loginView = document.getElementById('admin-login-view');
+        const dashboard = document.getElementById('admin-dashboard');
+        const loginForm = document.getElementById('admin-login-form');
+        const loginError = document.getElementById('admin-login-error');
+        const logoutBtn = document.getElementById('admin-logout-btn');
+        const googleBtn = document.getElementById('admin-google-btn');
+        const userEmailEl = document.getElementById('admin-user-email');
+
+        // ============================================
+        // Auth
+        // ============================================
+        function isAllowedAdmin(email) {
+            return email && ADMIN_EMAILS.some(ae => ae.toLowerCase() === email.toLowerCase());
+        }
+
+        function showError(msg) {
+            loginError.textContent = msg;
+            loginError.style.display = 'block';
+        }
+
+        function hideError() { loginError.style.display = 'none'; }
+
+        // Log sign-in to Firestore
+        async function logSignIn(email, method, page) {
+            try {
+                await addDoc(collection(db, 'signin-logs'), {
+                    email: email || 'unknown',
+                    method: method || 'unknown',
+                    page: page || window.location.pathname,
+                    timestamp: serverTimestamp(),
+                    userAgent: navigator.userAgent.slice(0, 200)
+                });
+            } catch (e) {
+                console.warn('Failed to log sign-in:', e.message);
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && isAllowedAdmin(user.email)) {
+                loginView.style.display = 'none';
+                dashboard.style.display = 'block';
+                userEmailEl.textContent = user.email || 'Admin';
+                loadAllData();
+            } else if (user) {
+                // Not admin but logged in, sign out
+                await signOut(auth);
+                loginView.style.display = 'flex';
+                dashboard.style.display = 'none';
+            } else {
+                loginView.style.display = 'flex';
+                dashboard.style.display = 'none';
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const btn = document.getElementById('admin-login-btn');
+
+            
+            // ── LOCAL DEV BYPASS (remove before production) ──
+            const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+            if (isLocal && password === "admin123") {
+                loginView.style.display = "none";
+                dashboard.style.display = "block";
+                userEmailEl.textContent = "DEV MODE (local)";
+                loadAllData();
+                return;
+            }
+            // ── END DEV BYPASS ──
+
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+
+            try {
+                const result = await signInWithEmailAndPassword(auth, email, password);
+                if (!isAllowedAdmin(result.user.email)) {
+                    showError(`Access denied. Only authorized admin emails can access this panel.`);
+                    await signOut(auth);
+                } else {
+                    loginView.style.display = 'none';
+                    dashboard.style.display = 'block';
+                    userEmailEl.textContent = result.user.email;
+                    logSignIn(result.user.email, 'email-password', '/admin');
+                    loadAllData();
+                }
+            } catch (error) {
+                showError(getErrorMsg(error.code));
+            } finally {
+                btn.textContent = 'Sign In';
+                btn.disabled = false;
+            }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+            hideError();
+            googleBtn.disabled = true;
+            googleBtn.style.opacity = '0.6';
+            try {
+                googleProvider.setCustomParameters({ login_hint: ADMIN_EMAILS[0] });
+                const result = await signInWithPopup(auth, googleProvider);
+                if (!isAllowedAdmin(result.user.email)) {
+                    showError(`Access denied. Only authorized admin emails can access this panel.`);
+                } else {
+                    logSignIn(result.user.email, 'google', '/admin');
+                }
+            } catch (error) {
+                if (error.code !== 'auth/popup-closed-by-user') showError(getErrorMsg(error.code));
+            } finally {
+                googleBtn.disabled = false;
+                googleBtn.style.opacity = '1';
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => signOut(auth));
+
+        function getErrorMsg(code) {
+            const msgs = {
+                'auth/invalid-credential': 'Invalid email or password.',
+                'auth/wrong-password': 'Incorrect password.',
+                'auth/user-not-found': 'No account found.',
+                'auth/too-many-requests': 'Too many attempts. Try again later.',
+                'auth/invalid-email': 'Invalid email address.',
+                'auth/network-request-failed': 'Network error.',
+                'auth/popup-blocked': 'Popup blocked.'
+            };
+            return msgs[code] || `Error: ${code}`;
+        }
+
+        // ============================================
+        // Load All Data
+        // ============================================
+        async function loadAllData() {
+            try {
+                const [regs, users, signins, contacts, projects, participants, submissions, messages, healthLogs] = await Promise.all([
+                    fetchCollection('registrations', 'registeredAt'),
+                    fetchCollection('users', 'createdAt'),
+                    fetchCollection('signin-logs', 'timestamp'),
+                    fetchCollection('contact-submissions', 'submittedAt'),
+                    fetchCollection('projects', 'createdAt'),
+                    fetchCollection('project-participants', 'joinedAt'),
+                    fetchCollection('work-submissions', 'submittedAt'),
+                    fetchCollection('messages', 'sentAt'),
+                    fetchCollection('system-health-logs', 'timestamp')
+                ]);
+
+                // Merge old registrations and new user profiles
+                const mergedUsers = [...regs, ...users.map(u => ({
+                    ...u,
+                    registeredAt: u.createdAt,
+                    projectName: 'Vendor Registration'
+                }))];
+
+                allRegistrations = mergedUsers.sort((a, b) => {
+                    const tA = (a.registeredAt?.toMillis ? a.registeredAt.toMillis() : new Date(a.registeredAt || 0).getTime());
+                    const tB = (b.registeredAt?.toMillis ? b.registeredAt.toMillis() : new Date(b.registeredAt || 0).getTime());
+                    return tB - tA;
+                });
+
+                allSignins = signins;
+                allContacts = contacts;
+                allProjects = projects;
+                allParticipants = participants;
+                allSubmissions = submissions;
+                allMessages = messages;
+                allHealthLogs = healthLogs;
+
+                updateStats();
+                renderAllPanels();
+                populateProjectFilter();
+            } catch (err) {
+                console.error('Load all data error:', err);
+            }
+        }
+
+        async function fetchCollection(name, orderField) {
+            try {
+                const q = query(collection(db, name), orderBy(orderField, 'desc'), limit(500));
+                const snap = await getDocs(q);
+                return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (err) {
+                console.warn(`Ordered query failed for ${name}, falling back to unordered.`, err.message);
+                try {
+                    const snap = await getDocs(collection(db, name));
+                    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    docs.sort((a, b) => {
+                        const tA = (a[orderField]?.toMillis ? a[orderField].toMillis() : new Date(a[orderField] || 0).getTime());
+                        const tB = (b[orderField]?.toMillis ? b[orderField].toMillis() : new Date(b[orderField] || 0).getTime());
+                        return tB - tA;
+                    });
+                    return docs;
+                } catch (fallbackErr) {
+                    console.error(`Fallback failed for ${name}:`, fallbackErr);
+                    return [];
+                }
+            }
+        }
+
+        // ============================================
+        // Stats
+        // ============================================
+        function updateStats() {
+            document.getElementById('stat-total').textContent = allRegistrations.length;
+            document.getElementById('stat-vendors').textContent =
+                allRegistrations.filter(r => r.type === 'vendor' || r.type === 'company').length;
+            document.getElementById('stat-projects').textContent =
+                allProjects.filter(p => (p.status || '').toLowerCase() === 'active').length;
+            document.getElementById('stat-participants').textContent = allParticipants.length;
+            document.getElementById('stat-contacts').textContent = allContacts.length;
+
+            // Total speakers
+            let totalSpeakers = 0;
+            allParticipants.forEach(p => { totalSpeakers += (p.totalSpeakers || 0); });
+            document.getElementById('stat-speakers').textContent = totalSpeakers;
+        }
+
+        function renderAllPanels() {
+            renderProjects();
+            renderParticipants();
+            renderWorkTracking();
+            renderMessages();
+            renderRegistrations();
+            renderContacts();
+            renderSignins();
+            renderHealthLogs();
+        }
+
+        // ============================================
+        // MANAGE PROJECTS
+        // ============================================
+        const toggleCreateBtn = document.getElementById('toggle-create-form');
+        const createWrapper = document.getElementById('create-project-wrapper');
+        const cancelCreateBtn = document.getElementById('cancel-create');
+
+        toggleCreateBtn.addEventListener('click', () => {
+            createWrapper.style.display = createWrapper.style.display === 'none' ? 'block' : 'none';
+        });
+        cancelCreateBtn.addEventListener('click', () => { createWrapper.style.display = 'none'; });
+
+        document.getElementById('create-project-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('cp-submit-btn');
+            btn.textContent = 'Creating...';
+            btn.disabled = true;
+
+            try {
+                let workType = document.getElementById('cp-work-type').value;
+                if (workType === 'Other') {
+                    const customType = document.getElementById('cp-work-type-custom').value.trim();
+                    if (customType) workType = customType;
+                }
+
+                const data = {
+                    name: document.getElementById('cp-name').value.trim(),
+                    workType: workType,
+                    status: document.getElementById('cp-status').value,
+                    rate: document.getElementById('cp-rate').value.trim(),
+                    teamSize: document.getElementById('cp-team-size').value.trim(),
+                    deadline: document.getElementById('cp-no-deadline')?.checked ? '' : document.getElementById('cp-deadline').value.trim(),
+                    languages: document.getElementById('cp-languages').value.split(',').map(l => l.trim()).filter(Boolean),
+                    description: document.getElementById('cp-description').value.trim(),
+                    customFields: cpFormBuilder.getFields()
+                };
+
+                await addDoc(collection(db, 'projects'), {
+                    ...data,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+
+                document.getElementById('create-project-form').reset();
+                cpFormBuilder.setFields([]);
+                cpFormBuilder.render();
+                createWrapper.style.display = 'none';
+                await loadAllData();
+            } catch (err) {
+                console.error('Create project error:', err);
+                alert('Error creating project: ' + err.message);
+            } finally {
+                btn.textContent = 'Create Project';
+                btn.disabled = false;
+            }
+        });
+
+        function renderProjects() {
+            const container = document.getElementById('admin-projects-list');
+
+            if (allProjects.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No projects yet</h3><p>Create your first project above</p></div>`;
+                return;
+            }
+
+            container.innerHTML = allProjects.map(p => {
+                const participantCount = allParticipants.filter(pp => pp.projectId === p.id).length;
+                const customFieldCount = (p.customFields || []).length;
+                return `
+                    <div class="admin-reg-card" style="margin-bottom:0.75rem;">
+                        <div class="card-header" style="display:flex;align-items:center;gap:0.5rem;">
+                            <h3 class="card-title" style="flex:1;">${escapeHtml(p.name)}</h3>
+                            <span class="inline-badge ${(p.status || 'active').toLowerCase()}">${escapeHtml(p.status || 'active')}</span>
+                            <div class="project-actions">
+                                <button class="btn-edit" onclick="openEditModal('${p.id}')">Edit</button>
+                                <button class="btn-delete" onclick="openDeleteModal('${p.id}','${escapeHtml(p.name).replace(/'/g, "\\'")}')">
+                                    Delete</button>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Work Type</span>
+                                <span class="detail-value">${escapeHtml(p.workType || '--')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Rate</span>
+                                <span class="detail-value">${escapeHtml(p.rate || '--')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Team Size</span>
+                                <span class="detail-value">${escapeHtml(p.teamSize || '--')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Deadline</span>
+                                <span class="detail-value">${escapeHtml(p.deadline || 'No deadline')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Participants</span>
+                                <span class="detail-value" style="color:#60a5fa;font-weight:600;">${participantCount}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Languages</span>
+                                <span class="detail-value">${(p.languages || []).join(', ') || '--'}</span>
+                            </div>
+                            ${customFieldCount > 0 ? `
+                            <div class="detail-item">
+                                <span class="detail-label">Custom Fields</span>
+                                <span class="detail-value" style="color:#a78bfa;">${customFieldCount} fields</span>
+                            </div>` : ''}
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-time">${formatTimestamp(p.createdAt)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================
+        // PARTICIPANTS
+        // ============================================
+        function populateProjectFilter() {
+            const select = document.getElementById('participant-project-filter');
+            select.innerHTML = '<option value="all">All Projects</option>';
+            allProjects.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderParticipants() {
+            const container = document.getElementById('participants-table-container');
+            const statsContainer = document.getElementById('project-speaker-stats');
+            const searchTerm = (document.getElementById('participant-search').value || '').toLowerCase();
+            const projectFilter = document.getElementById('participant-project-filter').value;
+
+            let filtered = allParticipants;
+            if (projectFilter !== 'all') {
+                filtered = filtered.filter(p => p.projectId === projectFilter);
+            }
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    return [p.name, p.email, p.company].filter(Boolean).join(' ').toLowerCase().includes(searchTerm);
+                });
+            }
+
+            // Per-project speaker stats
+            const projectStats = {};
+            allParticipants.forEach(p => {
+                if (!projectStats[p.projectId]) {
+                    const proj = allProjects.find(pr => pr.id === p.projectId);
+                    projectStats[p.projectId] = { name: proj?.name || p.projectId, count: 0, langCounts: {} };
+                }
+                projectStats[p.projectId].count++;
+                if (p.languageData) {
+                    Object.entries(p.languageData).forEach(([lang, data]) => {
+                        if (!data.na && data.speakers > 0) {
+                            projectStats[p.projectId].langCounts[lang] =
+                                (projectStats[p.projectId].langCounts[lang] || 0) + data.speakers;
+                        }
+                    });
+                }
+            });
+
+            if (Object.keys(projectStats).length > 0) {
+                statsContainer.innerHTML = Object.entries(projectStats).map(([id, stat]) => {
+                    const langHtml = Object.entries(stat.langCounts)
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([lang, count]) => `<span style="font-size:0.78rem;padding:0.2rem 0.55rem;border-radius:6px;background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.15);color:#60a5fa;margin-right:0.35rem;margin-bottom:0.35rem;display:inline-block;">${escapeHtml(lang)}: ${count}</span>`)
+                        .join('');
+
+                    return `
+                        <div class="admin-reg-card" style="margin-bottom:0.75rem;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                                <h3 style="font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;">${escapeHtml(stat.name)}</h3>
+                                <span style="font-size:0.85rem;color:rgba(255,255,255,0.5);">Participants: <strong style="color:#fff;">${stat.count}</strong></span>
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.25rem;">${langHtml || '<span style="color:rgba(255,255,255,0.3);font-size:0.82rem;">No language data</span>'}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                statsContainer.innerHTML = '';
+            }
+
+            // Participant table
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No participants found</h3><p>Participants will appear when vendors join projects</p></div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="admin-signin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Email</th>
+                            <th>Project</th>
+                            <th>Languages</th>
+                            <th>Speakers</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(p => {
+                const project = allProjects.find(pr => pr.id === p.projectId);
+                const langSummary = [];
+                if (p.languageData) {
+                    Object.entries(p.languageData).forEach(([lang, data]) => {
+                        if (!data.na && data.speakers > 0) langSummary.push(`${lang}: ${data.speakers}`);
+                    });
+                }
+                const pStatus = (p.status || 'pending').toLowerCase();
+                const actionHtml = pStatus === 'approved'
+                    ? '<span style="color:#34d399;font-size:0.78rem;font-weight:500;">✓ Approved</span>'
+                    : pStatus === 'rejected'
+                    ? '<span style="color:#f87171;font-size:0.78rem;font-weight:500;">✗ Rejected</span> <button class="action-btn approve" style="margin-left:0.3rem;" onclick="updateParticipantStatusFn(\''+p.id+'\', \'approved\')">Approve</button>'
+                    : '<button class="action-btn approve" onclick="updateParticipantStatusFn(\''+p.id+'\', \'approved\')">✓ Approve</button> <button class="action-btn reject" onclick="updateParticipantStatusFn(\''+p.id+'\', \'rejected\')">✗ Reject</button>';
+
+                return `
+                                <tr>
+                                    <td style="font-weight:500;color:#fff;">${escapeHtml(p.name || '—')}</td>
+                                    <td>${escapeHtml(p.company || '—')}</td>
+                                    <td>${escapeHtml(p.email || '—')}</td>
+                                    <td>${escapeHtml(project?.name || p.projectId)}</td>
+                                    <td style="font-size:0.78rem;">${langSummary.join(', ') || '—'}</td>
+                                    <td style="font-weight:600;color:#60a5fa;">${p.totalSpeakers || '—'}</td>
+                                    <td><span class="inline-badge ${pStatus}">${escapeHtml(p.status || 'pending')}</span></td>
+                                    <td>${actionHtml}</td>
+                                </tr>
+                            `;
+            }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        window.updateParticipantStatusFn = async (docId, status) => {
+            try {
+                await updateDoc(doc(db, 'project-participants', docId), {
+                    status, updatedAt: serverTimestamp()
+                });
+                const idx = allParticipants.findIndex(p => p.id === docId);
+                if (idx >= 0) allParticipants[idx].status = status;
+                renderParticipants();
+            } catch (err) {
+                console.error('Update participant error:', err);
+                alert('Error: ' + err.message);
+            }
+        };
+
+        // ============================================
+        // WORK TRACKING
+        // ============================================
+        function renderWorkTracking() {
+            const container = document.getElementById('work-table-container');
+            const searchTerm = (document.getElementById('work-search').value || '').toLowerCase();
+
+            let filtered = allSubmissions;
+            if (searchTerm) {
+                filtered = filtered.filter(s => {
+                    return [s.userName, s.userEmail, s.workType, s.language, s.status]
+                        .filter(Boolean).join(' ').toLowerCase().includes(searchTerm);
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No work submissions yet</h3><p>Vendor submissions will appear here</p></div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="admin-signin-table">
+                    <thead>
+                        <tr>
+                            <th>Vendor</th>
+                            <th>Project</th>
+                            <th>Work Type</th>
+                            <th>Language</th>
+                            <th>Quantity</th>
+                            <th>Link</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(s => {
+                const project = allProjects.find(p => p.id === s.projectId);
+                return `
+                                <tr>
+                                    <td style="font-weight:500;color:#fff;">${escapeHtml(s.userName || s.userEmail || '—')}</td>
+                                    <td>${escapeHtml(project?.name || s.projectId || '—')}</td>
+                                    <td>${escapeHtml(s.workType || '—')}</td>
+                                    <td>${escapeHtml(s.language || '—')}</td>
+                                    <td>${escapeHtml(s.quantity || '—')}</td>
+                                    <td>${s.link ? `<a href="${escapeHtml(s.link)}" target="_blank" style="color:#60a5fa;">View</a>` : '—'}</td>
+                                    <td><span class="inline-badge ${(s.status || 'pending').toLowerCase()}">${escapeHtml(s.status || 'pending')}</span></td>
+                                    <td>${formatTimestamp(s.submittedAt)}</td>
+                                    <td>
+                                        <button class="action-btn approve" onclick="updateWorkStatusFn('${s.id}', 'approved')">✓</button>
+                                        <button class="action-btn reject" onclick="updateWorkStatusFn('${s.id}', 'rejected')">✗</button>
+                                    </td>
+                                </tr>
+                            `;
+            }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        window.updateWorkStatusFn = async (docId, status) => {
+            try {
+                await updateDoc(doc(db, 'work-submissions', docId), {
+                    status, reviewedAt: serverTimestamp()
+                });
+                const idx = allSubmissions.findIndex(s => s.id === docId);
+                if (idx >= 0) allSubmissions[idx].status = status;
+                renderWorkTracking();
+            } catch (err) {
+                console.error('Update work status error:', err);
+                alert('Error: ' + err.message);
+            }
+        };
+
+        // ============================================
+        // REGISTRATIONS (legacy)
+        // ============================================
+        function renderRegistrations() {
+            const container = document.getElementById('registrations-list');
+            const searchTerm = (document.getElementById('reg-search').value || '').toLowerCase();
+            const filterType = document.getElementById('reg-filter').value;
+
+            let filtered = allRegistrations;
+            if (filterType !== 'all') {
+                filtered = filtered.filter(r => r.type === filterType || (filterType === 'vendor' && r.type === 'company'));
+            }
+            if (searchTerm) {
+                filtered = filtered.filter(r => {
+                    return [r.projectName, r.name, r.email, r.phone, r.companyName, r.type]
+                        .filter(Boolean).join(' ').toLowerCase().includes(searchTerm);
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No registrations found</h3><p>Registrations will appear here</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(reg => {
+                const isVendor = reg.type === 'vendor' || reg.type === 'company';
+                const time = formatTimestamp(reg.registeredAt);
+                const displayName = isVendor ? (reg.companyName || reg.name || 'Unnamed') : (reg.name || 'Unnamed');
+
+                return `
+                    <div class="admin-reg-card type-${reg.type}">
+                        <div class="card-header">
+                            <h3 class="card-title">${escapeHtml(displayName)}</h3>
+                            <span class="card-type-badge badge-${reg.type}">
+                                ${isVendor ? 'Vendor' : 'Individual'}
+                            </span>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">${escapeHtml(reg.email || '—')}</span></div>
+                            <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value">${escapeHtml(reg.phone || '—')}</span></div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-time">${time}</span>
+                            <span class="card-status">${reg.status || 'new'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================
+        // CONTACTS
+        // ============================================
+        function renderContacts() {
+            const container = document.getElementById('contacts-list');
+            const searchTerm = (document.getElementById('contact-search').value || '').toLowerCase();
+
+            let filtered = allContacts;
+            if (searchTerm) {
+                filtered = filtered.filter(c => [c.name, c.email, c.phone, c.service, c.message].filter(Boolean).join(' ').toLowerCase().includes(searchTerm));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No contact submissions</h3><p>Contact form submissions will appear here</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => {
+                const statusClass = (c.status || 'new') === 'new' ? 'pending' : (c.status || 'new').toLowerCase();
+                const statusBadge = c.status === 'replied' ? 'approved' : statusClass;
+                return `
+                <div class="admin-reg-card" style="border-left:3px solid #f472b6;">
+                    <div class="card-header">
+                        <h3 class="card-title">${escapeHtml(c.name || 'Unknown')}</h3>
+                        <span class="inline-badge ${statusBadge}">${escapeHtml(c.status || 'new')}</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value"><a href="mailto:${escapeHtml(c.email || '')}" style="color:#60a5fa;text-decoration:none;">${escapeHtml(c.email || '—')}</a></span></div>
+                        ${c.phone ? `<div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value"><a href="tel:${escapeHtml(c.phone)}" style="color:#60a5fa;text-decoration:none;">${escapeHtml(c.phone)}</a></span></div>` : ''}
+                        <div class="detail-item"><span class="detail-label">Service</span><span class="detail-value">${escapeHtml(c.service || 'General')}</span></div>
+                        <div class="detail-item" style="grid-column:1/-1;"><span class="detail-label">Message</span><span class="detail-value" style="white-space:pre-wrap;">${escapeHtml(c.message || '—')}</span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-time">${formatTimestamp(c.submittedAt || c.createdAt)}</span>
+                        ${c.status !== 'reviewed' ? `<button class="action-btn approve" style="padding:0.25rem 0.6rem;font-size:0.72rem;" onclick="markContactReviewed('${c.id}')">Mark Reviewed</button>` : ''}
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.markContactReviewed = async function(docId) {
+            try {
+                await updateDoc(doc(db, 'contact-submissions', docId), {
+                    status: 'reviewed',
+                    reviewedAt: serverTimestamp()
+                });
+                const idx = allContacts.findIndex(c => c.id === docId);
+                if (idx >= 0) allContacts[idx].status = 'reviewed';
+                renderContacts();
+                updateStats();
+            } catch (err) {
+                console.error('Mark contact reviewed error:', err);
+                alert('Error: ' + err.message);
+            }
+        };
+
+        // ============================================
+        // SIGN-IN LOGS
+        // ============================================
+        function renderSignins() {
+            const container = document.getElementById('signins-list');
+            const searchTerm = (document.getElementById('signin-search').value || '').toLowerCase();
+
+            let filtered = allSignins;
+            if (searchTerm) {
+                filtered = filtered.filter(s => [s.email, s.method, s.page].filter(Boolean).join(' ').toLowerCase().includes(searchTerm));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No sign-in logs</h3><p>Sign-in activity will be tracked here</p></div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="admin-signin-table">
+                    <thead><tr><th>Email</th><th>Method</th><th>Page</th><th>Time</th></tr></thead>
+                    <tbody>
+                        ${filtered.map(s => `
+                            <tr>
+                                <td>${escapeHtml(s.email || '—')}</td>
+                                <td>${escapeHtml(s.method || '—')}</td>
+                                <td>${escapeHtml(s.page || '/')}</td>
+                                <td>${formatTimestamp(s.timestamp)}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // ============================================
+        // MESSAGES
+        // ============================================
+        function renderMessages() {
+            const container = document.getElementById('messages-container');
+            const searchTerm = (document.getElementById('message-search')?.value || '').toLowerCase();
+
+            let filtered = allMessages;
+            if (searchTerm) {
+                filtered = filtered.filter(m => {
+                    return [m.userName, m.userEmail, m.subject, m.body].filter(Boolean).join(' ').toLowerCase().includes(searchTerm);
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="admin-empty"><h3>No messages</h3><p>User messages will appear here</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(m => {
+                const isReplied = m.status === 'replied';
+                const messageHtml = escapeHtml(m.body || '--').replace(/\n/g, '<br>');
+                const replyHtml = m.adminReply ? escapeHtml(m.adminReply).replace(/\n/g, '<br>') : '';
+                return `
+                <div class="admin-reg-card msg-card" style="margin-bottom:0.75rem; cursor:pointer;" onclick="this.classList.toggle('expanded')">
+                    <style>
+                        .msg-card .msg-expanded-content { display: none; }
+                        .msg-card.expanded .msg-expanded-content { display: block; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+                        .msg-card .msg-preview { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50ch; display: inline-block; vertical-align: bottom; color: rgba(255,255,255,0.5); font-size: 0.85rem;}
+                        .msg-card.expanded .msg-preview { display: none; }
+                    </style>
+                    <div class="card-header" style="pointer-events: none;">
+                        <h3 class="card-title">${escapeHtml(m.subject)} <span class="msg-preview"> - ${escapeHtml(m.body || '').replace(/\n/g, ' ')}</span></h3>
+                        <span class="inline-badge ${isReplied ? 'approved' : 'pending'}">${escapeHtml(m.status || 'unread')}</span>
+                    </div>
+                    <div class="card-details" style="pointer-events: none;">
+                        <div class="detail-item">
+                            <span class="detail-label">From</span>
+                            <span class="detail-value">${escapeHtml(m.userName || '--')}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value">${escapeHtml(m.userEmail || '--')}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="msg-expanded-content" onclick="event.stopPropagation();">
+                        <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <span class="detail-label" style="display:block; margin-bottom:0.5rem; color:#60a5fa;">Message from ${escapeHtml(m.userName || 'User')}</span>
+                            <p style="font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,0.9);">${messageHtml}</p>
+                        </div>
+                        
+                        ${isReplied ? `
+                            <div style="background: rgba(52, 211, 153, 0.05); padding: 1rem; border-radius: 8px; border-left: 3px solid #34d399;">
+                                <span class="detail-label" style="display:block; margin-bottom:0.5rem; color:#34d399;">Your Reply</span>
+                                <p style="font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,0.9);">${replyHtml}</p>
+                            </div>
+                        ` : `
+                            <div style="margin-top:0.5rem;">
+                                <span class="detail-label" style="display:block; margin-bottom:0.5rem;">Reply to User</span>
+                                <textarea id="reply-${m.id}" rows="4" placeholder="Type your reply here..."
+                                    style="width:100%;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.75rem;font-size:0.9rem;font-family:'Inter',sans-serif;color:#fff;outline:none;resize:vertical;margin-bottom:0.5rem;"></textarea>
+                                <button class="action-btn approve" onclick="handleReplyMessage('${m.id}')" style="padding: 0.6rem 1.2rem;">Send Reply</button>
+                            </div>
+                        `}
+                    </div>
+                    <div class="card-footer" style="margin-top: 0.75rem; border-top: none; padding-top: 0;">
+                        <span class="card-time">${formatTimestamp(m.sentAt)}</span>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.handleReplyMessage = async function (msgId) {
+            const textarea = document.getElementById('reply-' + msgId);
+            if (!textarea) return;
+            const reply = textarea.value.trim();
+            if (!reply) return;
+
+            try {
+                await updateDoc(doc(db, 'messages', msgId), {
+                    adminReply: reply,
+                    repliedAt: serverTimestamp(),
+                    status: 'replied'
+                });
+
+                // Also create a notification for the user
+                const msg = allMessages.find(m => m.id === msgId);
+                if (msg && msg.userId) {
+                    await addDoc(collection(db, 'notifications'), {
+                        targetUserId: msg.userId,
+                        title: 'Reply to your message',
+                        message: 'Admin has replied to: ' + (msg.subject || 'your message'),
+                        type: 'message_reply',
+                        createdAt: serverTimestamp(),
+                        read: false
+                    });
+                }
+
+                await loadAllData();
+            } catch (err) {
+                console.error('Reply error:', err);
+                alert('Error sending reply: ' + err.message);
+            }
+        };
+
+        // ============================================
+        // Utils
+        // ============================================
+        function formatTimestamp(ts) {
+            if (!ts) return '--';
+            try {
+                const date = ts.toDate ? ts.toDate() : new Date(ts);
+                return date.toLocaleString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: true
+                });
+            } catch { return '--'; }
+        }
+
+        function escapeHtml(txt) {
+            if (!txt) return '';
+            const div = document.createElement('div');
+            div.textContent = txt;
+            return div.innerHTML;
+        }
+        // ============================================
+        // SYSTEM HEALTH LOGS
+        // ============================================
+        function renderHealthLogs() {
+            const container = document.getElementById('health-logs-list');
+            const summaryContainer = document.getElementById('health-summary');
+            const searchTerm = (document.getElementById('health-search')?.value || '').toLowerCase();
+            const severityFilter = document.getElementById('health-severity-filter')?.value || 'all';
+
+            // Filter out performance-metrics (info noise) by default, keep interesting ones
+            let filtered = allHealthLogs.filter(l => l.type !== 'performance-metrics');
+
+            if (severityFilter !== 'all') {
+                filtered = filtered.filter(l => l.severity === severityFilter);
+            }
+            if (searchTerm) {
+                filtered = filtered.filter(l => {
+                    return [l.type, l.message, l.page, l.severity, l.url]
+                        .filter(Boolean).join(' ').toLowerCase().includes(searchTerm);
+                });
+            }
+
+            // Summary cards
+            const criticalCount = allHealthLogs.filter(l => l.severity === 'critical').length;
+            const warningCount = allHealthLogs.filter(l => l.severity === 'warning').length;
+            const infoCount = allHealthLogs.filter(l => l.severity === 'info').length;
+            const totalCount = allHealthLogs.length;
+
+            if (summaryContainer) {
+                summaryContainer.innerHTML = `
+                    <div class="admin-stat-card" style="border-left:3px solid #f87171;">
+                        <div class="stat-value" style="color:#f87171;font-size:1.6rem;">${criticalCount}</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="admin-stat-card" style="border-left:3px solid #fbbf24;">
+                        <div class="stat-value" style="color:#fbbf24;font-size:1.6rem;">${warningCount}</div>
+                        <div class="stat-label">Warnings</div>
+                    </div>
+                    <div class="admin-stat-card" style="border-left:3px solid #60a5fa;">
+                        <div class="stat-value" style="color:#60a5fa;font-size:1.6rem;">${infoCount}</div>
+                        <div class="stat-label">Info</div>
+                    </div>
+                    <div class="admin-stat-card" style="border-left:3px solid #34d399;">
+                        <div class="stat-value" style="color:#34d399;font-size:1.6rem;">${totalCount}</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                `;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="admin-empty"><h3>No health issues detected</h3><p>System health logs will appear here when the AI monitor detects issues</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.slice(0, 100).map(log => {
+                const sevColors = {
+                    critical: { bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.2)', color: '#f87171' },
+                    warning: { bg: 'rgba(251,191,36,0.1)', border: 'rgba(251,191,36,0.2)', color: '#fbbf24' },
+                    info: { bg: 'rgba(96,165,250,0.1)', border: 'rgba(96,165,250,0.2)', color: '#60a5fa' }
+                };
+                const sev = sevColors[log.severity] || sevColors.info;
+                const typeIcons = {
+                    'js-error': '\u274c', 'unhandled-rejection': '\ud83d\udca5', 'network-error': '\ud83c\udf10',
+                    'console-error': '\u26a0\ufe0f', 'broken-resource': '\ud83d\uddbc\ufe0f', 'performance': '\u23f1\ufe0f',
+                    'form-submit': '\ud83d\udcdd'
+                };
+                const icon = typeIcons[log.type] || '\ud83d\udccc';
+                const detailsHtml = log.details ? Object.entries(log.details)
+                    .filter(([k, v]) => v && v !== '0' && v !== 'undefined')
+                    .map(([k, v]) => `<span style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-right:0.75rem;">${escapeHtml(k)}: <span style="color:rgba(255,255,255,0.6);">${escapeHtml(String(v).slice(0, 100))}</span></span>`)
+                    .join('') : '';
+
+                return `
+                    <div class="admin-reg-card" style="margin-bottom:0.5rem;border-left:3px solid ${sev.color};">
+                        <div class="card-header" style="display:flex;align-items:center;gap:0.5rem;">
+                            <span style="font-size:1.1rem;">${icon}</span>
+                            <h3 class="card-title" style="flex:1;font-size:0.9rem;">${escapeHtml(log.message || '--')}</h3>
+                            <span class="inline-badge" style="background:${sev.bg};border:1px solid ${sev.border};color:${sev.color};">${escapeHtml(log.severity || 'info')}</span>
+                            <span style="font-size:0.72rem;padding:0.15rem 0.5rem;border-radius:4px;background:rgba(96,165,250,0.08);color:#60a5fa;text-transform:uppercase;letter-spacing:0.05em;">${escapeHtml(log.type || '--')}</span>
+                        </div>
+                        <div class="card-details" style="margin-top:0.5rem;">
+                            <div class="detail-item"><span class="detail-label">Page</span><span class="detail-value">${escapeHtml(log.page || '/')}</span></div>
+                            <div class="detail-item"><span class="detail-label">Time on Page</span><span class="detail-value">${log.timeOnPage || 0}s</span></div>
+                            ${detailsHtml ? `<div class="detail-item" style="grid-column:1/-1;margin-top:0.35rem;">${detailsHtml}</div>` : ''}
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-time">${formatTimestamp(log.timestamp)}</span>
+                            <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);">${escapeHtml(log.screenSize || '')}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+
+        // ============================================
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.admin-panel-section').forEach(p => p.classList.remove('active'));
+                document.getElementById(`panel-${tab.dataset.panel}`).classList.add('active');
+            });
+        });
+
+        // ============================================
+        // FORM BUILDER - Google Forms Style
+        // ============================================
+        const cpFormBuilder = new FormBuilder('cp-form-builder');
+        cpFormBuilder.init();
+
+        const epFormBuilder = new FormBuilder('ep-form-builder');
+        epFormBuilder.init();
+
+        // ============================================
+        // EDIT PROJECT
+        // ============================================
+        let editingProjectId = null;
+
+        function openEditModal(projectId) {
+            const project = allProjects.find(p => p.id === projectId);
+            if (!project) return;
+
+            editingProjectId = projectId;
+            document.getElementById('ep-id').value = projectId;
+            document.getElementById('ep-name').value = project.name || '';
+            const epWorkTypeEl = document.getElementById('ep-work-type');
+            const epWorkTypeCustom = document.getElementById('ep-work-type-custom');
+            let matchedOption = Array.from(epWorkTypeEl.options).some(o => o.value === project.workType);
+            if (matchedOption) {
+                epWorkTypeEl.value = project.workType || '';
+                epWorkTypeCustom.value = '';
+                epWorkTypeCustom.style.display = 'none';
+            } else {
+                epWorkTypeEl.value = 'Other';
+                epWorkTypeCustom.value = project.workType || '';
+                epWorkTypeCustom.style.display = 'block';
+            }
+            // Trigger onchange manually
+            epWorkTypeEl.dispatchEvent(new Event('change'));
+
+            document.getElementById('ep-status').value = (project.status || 'active').toLowerCase();
+            document.getElementById('ep-rate').value = project.rate || '';
+            document.getElementById('ep-team-size').value = project.teamSize || '';
+            document.getElementById('ep-deadline').value = project.deadline || '';
+            document.getElementById('ep-languages').value = (project.languages || []).join(', ');
+            document.getElementById('ep-description').value = project.description || '';
+            document.getElementById('edit-modal-title').textContent = 'Edit: ' + (project.name || 'Project');
+
+            // Load custom fields into FormBuilder
+            epFormBuilder.setFields(project.customFields || []);
+            epFormBuilder.render();
+
+            document.getElementById('edit-project-overlay').classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-project-overlay').classList.remove('active');
+            editingProjectId = null;
+        }
+
+        document.getElementById('edit-project-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('ep-submit-btn');
+            btn.textContent = 'Saving...';
+            btn.disabled = true;
+
+            try {
+                const projectId = document.getElementById('ep-id').value;
+                let workType = document.getElementById('ep-work-type').value;
+                if (workType === 'Other') {
+                    const customType = document.getElementById('ep-work-type-custom').value.trim();
+                    if (customType) workType = customType;
+                }
+                const updateData = {
+                    name: document.getElementById('ep-name').value.trim(),
+                    workType: workType,
+                    status: document.getElementById('ep-status').value,
+                    rate: document.getElementById('ep-rate').value.trim(),
+                    teamSize: document.getElementById('ep-team-size').value.trim(),
+                    deadline: document.getElementById('ep-deadline').value.trim(),
+                    languages: document.getElementById('ep-languages').value.split(',').map(l => l.trim()).filter(Boolean),
+                    description: document.getElementById('ep-description').value.trim(),
+                    customFields: epFormBuilder.getFields(),
+                    updatedAt: serverTimestamp()
+                };
+
+                await updateDoc(doc(db, 'projects', projectId), updateData);
+                closeEditModal();
+                await loadAllData();
+            } catch (err) {
+                console.error('Edit project error:', err);
+                alert('Error updating project: ' + err.message);
+            } finally {
+                btn.textContent = 'Save Changes';
+                btn.disabled = false;
+            }
+        });
+
+        // Close edit modal on overlay click
+        document.getElementById('edit-project-overlay').addEventListener('click', function (e) {
+            if (e.target === this) closeEditModal();
+        });
+
+        // ============================================
+        // DELETE PROJECT
+        // ============================================
+        let deletingProjectId = null;
+
+        function openDeleteModal(projectId, projectName) {
+            deletingProjectId = projectId;
+            document.getElementById('delete-project-name').textContent = projectName;
+            document.getElementById('delete-project-overlay').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-project-overlay').classList.remove('active');
+            deletingProjectId = null;
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+            if (!deletingProjectId) return;
+
+            const btn = document.getElementById('confirm-delete-btn');
+            btn.textContent = 'Deleting...';
+            btn.disabled = true;
+
+            try {
+                await deleteDoc(doc(db, 'projects', deletingProjectId));
+                closeDeleteModal();
+                await loadAllData();
+            } catch (err) {
+                console.error('Delete project error:', err);
+                alert('Error deleting project: ' + err.message);
+            } finally {
+                btn.textContent = 'Delete';
+                btn.disabled = false;
+            }
+        });
+
+        // Close delete modal on overlay click
+        document.getElementById('delete-project-overlay').addEventListener('click', function (e) {
+            if (e.target === this) closeDeleteModal();
+        });
+
+        // Search & Filter
+        document.getElementById('reg-search').addEventListener('input', renderRegistrations);
+        document.getElementById('reg-filter').addEventListener('change', renderRegistrations);
+        document.getElementById('contact-search').addEventListener('input', renderContacts);
+        document.getElementById('signin-search').addEventListener('input', renderSignins);
+        document.getElementById('participant-search').addEventListener('input', renderParticipants);
+        document.getElementById('participant-project-filter').addEventListener('change', renderParticipants);
+        document.getElementById('work-search').addEventListener('input', renderWorkTracking);
+        document.getElementById('message-search').addEventListener('input', renderMessages);
+        document.getElementById('health-search').addEventListener('input', renderHealthLogs);
+        document.getElementById('health-severity-filter').addEventListener('change', renderHealthLogs);
+
+        // Refresh buttons
+        document.getElementById('refresh-registrations').addEventListener('click', loadAllData);
+        document.getElementById('refresh-contacts').addEventListener('click', loadAllData);
+        document.getElementById('refresh-signins').addEventListener('click', loadAllData);
+        document.getElementById('refresh-participants').addEventListener('click', loadAllData);
+        document.getElementById('refresh-work').addEventListener('click', loadAllData);
+        document.getElementById('refresh-messages').addEventListener('click', loadAllData);
+        document.getElementById('refresh-health').addEventListener('click', loadAllData);
+
+        // Expose functions to global scope for onclick handlers
+        window.openEditModal = openEditModal;
+        window.closeEditModal = closeEditModal;
+        window.openDeleteModal = openDeleteModal;
+        window.closeDeleteModal = closeDeleteModal;
+
+        // ============================================
+        // AI HEALTH MONITOR — Admin Functions
+        // ============================================
+        const AI_ENDPOINT = '/.netlify/functions/ai-monitor';
+
+        async function loadAIReports() {
+            const container = document.getElementById('ai-reports-container');
+            if (!container) return;
+            container.innerHTML = '<div style="text-align:center;padding:1rem;color:rgba(255,255,255,0.3);">Loading AI reports...</div>';
+
+            try {
+                const q = query(collection(db, 'ai-health-reports'), orderBy('timestamp', 'desc'), limit(20));
+                const snapshot = await getDocs(q);
+                const reports = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (reports.length === 0) {
+                    container.innerHTML = '<div style="text-align:center;padding:1.5rem;color:rgba(255,255,255,0.3);font-size:0.85rem;">No AI reports yet. Click "Full Site Scan" or "Analyze Logs" to generate your first report.</div>';
+                    return;
+                }
+
+                container.innerHTML = reports.map(report => {
+                    const sevColors = {
+                        critical: { bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.2)', color: '#f87171', icon: '🔴' },
+                        warning: { bg: 'rgba(251,191,36,0.08)', border: 'rgba(251,191,36,0.2)', color: '#fbbf24', icon: '🟡' },
+                        info: { bg: 'rgba(96,165,250,0.08)', border: 'rgba(96,165,250,0.2)', color: '#60a5fa', icon: '🔵' },
+                        healthy: { bg: 'rgba(52,211,153,0.08)', border: 'rgba(52,211,153,0.2)', color: '#34d399', icon: '🟢' }
+                    };
+                    const sev = sevColors[report.severity] || sevColors.info;
+                    const typeLabels = {
+                        'scheduled-check': '⏰ Scheduled Check',
+                        'log-analysis': '🧠 Log Analysis',
+                        'user-issue': '👤 User Issue'
+                    };
+                    const typeLabel = typeLabels[report.type] || report.type || 'Unknown';
+
+                    let analysisHtml = '';
+                    try {
+                        const analysis = typeof report.analysis === 'string' ? JSON.parse(report.analysis) : report.analysis;
+                        if (analysis.issues && analysis.issues.length > 0) {
+                            analysisHtml += '<div style="margin-top:0.6rem;">';
+                            analysis.issues.slice(0, 5).forEach(issue => {
+                                const issueSev = sevColors[issue.severity] || sevColors.info;
+                                analysisHtml += '<div style="padding:0.4rem 0.6rem;margin-bottom:0.3rem;border-left:2px solid ' + issueSev.color + ';background:' + issueSev.bg + ';border-radius:4px;font-size:0.78rem;">';
+                                analysisHtml += '<strong style="color:' + issueSev.color + ';">' + escapeHtml(issue.title || issue.page || 'Issue') + '</strong>';
+                                analysisHtml += '<br><span style="color:rgba(255,255,255,0.5);">' + escapeHtml(issue.description || issue.problem || issue.recommendation || '') + '</span>';
+                                analysisHtml += '</div>';
+                            });
+                            analysisHtml += '</div>';
+                        }
+                        if (analysis.recommendations && analysis.recommendations.length > 0) {
+                            analysisHtml += '<div style="margin-top:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.4);">💡 ' + analysis.recommendations.slice(0, 3).map(r => escapeHtml(r)).join(' · ') + '</div>';
+                        }
+                        if (analysis.overallScore !== undefined) {
+                            const scoreColor = analysis.overallScore >= 80 ? '#34d399' : analysis.overallScore >= 60 ? '#fbbf24' : '#f87171';
+                            analysisHtml += '<div style="margin-top:0.4rem;font-size:0.75rem;">Health Score: <strong style="color:' + scoreColor + ';">' + analysis.overallScore + '/100</strong></div>';
+                        }
+                    } catch {}
+
+                    const timestamp = report.timestamp ? new Date(report.timestamp).toLocaleString() : '--';
+
+                    return '<div style="padding:0.85rem;margin-bottom:0.5rem;border:1px solid ' + sev.border + ';border-left:3px solid ' + sev.color + ';border-radius:8px;background:' + sev.bg + ';">'
+                        + '<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">'
+                        + '<span>' + sev.icon + '</span>'
+                        + '<strong style="flex:1;font-size:0.88rem;color:rgba(255,255,255,0.85);">' + escapeHtml(report.summary || 'AI Report') + '</strong>'
+                        + '<span style="font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;background:rgba(139,92,246,0.1);color:#c4b5fd;">' + escapeHtml(typeLabel) + '</span>'
+                        + '</div>'
+                        + analysisHtml
+                        + '<div style="margin-top:0.4rem;font-size:0.7rem;color:rgba(255,255,255,0.3);">' + timestamp + (report.source ? ' · ' + escapeHtml(report.source) : '') + '</div>'
+                        + '</div>';
+                }).join('');
+            } catch (err) {
+                container.innerHTML = '<div style="text-align:center;padding:1rem;color:#f87171;font-size:0.85rem;">Failed to load AI reports: ' + escapeHtml(err.message) + '</div>';
+            }
+        }
+
+        async function runAIAnalyzeLogs() {
+            const btn = document.getElementById('btn-ai-analyze-logs');
+            const container = document.getElementById('ai-reports-container');
+            btn.disabled = true;
+            btn.textContent = '🧠 Analyzing...';
+
+            try {
+                // Send current health logs to AI
+                const logsToSend = allHealthLogs.slice(0, 30).map(l => ({
+                    type: l.type, message: l.message, severity: l.severity,
+                    page: l.page, details: l.details,
+                    timestamp: l.timestamp ? (l.timestamp.toDate ? l.timestamp.toDate().toISOString() : l.timestamp) : ''
+                }));
+
+                if (logsToSend.length === 0) {
+                    alert('No health logs to analyze. Wait for some data to accumulate.');
+                    return;
+                }
+
+                const response = await fetch(AI_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'analyze-logs', healthData: logsToSend })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    await loadAIReports();
+                } else {
+                    alert('AI analysis failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (err) {
+                alert('AI analysis error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🧠 Analyze Logs';
+            }
+        }
+
+        async function runAISiteCheck() {
+            const btn = document.getElementById('btn-ai-site-check');
+            btn.disabled = true;
+            btn.textContent = '🌐 Scanning...';
+
+            try {
+                const response = await fetch(AI_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'site-check' })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    await loadAIReports();
+                } else {
+                    alert('Site check failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (err) {
+                alert('Site check error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🌐 Full Site Scan';
+            }
+        }
+
+        // Expose AI functions globally
+        window.runAIAnalyzeLogs = runAIAnalyzeLogs;
+        window.runAISiteCheck = runAISiteCheck;
+        window.loadAIReports = loadAIReports;
+
+        // Auto-load AI reports when System Health tab is opened
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                if (tab.dataset.panel === 'system-health') {
+                    loadAIReports();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

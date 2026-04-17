@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "teanbris-studio"
+  },
+  "targets": {
+    "teanbris-studio": {
+      "hosting": {
+        "teanbrisstudio": [
+          "teanbrisstudio"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

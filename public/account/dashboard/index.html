@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Vendor Portal - Teanbris Studio</title>
+    <meta name="description" content="Secure Teanbris Studio portal page.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/account/dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../logo.png">
+    <link rel="stylesheet" href="../../vendor-portal.css">
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="vendor-body">
+    <nav class="vendor-nav">
+        <div class="vendor-nav-inner">
+            <div class="vendor-nav-left">
+                <img loading="lazy" decoding="async" src="../../logo.webp" alt="Teanbris Studio">
+                <h1>Teanbris Studio</h1>
+                <span class="portal-badge" id="portal-badge">Vendor Portal</span>
+            </div>
+            <div class="vendor-nav-right">
+                <a href="index.html" class="vendor-nav-link active">Dashboard</a>
+                <a href="projects.html" class="vendor-nav-link participant-only">Projects</a>
+                <a href="my-projects.html" class="vendor-nav-link participant-only">My Projects</a>
+                <a href="submit-work.html" class="vendor-nav-link participant-only">Submit Work</a>
+                <a href="messages.html" class="vendor-nav-link participant-only">Messages</a>
+                <a href="profile.html" class="vendor-nav-link participant-only">Profile</a>
+                <a href="../../admin.html" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
+                <div class="vendor-nav-user">
+                    <div class="vendor-nav-avatar" id="nav-avatar">?</div>
+                    <span id="nav-user-name"></span>
+                </div>
+                <button class="vendor-logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="vendor-content">
+        <div class="vendor-page-header">
+            <h2 id="welcome-text">Welcome back!</h2>
+            <p>Here's an overview of your activity</p>
+        </div>
+
+        <!-- Notifications Banner -->
+        <div id="notifications-banner" style="display:none;margin-bottom:1.5rem;"></div>
+
+        <!-- Stats -->
+        <div class="vendor-stats">
+            <div class="vendor-stat-card">
+                <div class="stat-icon" style="background:rgba(96,165,250,0.12);color:#60a5fa;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                </div>
+                <div class="stat-value" id="stat-available">--</div>
+                <div class="stat-label">Available Projects</div>
+            </div>
+            <div class="vendor-stat-card">
+                <div class="stat-icon" style="background:rgba(167,139,250,0.12);color:#a78bfa;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <path d="M20 8v6M23 11h-6" />
+                    </svg>
+                </div>
+                <div class="stat-value" id="stat-joined">--</div>
+                <div class="stat-label">Projects Joined</div>
+            </div>
+            <div class="vendor-stat-card">
+                <div class="stat-icon" style="background:rgba(52,211,153,0.12);color:#34d399;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                </div>
+                <div class="stat-value" id="stat-completed">--</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="vendor-stat-card">
+                <div class="stat-icon" style="background:rgba(251,191,36,0.12);color:#fbbf24;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </div>
+                <div class="stat-value" id="stat-pending">--</div>
+                <div class="stat-label">Pending Review</div>
+            </div>
+        </div>
+
+        <!-- Recent Projects -->
+        <div style="margin-top: 2rem;">
+            <h3 style="font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:1rem;">Recent
+                Projects</h3>
+            <div id="recent-projects" class="vendor-projects-grid">
+                <div class="vendor-loading">
+                    <div class="vendor-spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../vendor-portal.js"></script>
+    <script>
+        (async function () {
+            await initVendorFirebase();
+            const user = await requireAuth('../../auth.html');
+
+            // Update nav
+            document.getElementById('nav-avatar').textContent = getInitials(user.displayName);
+            document.getElementById('nav-user-name').textContent = user.displayName || user.email;
+            document.getElementById('welcome-text').textContent = 'Welcome, ' + (user.displayName || 'User') + '!';
+
+            // Set portal badge based on user role
+            try {
+                const profile = await getUserProfile(user.uid);
+                applyDashboardTheme(profile);
+                if (profile && profile.type) {
+                    const typeMap = { vendor: 'Vendor Panel', individual: 'Individual Panel', company: 'Company Panel' };
+                    document.getElementById('portal-badge').textContent = typeMap[profile.type] || 'Portal';
+                }
+            } catch (e) { /* ignore */ }
+
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await vendorSignOut();
+                window.location.href = '../../auth.html';
+            });
+
+            // Admin check
+            const isAdmin = user.email === 'official@teanbrisstudio.in';
+            if (isAdmin) {
+                document.querySelectorAll('.participant-only').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-flex');
+                document.getElementById('portal-badge').textContent = 'Admin Overlay';
+                document.getElementById('welcome-text').textContent = 'Welcome, Admin!';
+            }
+
+            // Load notifications
+            try {
+                const [myNotifs, broadcastNotifs] = await Promise.all([
+                    getMyNotifications(user.uid),
+                    getBroadcastNotifications()
+                ]);
+                const allNotifs = [...myNotifs, ...broadcastNotifs].filter(n => !n.read);
+                if (allNotifs.length > 0) {
+                    const banner = document.getElementById('notifications-banner');
+                    banner.style.display = 'block';
+                    banner.innerHTML = allNotifs.slice(0, 3).map(n => `
+                        <div style="background:rgba(96,165,250,0.06);border:1px solid rgba(96,165,250,0.12);border-radius:10px;padding:0.75rem 1rem;margin-bottom:0.5rem;font-size:0.85rem;color:rgba(255,255,255,0.8);">
+                            <strong style="color:#60a5fa;">${escapeHtml(n.title || 'Notification')}</strong>
+                            <span style="margin-left:0.5rem;">${escapeHtml(n.message || '')}</span>
+                            <span style="float:right;color:rgba(255,255,255,0.3);font-size:0.75rem;">${formatTimestamp(n.createdAt)}</span>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) { console.warn('Notifications load:', e); }
+
+            // Load data
+            try {
+                const [projects, participations, submissions] = await Promise.all([
+                    getProjects(),
+                    getMyParticipations(user.uid),
+                    getMySubmissions(user.uid)
+                ]);
+
+                // Stats
+                const activeProjects = projects.filter(p => p.status === 'active');
+                document.getElementById('stat-available').textContent = activeProjects.length;
+                document.getElementById('stat-joined').textContent = participations.length;
+                document.getElementById('stat-completed').textContent =
+                    submissions.filter(s => s.status === 'approved' || s.status === 'completed').length;
+                document.getElementById('stat-pending').textContent =
+                    submissions.filter(s => s.status === 'pending').length;
+
+                // Show recent projects (first 3 active)
+                const recentContainer = document.getElementById('recent-projects');
+                if (activeProjects.length === 0) {
+                    recentContainer.innerHTML = `
+                        <div class="vendor-empty" style="grid-column:1/-1;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <h3>No projects available yet</h3>
+                            <p>Check back soon for new opportunities</p>
+                        </div>
+                    `;
+                } else {
+                    const joinedIds = new Set(participations.map(p => p.projectId));
+                    recentContainer.innerHTML = activeProjects.slice(0, 3).map(p => {
+                        const isJoined = joinedIds.has(p.id);
+                        return `
+                            <div class="vendor-project-card">
+                                <div class="project-card-top">
+                                    <h3>${escapeHtml(p.name)}</h3>
+                                    <span class="project-status active">Active</span>
+                                </div>
+                                <div class="project-detail-grid">
+                                    <div class="project-detail-item">
+                                        <span class="detail-label">Work Type</span>
+                                        <span class="detail-value">${escapeHtml(p.workType || '--')}</span>
+                                    </div>
+                                    <div class="project-detail-item">
+                                        <span class="detail-label">Rate</span>
+                                        <span class="detail-value">${escapeHtml(p.rate || '--')}</span>
+                                    </div>
+                                    <div class="project-detail-item">
+                                        <span class="detail-label">Team Size</span>
+                                        <span class="detail-value">${escapeHtml(p.teamSize || '--')}</span>
+                                    </div>
+                                    <div class="project-detail-item">
+                                        <span class="detail-label">Deadline</span>
+                                        <span class="detail-value">${escapeHtml(p.deadline || 'No deadline')}</span>
+                                    </div>
+                                </div>
+                                <div class="project-languages">
+                                    ${(p.languages || []).map(l => '<span class="project-lang-tag">' + escapeHtml(l) + '</span>').join('')}
+                                </div>
+                                <div class="project-card-actions">
+                                    ${isJoined
+                                ? '<button class="btn-join-project joined" disabled>Joined</button>'
+                                : '<a href="projects.html" class="btn-join-project" style="text-align:center;">View and Join</a>'
+                            }
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error('Dashboard load error:', err);
+                document.getElementById('recent-projects').innerHTML = `
+                    <div class="vendor-empty" style="grid-column:1/-1;">
+                        <h3>Error loading data</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        })();
+    </script>
+</body>
+
+</html>

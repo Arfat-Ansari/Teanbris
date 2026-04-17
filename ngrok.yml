@@ -1,0 +1,7 @@
+version: 2
+authtoken: 38Vn713lRCrywx2ZLokTjJ1YUZS_2SAdL8zSPwKq9zBA4WRuf
+tunnels:
+  teanbris:
+    proto: http
+    addr: 3001
+    hostname: agaze-sublaryngeally-ariana.ngrok-free.dev

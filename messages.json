@@ -1,0 +1,92 @@
+[
+  {
+    "id": "1774296977200",
+    "receivedAt": "2026-03-23T20:16:17.200Z",
+    "name": "daksnfjsanf",
+    "email": "nafnf@gmail.com",
+    "phone": "",
+    "service": "Web Development",
+    "message": "knfkjnkjfnkjenfkjnfjkjfnejwnfjenfnefnenewnfjnenee"
+  },
+  {
+    "id": "1774295303869",
+    "receivedAt": "2026-03-23T19:48:23.869Z",
+    "name": "Test",
+    "email": "test@example.com",
+    "phone": "",
+    "service": "",
+    "message": "This is a test message that has minimum twenty characters"
+  },
+  {
+    "id": "1774295234273",
+    "receivedAt": "2026-03-23T19:47:14.273Z",
+    "name": "Test",
+    "email": "test@example.com",
+    "phone": "",
+    "service": "",
+    "message": "This is a test message that has minimum twenty characters"
+  },
+  {
+    "id": "1774295195816",
+    "receivedAt": "2026-03-23T19:46:35.816Z",
+    "name": "Test",
+    "email": "test@example.com",
+    "phone": "",
+    "service": "",
+    "message": "This is a test message that has minimum twenty characters"
+  },
+  {
+    "id": "1773696041736",
+    "receivedAt": "2026-03-16T21:20:41.736Z",
+    "name": "Arfat Ansari",
+    "email": "arfatansariaz@gmail.com",
+    "phone": "+918882396834",
+    "service": "Program Governance",
+    "message": "hey can you help me in this projct pls"
+  },
+  {
+    "id": "1773350978347",
+    "receivedAt": "2026-03-12T21:29:38.356Z",
+    "name": "Shamad Ansari",
+    "email": "rpvvipex8327@gmail.com",
+    "phone": "+919654316096",
+    "service": "Video Communication",
+    "message": "You are a senior UI/UX email designer and front-end developer.\n\nYour task is to generate a COMPLETE professional HTML email template based on a company's logo.\n\nINPUTS:\n1. Company Logo Image\n2. Company Name\n3. Email Title\n4. Email Content\n5. CTA Button Text\n6. CTA Link\n7. Footer Company Details\n\nINSTRUCTIONS:\n\n1. Analyze the provided logo.\n2. Extract the main color palette from the logo.\n3. Build a color scheme that matches the logo branding.\n4. Design the email in a style similar to Apple and Google:\n   - Minimal\n   - Clean\n   - Premium\n   - Lots of white space\n   - Modern typography\n   - Professional layout\n\nEMAIL STRUCTURE:\n\n1. HEADER\n- Company logo centered\n- Clean white background\n- Thin divider line\n\n2. HERO SECTION\n- Title of the email\n- Short subtitle\n- Soft background using logo color\n\n3. MAIN CONTENT\n- Paragraph section\n- Professional spacing\n- Mobile-friendly layout\n\n4. CTA SECTION\n- Rounded button\n- Color based on logo primary color\n- Hover effect\n\n5. INFO BLOCK\n- Optional feature or announcement block\n- Light contrast background\n\n6. FOOTER\n- Company name\n- Address\n- Website\n- Social links placeholders\n- Unsubscribe text\n\nTECHNICAL REQUIREMENTS:\n\n- Output FULL HTML email code\n- Must be Gmail compatible\n- Use inline CSS\n- Mobile responsive\n- Max width 600px\n- Table-based layout (for email compatibility)\n- No external CSS files\n- No JavaScript\n- Compatible with Gmail, Outlook, Apple Mail\n\nDESIGN STYLE:\n\nFollow design principles used by:\n- Google\n- Apple\n- Stripe\n\nTypography:\n- Sans-serif\n- Clean hierarchy\n\nCOLOR RULE:\nPrimary color must match the logo.\n\nOUTPUT FORMAT:\n\nReturn ONLY the HTML code block.\n\nDo not explain anything.\n\nOnly output the finished email template code.\n\nINPUT DATA PLACEHOLDERS:\n\n[COMPANY_LOGO]\n[COMPANY_NAME]\n[EMAIL_TITLE]\n[EMAIL_CONTENT]\n[CTA_TEXT]\n[CTA_LINK]\n[FOOTER_DETAILS]"
+  },
+  {
+    "id": "1773349908515",
+    "receivedAt": "2026-03-12T21:11:48.515Z",
+    "name": "Shamad Ansari",
+    "email": "rpvvipex8327@gmail.com",
+    "phone": "+918882396834",
+    "service": "Program Governance",
+    "message": "hey i want to know that which kind of service you provide"
+  },
+  {
+    "id": "1773348135515",
+    "receivedAt": "2026-03-12T20:42:15.515Z",
+    "name": "Shamad Ansari",
+    "email": "rpvvipex8327@gmail.com",
+    "phone": "+918882396834",
+    "service": "Video Communication",
+    "message": "heympojafpijifjaijfioajfiojaiofjaiojaoisjioasjfioajfiojaojfaois"
+  },
+  {
+    "id": "1771357200836",
+    "receivedAt": "2026-02-17T19:40:00.836Z",
+    "name": "Arfat Ansari",
+    "email": "arfatansariaz@gmail.com",
+    "phone": "",
+    "service": "Project Management",
+    "message": "hey i want this"
+  },
+  {
+    "id": "1768945011966",
+    "receivedAt": "2026-01-20T21:36:51.967Z",
+    "name": "Arfat Ansari",
+    "email": "arfatansariaz7@gmail.com",
+    "phone": "+918882396834",
+    "service": "Professional Video Editing",
+    "message": "hey"
+  }
+]

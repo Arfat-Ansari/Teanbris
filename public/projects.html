@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Data Collection Projects | Teanbris Studio</title>
+    <meta name="description" content="Browse live Teanbris Studio projects for data collection, voice recording, image gathering, and annotation work.">
+    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, data collection platform, data annotation platform, annotation projects, voice recording, image collection, text data, data labelling, dataset delivery">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://teanbrisstudio.in/projects">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://teanbrisstudio.in/projects">
+    <meta property="og:title" content="Live Data Collection Projects | Teanbris Studio">
+    <meta property="og:description" content="Browse live Teanbris Studio projects for data collection, voice recording, image gathering, and annotation work.">
+    <meta property="og:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+    <meta property="og:site_name" content="Teanbris Studio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Live Data Collection Projects | Teanbris Studio">
+    <meta name="twitter:description" content="Browse live Teanbris Studio projects for data collection, voice recording, image gathering, and annotation work.">
+    <meta name="twitter:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta name="twitter:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; }
+        a { text-decoration: none; color: inherit; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #06080d;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        * { scrollbar-width: thin; scrollbar-color: rgba(188, 216, 255, 0.3) rgba(255, 255, 255, 0.04); }
+        *::-webkit-scrollbar { width: 8px; }
+        *::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+        *::-webkit-scrollbar-thumb { background: rgba(188, 216, 255, 0.25); border-radius: 999px; }
+
+        /* ========== NAVBAR ========== */
+        .projects-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(6, 8, 13, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0 1.5rem;
+        }
+
+        .projects-nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .projects-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .projects-nav-left img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .projects-nav-left h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+
+        .projects-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .projects-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .projects-user-name {
+            font-size: 0.85rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .projects-user-badge {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .badge-type-vendor { background: rgba(34, 197, 94, 0.15); color: #22c55e; border-color: rgba(34, 197, 94, 0.3); }
+        .badge-type-company { background: rgba(168, 85, 247, 0.15); color: #a855f7; border-color: rgba(168, 85, 247, 0.3); }
+        .badge-type-individual { background: rgba(96, 165, 250, 0.15); color: #60a5fa; border-color: rgba(96, 165, 250, 0.3); }
+
+        .nav-link-btn {
+            font-size: 0.82rem;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .nav-link-outline {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .nav-link-outline:hover { border-color: rgba(96,165,250,0.4); color: #60a5fa; }
+
+        .nav-link-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
+        }
+        .nav-link-primary:hover { box-shadow: 0 4px 20px rgba(59, 130, 246, 0.45); transform: translateY(-1px); }
+
+        .nav-dashboard-link {
+            font-size: 0.82rem;
+            color: #60a5fa;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(96,165,250,0.2);
+            transition: all 0.25s ease;
+        }
+        .nav-dashboard-link:hover { background: rgba(96,165,250,0.1); }
+
+        /* ========== CONTENT ========== */
+        .projects-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 100px 1.5rem 3rem;
+        }
+
+        /* Welcome Section */
+        .projects-welcome {
+            margin-bottom: 2rem;
+        }
+
+        .projects-welcome h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .projects-welcome p {
+            color: #8896ab;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Registration CTA Banner */
+        .register-cta {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.08));
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .register-cta-text h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .register-cta-text p {
+            color: #8896ab;
+            font-size: 0.88rem;
+        }
+
+        .register-cta-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            font-size: 0.85rem;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-align: center;
+        }
+
+        .cta-btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+        }
+        .cta-btn-primary:hover { box-shadow: 0 6px 24px rgba(59, 130, 246, 0.45); transform: translateY(-2px); }
+
+        .cta-btn-google {
+            background: #fff;
+            color: #333;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cta-btn-google:hover { background: #f5f5f5; }
+
+        .cta-btn-google svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Live Indicator */
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #22c55e;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            animation: livePulse 2s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        /* ========== PROJECT GRID ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(96, 165, 250, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .project-status-badge {
+            font-size: 0.68rem;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-live { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .status-upcoming { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-completed { background: rgba(107, 114, 128, 0.15); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.3); }
+
+        .project-card-desc {
+            color: #8896ab;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .project-card-desc p {
+            margin: 0;
+        }
+
+        .project-card-desc strong {
+            color: #f8fbff;
+            font-weight: 600;
+        }
+
+        .project-card-points {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .project-card-points li {
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .project-card-points li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.75em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(96, 165, 250, 0.9);
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+        }
+
+        .project-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta-tag {
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #7eb5f7;
+            border: 1px solid rgba(96, 165, 250, 0.15);
+        }
+
+        .project-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .project-date {
+            font-size: 0.78rem;
+            color: #5a6577;
+        }
+
+        .project-type-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .project-type-tag {
+            font-size: 0.68rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .project-join-btn {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(96, 165, 250, 0.2);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .project-join-btn:hover {
+            background: rgba(96, 165, 250, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* Empty State */
+        .projects-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .projects-empty svg {
+            width: 56px;
+            height: 56px;
+            color: #3a4558;
+            margin-bottom: 1rem;
+        }
+
+        .projects-empty h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .projects-empty p {
+            color: #5a6577;
+            font-size: 0.9rem;
+        }
+
+        /* Skeleton */
+        .skeleton-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            height: 220px;
+            animation: skeletonPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes skeletonPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .projects-welcome h2 { font-size: 1.4rem; }
+            .register-cta { flex-direction: column; text-align: center; }
+            .register-cta-actions { justify-content: center; }
+            .projects-nav-inner { height: 56px; }
+        }
+
+        @media (max-width: 480px) {
+            .projects-content { padding: 80px 1rem 2rem; }
+            .projects-nav-left h1 { font-size: 0.95rem; }
+        }
+    </style>
+    <script src="/site-monitor.js" defer></script>
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="projects-nav">
+        <div class="projects-nav-inner">
+            <div class="projects-nav-left">
+                <a href="/"><img loading="eager" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio" width="36" height="36"></a>
+                    <h1>Live Data Collection Projects</h1>
+            </div>
+            <div class="projects-nav-right">
+                <div class="projects-user-info" id="user-info" style="display:none;">
+                    <span class="projects-user-name" id="user-name-display"></span>
+                    <span class="projects-user-badge" id="user-type-badge"></span>
+                </div>
+                <!-- Auth buttons — shown to non-logged-in users -->
+                <div id="auth-buttons">
+                    <a href="/auth" class="nav-link-btn nav-link-outline">Login</a>
+                    <a href="/auth" class="nav-link-btn nav-link-primary">Register</a>
+                </div>
+                <!-- Dashboard link — shown to logged-in users -->
+                <a href="#" class="nav-dashboard-link" id="dashboard-link" style="display:none;">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="projects-content" id="main-content">
+        <!-- Welcome -->
+        <div class="projects-welcome" id="welcome-section">
+            <h2 id="welcome-text">Live Data Collection Projects</h2>
+            <p>Browse active opportunities. Register or log in to apply and start working with our team.</p>
+        </div>
+
+        <!-- Registration CTA for non-logged-in users -->
+        <div class="register-cta" id="register-cta">
+            <div class="register-cta-text">
+                <h3>Join Teanbris Studio</h3>
+                <p>Create a free account to apply for projects and start earning. Google sign-in available.</p>
+            </div>
+            <div class="register-cta-actions">
+                <a href="/auth" class="cta-btn cta-btn-primary">Register Now</a>
+                <button class="cta-btn cta-btn-google" id="google-signin-btn">
+                    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Sign in with Google
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Indicator -->
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span>Live Opportunities</span>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { getFirestore, collection, getDocs, query, doc, getDoc, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+        import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
+            authDomain: "teanbris-studio.firebaseapp.com",
+            projectId: "teanbris-studio",
+            storageBucket: "teanbris-studio.firebasestorage.app",
+            messagingSenderId: "767155722425",
+            appId: "1:767155722425:web:30b4173fd549c3c0326368",
+            measurementId: "G-RTW93ZC0S1"
+        };
+
+        let app;
+        const existingApps = getApps();
+        if (existingApps.length > 0) {
+            app = existingApps[0];
+        } else {
+            app = initializeApp(firebaseConfig);
+        }
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        let userData = null;
+
+        // Google Sign-In Button
+        const googleBtn = document.getElementById('google-signin-btn');
+        googleBtn.addEventListener('click', async () => {
+            try {
+                googleBtn.disabled = true;
+                googleBtn.textContent = 'Signing in...';
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                console.error('Google sign-in error:', err);
+                if (err.code !== 'auth/popup-closed-by-user') {
+                    alert('Sign-in failed: ' + err.message);
+                }
+                googleBtn.disabled = false;
+                googleBtn.innerHTML = `<svg viewBox="0 0 24 24" style="width:18px;height:18px;"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Sign in with Google`;
+            }
+        });
+
+        // Check Auth State
+        onAuthStateChanged(auth, async (user) => {
+            const authButtons = document.getElementById('auth-buttons');
+            const registerCta = document.getElementById('register-cta');
+            const userInfo = document.getElementById('user-info');
+            const dashboardLink = document.getElementById('dashboard-link');
+
+            if (user) {
+                // User is logged in
+                authButtons.style.display = 'none';
+                registerCta.style.display = 'none';
+                userInfo.style.display = 'flex';
+                dashboardLink.style.display = 'block';
+
+                // Fetch user data from Firestore
+                try {
+                    const snap = await getDoc(doc(db, 'users', user.uid));
+                    if (snap.exists()) {
+                        userData = snap.data();
+                        const name = userData.name || user.displayName || user.email.split('@')[0];
+                        document.getElementById('user-name-display').textContent = name;
+                        document.getElementById('welcome-text').textContent = `Welcome, ${name}`;
+
+                        const badge = document.getElementById('user-type-badge');
+                        const typeLabels = { individual: 'Individual', vendor: 'Vendor', company: 'Company' };
+                        if (userData.type) {
+                            badge.textContent = typeLabels[userData.type] || userData.type;
+                            badge.classList.add(`badge-type-${userData.type}`);
+                        }
+
+                        // Route all signed-in users to the served dashboard entrypoint.
+                        dashboardLink.href = '/account/dashboard';
+                    } else {
+                        // New user, no profile yet — redirect to create profile
+                        document.getElementById('user-name-display').textContent = user.displayName || user.email.split('@')[0];
+                        document.getElementById('welcome-text').textContent = `Welcome, ${user.displayName || user.email.split('@')[0]}`;
+                        dashboardLink.href = '/auth';
+                        dashboardLink.textContent = 'Complete Profile';
+                    }
+                } catch (e) {
+                    console.error('User data error:', e);
+                }
+
+                // Update welcome text
+                const p = document.getElementById('welcome-section').querySelector('p');
+                if (p) p.textContent = 'Browse active opportunities matching your profile. Click "View & Join" to apply.';
+
+            } else {
+                // User not logged in
+                authButtons.style.display = 'flex';
+                registerCta.style.display = 'flex';
+                userInfo.style.display = 'none';
+                dashboardLink.style.display = 'none';
+                document.getElementById('welcome-text').textContent = 'Live Data Collection Projects';
+                const p = document.getElementById('welcome-section').querySelector('p');
+                if (p) p.textContent = 'Browse active opportunities. Register or log in to apply and start working with our team.';
+                userData = null;
+            }
+            loadProjects();
+        });
+
+        // ============================================
+        // Load Live Projects from Firestore
+        // ============================================
+        async function loadProjects() {
+            const grid = document.getElementById('projects-grid');
+
+            try {
+                const projectsQuery = query(
+                    collection(db, 'projects'),
+                    orderBy('createdAt', 'desc')
+                );
+
+                onSnapshot(projectsQuery, (snapshot) => {
+                    const projects = snapshot.docs.map(d => ({
+                        id: d.id,
+                        ...d.data()
+                    }));
+
+                    const userType = userData?.type || 'individual';
+                    const filtered = projects.filter(p => {
+                        if (!p.forTypes || p.forTypes.length === 0) return true;
+                        return p.forTypes.includes(userType) || p.forTypes.includes('all');
+                    });
+
+                    renderProjects(filtered);
+                }, (err) => {
+                    console.error('Projects listener error:', err);
+                    fetchProjectsFallback();
+                });
+            } catch (e) {
+                console.error('Load projects error:', e);
+                fetchProjectsFallback();
+            }
+        }
+
+        async function fetchProjectsFallback() {
+            try {
+                const projectsQuery = query(collection(db, 'projects'), orderBy('createdAt', 'desc'));
+                const snapshot = await getDocs(projectsQuery);
+                const projects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderProjects(projects);
+            } catch (e) {
+                console.error('Fallback error:', e);
+                renderProjects([]);
+            }
+        }
+
+        function renderProjects(projects) {
+            const grid = document.getElementById('projects-grid');
+
+            if (projects.length === 0) {
+                grid.innerHTML = `
+                    <div class="projects-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                        <h3>No live projects right now</h3>
+                        <p>New projects will appear here as they go live. Check back soon!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = projects.map(project => {
+                const statusClass = {
+                    'live': 'status-live',
+                    'upcoming': 'status-upcoming',
+                    'completed': 'status-completed'
+                }[project.status] || 'status-live';
+
+                const statusLabel = {
+                    'live': 'Live',
+                    'upcoming': 'Upcoming',
+                    'completed': 'Completed'
+                }[project.status] || 'Live';
+
+                // Only show language tags for audio/language-related work types
+                const audioTypes = ['Recording', 'Annotation', 'Translation', 'Transcription'];
+                const isAudioType = project.workType && audioTypes.includes(project.workType);
+                const tags = isAudioType
+                    ? (project.languages || []).map(tag =>
+                        `<span class="project-meta-tag">${escapeHtml(tag)}</span>`
+                    ).join('')
+                    : '';
+
+                const forTypes = (project.forTypes || ['all']).map(type => {
+                    const colors = {
+                        'individual': 'badge-type-individual',
+                        'vendor': 'badge-type-vendor',
+                        'company': 'badge-type-company',
+                        'all': ''
+                    };
+                    return `<span class="project-type-tag ${colors[type] || ''}">${type}</span>`;
+                }).join('');
+
+                const date = formatTimestamp(project.createdAt);
+
+                // Route logged-in users to dashboard, guests to auth
+                const joinHref = userData ? '/account/dashboard/projects' : '/auth';
+                const joinLabel = userData ? 'View & Join' : 'Register to Join';
+
+                return `
+                    <div class="project-card">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">${escapeHtml(project.name || project.title || 'Untitled Project')}</h3>
+                            <span class="project-status-badge ${statusClass}">${statusLabel}</span>
+                        </div>
+                        <div class="project-card-desc">${formatProjectDescriptionHtml(project.description || 'No description provided.')}</div>
+                        ${project.workType ? `<div style="margin-bottom:0.5rem;"><span class="project-meta-tag" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.2);">${escapeHtml(project.workType)}</span></div>` : ''}
+                        ${tags ? `<div class="project-card-meta">${tags}</div>` : ''}
+                        <div class="project-card-footer">
+                            <span class="project-date">Posted: ${date}</span>
+                            <div style="display:flex;align-items:center;gap:0.5rem;">
+                                <div class="project-type-tags">${forTypes}</div>
+                                <a href="${joinHref}" class="project-join-btn">${joinLabel}</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatTimestamp(ts) {
+            if (!ts) return '—';
+            try {
+                const date = ts.toDate ? ts.toDate() : new Date(ts);
+                return date.toLocaleDateString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+            } catch { return '—'; }
+        }
+
+        const PROJECT_SECTION_MARKERS = [
+            'Payment Details',
+            'Task Details',
+            'Requirements',
+            'Eligibility',
+            'Project Duration',
+            'Contact',
+            'Note',
+            'Compensation',
+            'Payout',
+            'Rate',
+            'Rates',
+            'Location',
+            'Languages',
+            'Work Type',
+            'Deadline',
+            'Deliverables',
+            'How to Apply'
+        ];
+        const STRUCTURED_BULLET_PATTERN = /^[-*\u2022\u25CF\u25AA\u25E6]\s+/u;
+        const STRUCTURED_NUMBER_PATTERN = /^\d+[.)]\s+/;
+        const STRUCTURED_EMOJI_PATTERN = /^(?:\u{1F4CC}|\u{1F4CB}|\u{1F9FE}|\u2705|\u{1F3AF}|\u23F3|\u{1F4DE}|\u{1F4F1}|\u{1F4DD}|\u26A0\uFE0F?)/u;
+
+        function escapeRegex(value) {
+            return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function normalizeProjectDescription(text) {
+            if (!text) return '';
+
+            const markerPattern = PROJECT_SECTION_MARKERS.map(escapeRegex).join('|');
+
+            return String(text)
+                .replace(/\r\n?/g, '\n')
+                .replace(/[ \t]+\n/g, '\n')
+                .replace(/\s+(?=(?:\u{1F4CC}|\u{1F4CB}|\u{1F9FE}|\u2705|\u{1F3AF}|\u23F3|\u{1F4DE}|\u{1F4F1}|\u{1F4DD}|\u26A0\uFE0F?))/gu, '\n')
+                .replace(new RegExp(`([.!?])\\s+(?=(?:${markerPattern})\\b)`, 'gi'), '$1\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        function isStructuredDescriptionLine(line) {
+            const trimmed = line.trim();
+            return STRUCTURED_BULLET_PATTERN.test(trimmed) ||
+                STRUCTURED_NUMBER_PATTERN.test(trimmed) ||
+                STRUCTURED_EMOJI_PATTERN.test(trimmed) ||
+                new RegExp(`^(?:${PROJECT_SECTION_MARKERS.map(escapeRegex).join('|')})\\b`, 'i').test(trimmed) ||
+                /^[A-Z][A-Za-z/&() -]{1,32}:\s+/.test(trimmed);
+        }
+
+        function formatDescriptionLine(line) {
+            const withoutBullet = line.trim().replace(STRUCTURED_BULLET_PATTERN, '').replace(STRUCTURED_NUMBER_PATTERN, '');
+            const withoutEmoji = withoutBullet.replace(STRUCTURED_EMOJI_PATTERN, '').trimStart();
+            const labelMatch = withoutEmoji.match(/^([^:]{1,32}:)\s*(.+)$/);
+
+            if (labelMatch) {
+                return `<strong>${escapeHtml(labelMatch[1])}</strong> ${escapeHtml(labelMatch[2])}`;
+            }
+
+            return escapeHtml(withoutEmoji);
+        }
+
+        function formatProjectDescriptionHtml(text) {
+            const normalized = normalizeProjectDescription(text);
+            if (!normalized) {
+                return '<p>No description provided.</p>';
+            }
+
+            const lines = normalized.split('\n').map((line) => line.trim()).filter(Boolean);
+            if (lines.length === 0) {
+                return '<p>No description provided.</p>';
+            }
+
+            const hasStructuredLines = lines.some(isStructuredDescriptionLine);
+            if (!hasStructuredLines) {
+                return `<p>${lines.map((line) => escapeHtml(line)).join('<br>')}</p>`;
+            }
+
+            const chunks = [];
+            let paragraphLines = [];
+            let pointLines = [];
+
+            const flushParagraph = () => {
+                if (!paragraphLines.length) return;
+                chunks.push(`<p>${paragraphLines.map((line) => escapeHtml(line)).join('<br>')}</p>`);
+                paragraphLines = [];
+            };
+
+            const flushPoints = () => {
+                if (!pointLines.length) return;
+                chunks.push(`<ul class="project-card-points">${pointLines.map((line) => `<li>${formatDescriptionLine(line)}</li>`).join('')}</ul>`);
+                pointLines = [];
+            };
+
+            lines.forEach((line) => {
+                if (isStructuredDescriptionLine(line)) {
+                    flushParagraph();
+                    pointLines.push(line);
+                } else {
+                    flushPoints();
+                    paragraphLines.push(line);
+                }
+            });
+
+            flushParagraph();
+            flushPoints();
+
+            return chunks.join('');
+        }
+
+        function escapeHtml(txt) {
+            if (!txt) return '';
+            const div = document.createElement('div');
+            div.textContent = txt;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+
+</html>

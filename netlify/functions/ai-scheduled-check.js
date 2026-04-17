@@ -1,0 +1,42 @@
+/* ============================================
+   TEANBRIS STUDIO — AI Scheduled Health Check
+   Netlify Scheduled Function — Runs every hour
+   Triggers a full site scan via the ai-monitor function
+   ============================================ */
+
+const SITE_BASE = 'https://teanbrisstudio.in';
+
+exports.handler = async (event) => {
+    console.log('[AI Cron] Scheduled health check triggered at', new Date().toISOString());
+
+    try {
+        // Call the ai-monitor function with site-check action
+        const response = await fetch(`${SITE_BASE}/.netlify/functions/ai-monitor`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'site-check' })
+        });
+
+        const result = await response.json();
+        console.log('[AI Cron] Health check complete:', result.report?.summary || 'done');
+
+        return {
+            statusCode: 200,
+            body: JSON.stringify({
+                success: true,
+                message: 'Scheduled health check complete',
+                summary: result.report?.summary || 'Check completed',
+                timestamp: new Date().toISOString()
+            })
+        };
+    } catch (error) {
+        console.error('[AI Cron] Scheduled check failed:', error);
+        return {
+            statusCode: 500,
+            body: JSON.stringify({
+                success: false,
+                error: error.message
+            })
+        };
+    }
+};

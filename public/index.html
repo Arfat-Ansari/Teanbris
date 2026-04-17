@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Teanbris Studio - Data Collection & Annotation Platform | Arfat Ansari</title>
+    <meta name="title" content="Teanbris Studio - Data Collection & Annotation Platform | Arfat Ansari">
+    <meta name="description"
+        content="Teanbris Studio is a data collection and annotation platform by Arfat Ansari for voice, image, text, and vendor-managed dataset projects.">
+    <meta name="keywords"
+        content="Teanbris, Teanbris Studio, Arfat Ansari, data collection platform, data annotation platform, annotation projects, voice recording, image collection, text data, data labelling, dataset delivery">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://teanbrisstudio.in/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://teanbrisstudio.in/">
+    <meta property="og:title" content="Teanbris Studio - Data Collection & Annotation Platform | Arfat Ansari">
+    <meta property="og:description"
+        content="Teanbris Studio is a data collection and annotation platform by Arfat Ansari for voice, image, text, and vendor-managed dataset projects.">
+    <meta property="og:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+    <meta property="og:site_name" content="Teanbris Studio">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teanbris Studio - Data Collection & Annotation Platform | Arfat Ansari">
+    <meta name="twitter:description"
+        content="Teanbris Studio is a data collection and annotation platform by Arfat Ansari for voice, image, text, and vendor-managed dataset projects.">
+    <meta name="twitter:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta name="twitter:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="video-styles.css">
+    <!-- Site Config & SEO -->
+    <script src="site-config.js" defer></script>
+    <script src="site-monitor.js" defer></script>
+    <script src="ai-watchdog.js" defer></script>
+
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="logo.png" as="image">
+    <link rel="preload" href="styles.css?v=3" as="style">
+
+    <!-- Performance: DNS Prefetch for third-party domains -->
+    <link rel="dns-prefetch" href="https://www.gstatic.com">
+    <link rel="dns-prefetch" href="https://res.cloudinary.com">
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+</head>
+
+<body>
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Scroll Progress Bar -->
+    <!-- (created dynamically by script.js) -->
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img fetchpriority="high" loading="eager" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio - Data Collection and Annotation Platform" class="logo-img" width="40"
+                    height="40">
+                <span class="logo-text">Teanbris Studio</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/ai-data-services" class="nav-link">AI Data Services</a></li>
+                <li><a href="/services" class="nav-link">Services</a></li>
+                <li><a href="/about" class="nav-link">About</a></li>
+                <li><a href="/process" class="nav-link">Process</a></li>
+                <li><a href="/contact" class="nav-link">Contact</a></li>
+                <li><a href="/auth" class="nav-link auth-trigger">Login / Register</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- ============================================
+         HERO SECTION — Cinematic Video Background
+         ============================================ -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <!-- Background Video — Hero loop -->
+                <div class="hero-video-wrapper">
+                    <!-- Hero video via Streamable CDN — eliminates 47MB local file -->
+                    <iframe class="hero-video hero-video--iframe" id="hero-video"
+                        src="https://streamable.com/e/r9s985?autoplay=1&muted=1&loop=1&controls=0"
+                        allow="autoplay; fullscreen" allowfullscreen
+                        frameborder="0" scrolling="no" aria-hidden="true"
+                        loading="lazy" title="Hero background video"></iframe>
+                </div>
+                <div class="hero-film-frame" aria-hidden="true">
+                    <span class="hero-film-frame__line hero-film-frame__line--tl"></span>
+                    <span class="hero-film-frame__line hero-film-frame__line--tr"></span>
+                    <span class="hero-film-frame__line hero-film-frame__line--bl"></span>
+                    <span class="hero-film-frame__line hero-film-frame__line--br"></span>
+                </div>
+                <div class="hero-video-status" aria-hidden="true">
+                    <span class="hero-video-status__dot"></span>
+                    <span class="hero-video-status__label">4K Motion Loop</span>
+                </div>
+                <!-- Cinematic Overlays -->
+                <div class="hero-overlay"></div>
+                <div class="hero-gradient"></div>
+                <div class="hero-noise"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span class="eyebrow-text">Data Collection | Annotation | Vendor Network</span>
+                </div>
+                <h1 class="hero-title">
+                    Teanbris Studio<br>
+                    <span class="title-accent">Data Collection & Annotation</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Teanbris Studio connects vendors, manages structured collection workflows, and delivers quality-checked
+                    voice, image, text, and multimodal datasets for client projects.
+                </p>
+                <div class="hero-cta">
+                    <a href="/auth?mode=register" class="btn btn-primary btn-glow" style="background: linear-gradient(135deg, #a855f7, #7e22ce); border: none; padding: 1.1rem 2.2rem; transform: scale(1.05);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px; margin-right: 10px; display: inline-block; vertical-align: middle;">
+                            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <line x1="20" y1="8" x2="20" y2="14" />
+                            <line x1="23" y1="11" x2="17" y2="11" />
+                        </svg>
+                        <span style="font-weight: 700; letter-spacing: 0.5px;">Work With Us (Register)</span>
+                    </a>
+                    <a href="/contact" class="btn btn-outline" style="border-color: rgba(255,255,255,0.4); background: rgba(0,0,0,0.4); padding: 1.1rem 2.2rem;">
+                        <span>Request Delivery Plan</span>
+                    </a>
+                </div>
+                <div class="hero-meta" aria-label="Studio highlights">
+                    <span class="hero-meta-item">SOP-Driven Execution</span>
+                    <span class="hero-meta-item">Multi-Layer QA</span>
+                    <span class="hero-meta-item">Production Readiness</span>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="hero-scroll-indicator" aria-hidden="true">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span class="scroll-text">Scroll</span>
+            </div>
+        </section>
+
+        <!-- ============================================
+         LIVE PROJECTS NOTIFICATION SECTION
+         ============================================ -->
+        <section class="section home-live-projects" id="live-projects-sec">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-label">Active Opportunities</span>
+                    <h2 class="section-title">Live Projects & Services</h2>
+                    <p class="section-desc">Teanbris Studio runs active data collection and annotation projects. If you are looking for voice, image, text, or review work, explore our live opportunities below.</p>
+                </div>
+
+                <div id="homepage-projects-grid" class="projects-grid home-projects-grid">
+                    <!-- Dynamically loaded by JS -->
+                    <div class="home-projects-empty">Loading active projects...</div>
+                </div>
+
+                <div class="home-project-actions" style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                    <a href="/projects" class="btn btn-outline">View All Opportunities</a>
+                    <a href="/auth?mode=register" class="btn btn-primary btn-glow">Work With Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         AI DATA PRIORITY SECTION
+         ============================================ -->
+        <section class="ai-priority-section section section-video-bg" id="ai-data-priority">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="TECH SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--tech"></div>
+            </div>
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-label">Core Services</span>
+                    <h2 class="section-title">Collection, Annotation & Review</h2>
+                    <p class="section-desc">We provide structured data collection and annotation services for voice,
+                        image, text, and multimodal projects. Our workflows are built on documented SOPs, governed
+                        execution controls, and validation checkpoints required for dependable delivery.
+                    </p>
+                </div>
+                <div class="ai-priority-panel reveal-on-scroll" data-delay="120">
+                    <ul class="ai-priority-list">
+                        <li>Data Annotation & Labeling</li>
+                        <li>Image, Video & Text Data Processing</li>
+                        <li>AI Training Data Preparation</li>
+                        <li>Data Collection & Categorization</li>
+                        <li>Quality Assurance & Task Management</li>
+                    </ul>
+                    <p class="ai-priority-experience">Delivery quality is controlled through SOP compliance, reviewer
+                        calibration, defect-rate monitoring, and acceptance-based release criteria.</p>
+                    <div class="ai-priority-actions">
+                        <a href="/contact#contact-form" class="btn btn-primary btn-glow">Request Data Services</a>
+                        <a href="/ai-data-services" class="btn btn-ghost">View Collection Capabilities</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         SERVICES SECTION - Video-Backed Premium Cards
+         ============================================ -->
+        <section class="services-preview section section-video-bg" id="services-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="PROCESS SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--services"></div>
+            </div>
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-label">Execution Capabilities</span>
+                    <h2 class="section-title">Enterprise Delivery Stack</h2>
+                    <p class="section-desc">Capability lines aligned to enterprise operations, throughput control, and
+                        delivery reliability.</p>
+                </div>
+
+                <div class="services-grid services-grid--4col">
+                    <!-- 1.mp4 - AI Data Services -->
+                    <div class="service-card service-card--video reveal-on-scroll" data-delay="0">
+                        <div class="card-glow"></div>
+                        <div class="card-video-bg">
+                            <video src="1.mp4" muted loop playsinline preload="none" data-loop-video
+                                aria-hidden="true"></video>
+                            <div class="card-video-overlay"></div>
+                        </div>
+                        <div class="card-content-inner">
+                            <h3>Data Collection & Annotation Services</h3>
+                            <p class="card-video-desc">Managed AI data pipelines covering annotation, validation, and
+                                controlled throughput at production scale.</p>
+                            <ul class="service-list">
+                                <li>Schema-Led Annotation</li>
+                                <li>Training Data Readiness</li>
+                                <li>QA Governance & Validation</li>
+                            </ul>
+                            <a href="/ai-data-services" class="card-link">Explore AI Data Services</a>
+                        </div>
+                    </div>
+
+                    <!-- 2.mp4 - Video Communication Support -->
+                    <div class="service-card service-card--video reveal-on-scroll" data-delay="150">
+                        <div class="card-glow"></div>
+                        <div class="card-video-bg">
+                            <video src="Creative & Media Prompt.mp4" muted loop playsinline preload="none"
+                                data-loop-video aria-hidden="true"></video>
+                            <div class="card-video-overlay"></div>
+                        </div>
+                        <div class="card-content-inner">
+                            <h3>Video Communication Support</h3>
+                            <p class="card-video-desc">Video communication support for stakeholder updates, release
+                                communication, and release reporting continuity.</p>
+                            <ul class="service-list">
+                                <li>Post-Production Operations</li>
+                                <li>Campaign Communication Assets</li>
+                                <li>Executive Narrative Videos</li>
+                            </ul>
+                            <a href="/services#video-editing" class="card-link">Explore Video Communication Support</a>
+                        </div>
+                    </div>
+
+                    <!-- 3.mp4 - Coding & Development -->
+                    <div class="service-card service-card--video reveal-on-scroll" data-delay="300">
+                        <div class="card-glow"></div>
+                        <div class="card-video-bg">
+                            <video src="Web & Software Prompt.mp4" muted loop playsinline preload="none"
+                                data-loop-video aria-hidden="true"></video>
+                            <div class="card-video-overlay"></div>
+                        </div>
+                        <div class="card-content-inner">
+                            <h3>Software & Data Infrastructure</h3>
+                            <p class="card-video-desc">Engineering support for web systems, data tooling, and validation
+                                infrastructure required for dependable operations.</p>
+                            <ul class="service-list">
+                                <li>Application Engineering</li>
+                                <li>Data Infrastructure</li>
+                                <li>Validation Tooling</li>
+                            </ul>
+                            <div class="tech-stack-mini">
+                                <span class="tech-badge">Java</span>
+                                <span class="tech-badge">Node</span>
+                                <span class="tech-badge">React</span>
+                                <span class="tech-badge">SQL</span>
+                            </div>
+                            <a href="/services#software" class="card-link">Explore Software Infrastructure</a>
+                        </div>
+                    </div>
+
+                    <!-- 4.mp4 - Strategy & Management -->
+                    <div class="service-card service-card--video reveal-on-scroll" data-delay="450">
+                        <div class="card-glow"></div>
+                        <div class="card-video-bg">
+                            <video src="Strategy & Management Prompt.mp4" muted loop playsinline
+                                preload="none" data-loop-video aria-hidden="true"></video>
+                            <div class="card-video-overlay"></div>
+                        </div>
+                        <div class="card-content-inner">
+                            <h3>Program Governance</h3>
+                            <p class="card-video-desc">Governance frameworks for controlled execution, risk mitigation,
+                                and
+                                measurable delivery.</p>
+                            <ul class="service-list">
+                                <li>Execution Governance</li>
+                                <li>Workflow Controls</li>
+                                <li>Delivery Strategy</li>
+                                <li>Throughput Planning</li>
+                            </ul>
+                            <a href="/services#strategy" class="card-link">Explore Program Governance</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-strip">
+                    <div class="workflow-sequence" data-workflow-sequence
+                        aria-label="Start Plan Execute Deliver workflow">
+                        <span class="workflow-word">Start</span>
+                        <span class="workflow-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="workflow-word">Plan</span>
+                        <span class="workflow-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="workflow-word">Execute</span>
+                        <span class="workflow-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="workflow-word">Deliver</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         BRAND REEL - Logo Video Showcase (16:9, zoomed to crop watermark)
+         ============================================ -->
+        <section class="brand-reel section" id="brand-reel">
+            <div class="container">
+                <div class="brand-reel__wrapper reveal-on-scroll">
+                    <!-- 16:9 Responsive Video Container -->
+                    <div class="brand-reel__frame">
+                        <video class="brand-reel__video brand-reel__video--zoomed" id="brand-reel-video" autoplay muted
+                            loop data-loop-video playsinline preload="metadata" aria-hidden="true">
+                            <source src="Logo_Incorporated_Into_Video.mp4" type="video/mp4">
+                            <track kind="captions" srclang="en" label="No spoken audio" src="/captions/empty.vtt" default>
+                        </video>
+
+                        <!-- Cinematic Dark Overlay -->
+                        <div class="brand-reel__overlay"></div>
+
+                        <!-- Headline Overlay -->
+                        <div class="brand-reel__content">
+                            <span class="brand-reel__eyebrow">Support Capability</span>
+                            <h2 class="brand-reel__headline">Communication Support<br>for Program Delivery</h2>
+                        </div>
+                    </div>
+
+                    <!-- CTA Below Video -->
+                    <div class="brand-reel__cta">
+                        <a href="/contact" class="btn btn-primary btn-glow">
+                            <span>Request Support Scope</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         DELIVERY METRICS SECTION
+         ============================================ -->
+        <section class="impact-section section section-video-bg" id="impact-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="RESULTS SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--results"></div>
+            </div>
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-label">Track Record</span>
+                    <h2 class="section-title">Delivery Metrics</h2>
+                    <p class="section-desc">Operational indicators used to track execution reliability.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-block reveal-on-scroll" data-delay="0">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-suffix">+</span>
+                        <p class="stat-label">Programs Delivered</p>
+                    </div>
+                    <div class="stat-block reveal-on-scroll" data-delay="150">
+                        <span class="stat-number" data-target="98">0</span>
+                        <span class="stat-suffix">%</span>
+                        <p class="stat-label">Acceptance Rate</p>
+                    </div>
+                    <div class="stat-block reveal-on-scroll" data-delay="300">
+                        <span class="stat-number" data-target="3">0</span>
+                        <span class="stat-suffix">x</span>
+                        <p class="stat-label">Throughput Gain</p>
+                    </div>
+                    <div class="stat-block reveal-on-scroll" data-delay="450">
+                        <span class="stat-number" data-target="4">0</span>
+                        <span class="stat-suffix">+</span>
+                        <p class="stat-label">Years in Operations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ============================================
+         PORTFOLIO / SELECTED WORKS
+         ============================================ -->
+        <section class="portfolio-section section section-video-bg" id="portfolio-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="PORTFOLIO SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--portfolio"></div>
+            </div>
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-label">Supporting Outputs</span>
+                    <h2 class="section-title">Communication Samples</h2>
+                    <p class="section-desc">Video production examples used as a supporting capability alongside core AI
+                        data operations.</p>
+                </div>
+
+                <div class="video-masonry">
+                    <!-- Video 1 -->
+                    <div class="video-item featured reveal-on-scroll">
+                        <div class="video-wrapper">
+                            <video
+                                src="https://res.cloudinary.com/dvhqib73l/video/upload/v1768944314/Soda_Juice_Ads_pmb4rz.mp4"
+                                loop muted playsinline preload="none" data-loop-video></video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Commercial: Soda Juice Ad</h3>
+                            <span>Video Communication Support</span>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="video-item reveal-on-scroll" data-delay="100">
+                        <div class="video-wrapper">
+                            <video
+                                src="https://res.cloudinary.com/dvhqib73l/video/upload/v1768944316/final_centa_1_jmz0oz.mp4"
+                                loop muted playsinline preload="none" data-loop-video></video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Cinematic: Centa Communication Cut</h3>
+                            <span>Visual Effects</span>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="video-item reveal-on-scroll" data-delay="200">
+                        <div class="video-wrapper">
+                            <video
+                                src="https://res.cloudinary.com/dvhqib73l/video/upload/v1768943993/final-_1_fwmdui.mp4"
+                                loop muted playsinline preload="none" data-loop-video></video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Motion Graphics: Delivery Communication Cut</h3>
+                            <span>Motion Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-cta">
+                    <a href="/portfolio" class="link-arrow">
+                        View Communication Library
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ============================================
+         WHY TEANBRIS SECTION
+         ============================================ -->
+        <section class="why-section section section-video-bg" id="why-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="ABOUT SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--why"></div>
+            </div>
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-label">Why Us</span>
+                    <h2 class="section-title">Operating Model</h2>
+                    <p class="section-desc">Execution principles built for enterprise reliability.</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card reveal-on-scroll" data-delay="0">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h3>Operations-First Delivery</h3>
+                        <p>Collection and annotation remain primary, with engineering and communication support
+                            integrated into one controlled delivery model.</p>
+                    </div>
+
+                    <div class="why-card reveal-on-scroll" data-delay="150">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <h3>Governance Accountability</h3>
+                        <p>Clear ownership, escalation paths, and delivery oversight are maintained across every
+                            workstream.</p>
+                    </div>
+
+                    <div class="why-card reveal-on-scroll" data-delay="300">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                        </div>
+                        <h3>Throughput Control</h3>
+                        <p>Pipelines are structured to maintain throughput, reduce rework, and keep execution
+                            predictable.
+                        </p>
+                    </div>
+
+                    <div class="why-card reveal-on-scroll" data-delay="450">
+                        <div class="why-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                        </div>
+                        <h3>Validation Discipline</h3>
+                        <p>Multi-layer QA and acceptance criteria ensure outputs are validated before delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         TECH & SOFTWARE HIGHLIGHT
+         ============================================ -->
+        <section class="tech-section section section-video-bg" id="tech-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="TECH SECTION.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--tech"></div>
+            </div>
+            <div class="container">
+                <div class="tech-content">
+                    <div class="tech-text reveal-on-scroll">
+                        <span class="section-label">Building Blocks</span>
+                        <h2>Production Technology Stack</h2>
+                        <p>Technologies used across delivery pipelines, validation tooling, and operational systems.
+                        </p>
+                    </div>
+                    <div class="tech-logos">
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="0" title="Java">
+                            <span class="logo-text">JAVA</span>
+                        </div>
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="80" title="Python">
+                            <span class="logo-text">PYTHON</span>
+                        </div>
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="160" title="React">
+                            <span class="logo-text">REACT</span>
+                        </div>
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="240" title="SQL">
+                            <span class="logo-text">SQL</span>
+                        </div>
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="320" title="Node.js">
+                            <span class="logo-text">NODE</span>
+                        </div>
+                        <div class="tech-logo-item reveal-on-scroll" data-delay="400" title="Cloud">
+                            <span class="logo-text">CLOUD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+         CTA SECTION - Conversion Focused
+         ============================================ -->
+        <section class="cta-section section section-video-bg" id="cta-section">
+            <div class="section-video-layer" aria-hidden="true">
+                <video class="section-bg-video" muted loop playsinline preload="none" data-loop-video>
+                    <source src="cta section.mp4" type="video/mp4">
+                </video>
+                <div class="section-video-overlay section-video-overlay--cta"></div>
+            </div>
+            <div class="container">
+                <div class="cta-card reveal-on-scroll">
+                    <h2>Need Delivery Throughput?</h2>
+                    <p>Define your scope and receive an execution plan aligned to enterprise delivery requirements.</p>
+                    <div class="cta-actions">
+                        <a href="/contact" class="btn btn-primary btn-glow btn-lg">Request Delivery Plan</a>
+                        <a href="mailto:official@teanbrisstudio.in" class="btn btn-outline">official@teanbrisstudio.in</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <img decoding="async" src="footer-logo.webp" alt="Teanbris Studio" class="footer-logo-img" width="48" height="48"
+                            loading="lazy">
+                    </a>
+                    <p class="tagline">Data Operations. Governance. Delivery.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="f-col">
+                        <h3>Studio</h3>
+                        <a href="/about">About</a>
+                        <a href="/services">Capabilities</a>
+                        <a href="/process">Process</a>
+                        <a href="/philosophy">Philosophy</a>
+                    </div>
+                    <div class="f-col">
+                        <h3>Services</h3>
+                        <a href="/ai-data-services">AI Data Services</a>
+                        <a href="/services#video-editing">Video Communication Support</a>
+                        <a href="/services#software">Software & Data Infrastructure</a>
+                        <a href="/services#strategy">Program Governance</a>
+                    </div>
+                    <div class="f-col">
+                        <h3>Connect</h3>
+                        <a href="https://www.linkedin.com/in/arfat-ansari-1536753a4/" target="_blank">LinkedIn</a>
+                        <a href="mailto:official@teanbrisstudio.in">Email</a>
+                        <a href="/contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Teanbris Studio. All rights reserved.</p>
+                <p class="footer-location">Delhi, India | Serving Globally</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         FLOATING ACTIONS
+         ============================================ -->
+    <div class="sticky-actions-group">
+        <a href="/contact" class="sticky-cta" id="sticky-cta" aria-label="Request Delivery Plan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Request Plan</span>
+        </a>
+
+        <a href="/auth?mode=register" class="sticky-register" id="sticky-register" aria-label="Vendor Registration">
+            <div class="pulse-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+            <span>Work With Us (Register)</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js?v=20260217" defer></script>
+    <script src="home-projects.js" defer></script>
+
+    <!-- Issue #4 Performance: Lazy load section videos -->
+    <script>
+        // IntersectionObserver for lazy-loading section videos
+        if ('IntersectionObserver' in window) {
+            var videoObs = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        var video = entry.target;
+                        video.play().catch(function(){});
+                        videoObs.unobserve(video);
+                    }
+                });
+            }, { rootMargin: '300px' });
+
+            document.querySelectorAll('.section-bg-video, .card-video-bg video').forEach(function(v) {
+                videoObs.observe(v);
+            });
+        }
+    </script>
+</body>
+
+</html>

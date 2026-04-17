@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Vendor Portal — Teanbris Studio</title>
+    <meta name="description" content="Secure Teanbris Studio portal page.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/account/dashboard/profile">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../logo.png">
+    <link rel="stylesheet" href="../../vendor-portal.css">
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="vendor-body">
+    <nav class="vendor-nav">
+        <div class="vendor-nav-inner">
+            <div class="vendor-nav-left">
+                <img loading="lazy" decoding="async" src="../../logo.webp" alt="Teanbris Studio">
+                <h1>Teanbris Studio</h1>
+                <span class="portal-badge" id="portal-badge">Vendor Portal</span>
+            </div>
+            <div class="vendor-nav-right">
+                <a href="index.html" class="vendor-nav-link">Dashboard</a>
+                <a href="projects.html" class="vendor-nav-link participant-only">Projects</a>
+                <a href="my-projects.html" class="vendor-nav-link participant-only">My Projects</a>
+                <a href="submit-work.html" class="vendor-nav-link participant-only">Submit Work</a>
+                <a href="messages.html" class="vendor-nav-link participant-only">Messages</a>
+                <a href="profile.html" class="vendor-nav-link active">Profile</a>
+                <a href="../../admin.html" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
+                <div class="vendor-nav-user">
+                    <div class="vendor-nav-avatar" id="nav-avatar">?</div>
+                </div>
+                <button class="vendor-logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="vendor-content">
+        <div class="vendor-page-header">
+            <h2>My Profile</h2>
+            <p>View and update your account information</p>
+        </div>
+
+        <div class="vendor-profile-card" id="profile-card">
+            <div class="vendor-loading">
+                <div class="vendor-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../vendor-portal.js"></script>
+    <script>
+        (async function () {
+            await initVendorFirebase();
+            const user = await requireAuth('../../auth.html');
+
+            const isAdmin = user.email === 'official@teanbrisstudio.in';
+            if (isAdmin) {
+                document.querySelectorAll('.participant-only').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-flex');
+            }
+
+            document.getElementById('nav-avatar').textContent = getInitials(user.displayName);
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await vendorSignOut();
+                window.location.href = '../../auth.html';
+            });
+
+            const card = document.getElementById('profile-card');
+
+            try {
+                const profile = await getUserProfile(user.uid);
+                applyDashboardTheme(profile);
+                const data = profile || {};
+
+                card.innerHTML = `
+                    <div class="profile-header">
+                        <div class="profile-avatar">${getInitials(data.name || user.displayName)}</div>
+                        <div class="profile-info">
+                            <h3>${escapeHtml(data.name || user.displayName || 'Vendor')}</h3>
+                            <p>${escapeHtml(data.email || user.email)}</p>
+                        </div>
+                    </div>
+
+                    <form id="profile-form">
+                        <div class="vendor-form-group">
+                            <label for="profile-name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="profile-name" value="${escapeHtml(data.name || user.displayName || '')}" required>
+                        </div>
+                        <div class="vendor-form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" value="${escapeHtml(data.email || user.email || '')}" disabled style="opacity:0.5;">
+                        </div>
+                        <div class="vendor-form-group">
+                            <label for="profile-phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="profile-phone" value="${escapeHtml(data.phone || '')}" required>
+                        </div>
+                        <div class="vendor-form-group">
+                            <label for="profile-company">Company Name</label>
+                            <input type="text" id="profile-company" value="${escapeHtml(data.company || '')}">
+                        </div>
+                        <div class="vendor-form-group">
+                            <label for="profile-type">Account Type</label>
+                            <select id="profile-type">
+                                <option value="individual" ${data.type === 'individual' ? 'selected' : ''}>Individual</option>
+                                <option value="vendor" ${data.type === 'vendor' ? 'selected' : ''}>Vendor</option>
+                                <option value="company" ${data.type === 'company' ? 'selected' : ''}>Company</option>
+                            </select>
+                        </div>
+
+                        <div style="display:flex;gap:0.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.04);margin-top:1.5rem;">
+                            <button type="submit" class="profile-save-btn" id="profile-save-btn">Save Changes</button>
+                            <a href="index.html" style="padding:0.85rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:0.92rem;display:inline-flex;align-items:center;">Cancel</a>
+                        </div>
+                    </form>
+
+                    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.04);">
+                        <div class="profile-detail-grid">
+                            <div class="profile-detail-item">
+                                <span class="label">Account ID</span>
+                                <span class="value" style="font-size:0.78rem;opacity:0.5;">${user.uid}</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <span class="label">Member Since</span>
+                                <span class="value">${formatTimestamp(data.createdAt) || '—'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Save profile
+                document.getElementById('profile-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = document.getElementById('profile-save-btn');
+                    btn.textContent = 'Saving...';
+                    btn.disabled = true;
+
+                    try {
+                        const updateData = {
+                            name: document.getElementById('profile-name').value.trim(),
+                            phone: document.getElementById('profile-phone').value.trim(),
+                            company: document.getElementById('profile-company').value.trim(),
+                            type: document.getElementById('profile-type').value
+                        };
+
+                        await updateUserProfile(user.uid, updateData);
+
+                        // Also update Firebase Auth display name
+                        if (updateData.name) {
+                            await vendorUpdateProfile(user, { displayName: updateData.name });
+                        }
+
+                        showToast('Profile updated successfully!', 'success');
+                    } catch (err) {
+                        console.error('Profile update error:', err);
+                        showToast('Error updating profile', 'error');
+                    } finally {
+                        btn.textContent = 'Save Changes';
+                        btn.disabled = false;
+                    }
+                });
+
+            } catch (err) {
+                console.error('Profile load error:', err);
+                card.innerHTML = `
+                    <div class="vendor-empty">
+                        <h3>Error loading profile</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        })();
+    </script>
+</body>
+
+</html>

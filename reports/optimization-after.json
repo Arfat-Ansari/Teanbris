@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-03-12T22:32:17.828Z",
+  "snapshot": "after",
+  "counts": {
+    "htmlPages": 35,
+    "cssFiles": 9,
+    "jsFiles": 12,
+    "imageFiles": 5,
+    "videoFiles": 17
+  },
+  "sizeSummary": {
+    "htmlBytes": 556502,
+    "cssBytes": 168502,
+    "jsBytes": 161544,
+    "imageBytes": 439039,
+    "videoBytes": 66103249,
+    "totalPublicBytes": 67436455
+  },
+  "seo": {
+    "pagesWithTitle": 34,
+    "pagesWithDescription": 34,
+    "pagesWithCanonical": 34,
+    "pagesWithH1": 33,
+    "pagesWithSchema": 0,
+    "pagesWithSiteConfig": 34,
+    "hasRobots": true,
+    "hasSitemap": true
+  },
+  "performance": {
+    "totalImg": 46,
+    "lazyImg": 35,
+    "eagerImg": 11,
+    "asyncDecodedImg": 46,
+    "lazyImgCoveragePct": 76.09,
+    "totalVideo": 34,
+    "preloadAutoVideo": 0,
+    "preloadMetadataVideo": 2,
+    "preloadNoneVideo": 32,
+    "pagesWithLazyImagesOnly": 24,
+    "pagesWithOptimizer": 11
+  },
+  "backendDelivery": {
+    "hasCompression": true,
+    "hasHsts": true,
+    "hasCsp": true,
+    "hasRateLimit": true,
+    "hasHttpsRedirect": true,
+    "staticCacheConfigured": true,
+    "hasMetricsEndpoint": true
+  },
+  "largestPublicFiles": [
+    {
+      "file": "public/hero.mp4",
+      "bytes": 47334417
+    },
+    {
+      "file": "public/Logo_Incorporated_Into_Video.mp4",
+      "bytes": 5820358
+    },
+    {
+      "file": "public/Web & Software Prompt.mp4",
+      "bytes": 1616002
+    },
+    {
+      "file": "public/3.mp4",
+      "bytes": 1424135
+    },
+    {
+      "file": "public/2.mp4",
+      "bytes": 1184216
+    },
+    {
+      "file": "public/4.mp4",
+      "bytes": 1109909
+    },
+    {
+      "file": "public/Creative & Media Prompt.mp4",
+      "bytes": 993560
+    },
+    {
+      "file": "public/TECH SECTION.mp4",
+      "bytes": 893439
+    },
+    {
+      "file": "public/grok-video-6be8b873-d70c-4414-b491-e857a0477de9.mp4",
+      "bytes": 883747
+    },
+    {
+      "file": "public/PORTFOLIO SECTION.mp4",
+      "bytes": 769137
+    },
+    {
+      "file": "public/ABOUT SECTION.mp4",
+      "bytes": 735962
+    },
+    {
+      "file": "public/TESTIMONIALS SECTION.mp4",
+      "bytes": 707927
+    },
+    {
+      "file": "public/cta section.mp4",
+      "bytes": 623586
+    },
+    {
+      "file": "public/Strategy & Management Prompt.mp4",
+      "bytes": 558556
+    },
+    {
+      "file": "public/1.mp4",
+      "bytes": 529554
+    }
+  ]
+}
