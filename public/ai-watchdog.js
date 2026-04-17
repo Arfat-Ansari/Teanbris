@@ -11,6 +11,18 @@
 (function () {
     'use strict';
 
+    const normalizedPath = window.location.pathname
+        .replace(/\/+$/, '')
+        .replace(/\.html$/i, '')
+        .toLowerCase() || '/';
+    const isPrivatePath = normalizedPath === '/admin' ||
+        normalizedPath === '/admin-setup' ||
+        normalizedPath === '/auth' ||
+        normalizedPath === '/login' ||
+        normalizedPath === '/reset-password' ||
+        normalizedPath.startsWith('/account/dashboard');
+
+    if (isPrivatePath) return;
     if (window.__teanbrisWatchdogActive) return;
     window.__teanbrisWatchdogActive = true;
 

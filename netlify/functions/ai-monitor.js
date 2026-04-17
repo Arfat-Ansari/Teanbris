@@ -13,7 +13,7 @@ const SITE_BASE = 'https://teanbrisstudio.in';
 const SITE_PAGES = [
     '/', '/about', '/services', '/ai-data-services',
     '/process', '/philosophy', '/portfolio', '/contact',
-    '/projects', '/auth'
+    '/projects'
 ];
 
 const CORS_HEADERS = {
@@ -130,6 +130,7 @@ async function writeToFirestore(data) {
 // ============================================
 async function handleAnalyzeLogs(healthData) {
     const prompt = `Analyze these health monitoring logs from Teanbris Studio and provide a structured diagnosis.
+Do not mention specific project titles, content names, or user-submitted labels. Refer only to generic pages, routes, or modules.
 
 LOGS:
 ${JSON.stringify(healthData, null, 2)}
@@ -173,6 +174,7 @@ Respond with this exact JSON structure:
 // ============================================
 async function handleUserIssue(issueData, pageUrl) {
     const prompt = `A user on Teanbris Studio just encountered this issue on page "${pageUrl}".
+Do not mention specific project titles, content names, or user-submitted labels. Refer only to generic pages, routes, or modules.
 
 ISSUE DATA:
 ${JSON.stringify(issueData, null, 2)}
@@ -248,7 +250,8 @@ async function handleSiteCheck() {
     );
     const failedPages = results.filter(r => !r.ok);
 
-    const prompt = `You are the AI health monitor for Teanbris Studio. Here are the results of a scheduled site-wide health check:
+    const prompt = `You are the AI health monitor for Teanbris Studio. Here are the results of a scheduled site-wide health check.
+Do not mention specific project titles, content names, or user-submitted labels. Refer only to generic pages, routes, or modules.
 
 RESULTS:
 ${JSON.stringify(results, null, 2)}

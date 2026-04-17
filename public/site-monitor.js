@@ -6,6 +6,19 @@
 (function () {
     'use strict';
 
+    const normalizedPath = window.location.pathname
+        .replace(/\/+$/, '')
+        .replace(/\.html$/i, '')
+        .toLowerCase() || '/';
+    const isPrivatePath = normalizedPath === '/admin' ||
+        normalizedPath === '/admin-setup' ||
+        normalizedPath === '/auth' ||
+        normalizedPath === '/login' ||
+        normalizedPath === '/reset-password' ||
+        normalizedPath.startsWith('/account/dashboard');
+
+    if (isPrivatePath) return;
+
     const MONITOR_CONFIG = {
         maxQueueSize: 20,
         flushIntervalMs: 30000,     // Flush every 30s
