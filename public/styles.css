@@ -2175,8 +2175,8 @@ body.reduced-media-mode .service-card--video video {
    SCROLL-REVEAL SYSTEM
    ============================================ */
 .reveal-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
+    opacity: 1; /* Changed from 0 to fix visibility issues */
+    transform: translateY(0); /* Changed to prevent layout shift */
     transition: opacity 0.7s var(--ease-out-expo),
         transform 0.7s var(--ease-out-expo);
 }
