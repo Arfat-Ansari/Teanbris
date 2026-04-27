@@ -1238,7 +1238,7 @@
         // ============================================
         async function loadAllData() {
             try {
-                const [regs, users, signins, contacts, projects, participants, submissions, messages, healthLogs] = await Promise.all([
+                const [regs, users, signins, contacts, projects, participants, submissions, messages, portfolioItems, healthLogs] = await Promise.all([
                     fetchCollection('registrations', 'registeredAt'),
                     fetchCollection('users', 'createdAt'),
                     fetchCollection('signin-logs', 'timestamp'),
@@ -1384,10 +1384,6 @@
                     createdAt: serverTimestamp(),
                     read: false,
                     type: 'new_project'
-                });
-                    ...data,
-                    createdAt: serverTimestamp(),
-                    updatedAt: serverTimestamp()
                 });
 
                 document.getElementById('create-project-form').reset();
