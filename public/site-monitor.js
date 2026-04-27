@@ -199,9 +199,15 @@
         const originalFetch = window.fetch;
         window.fetch = async function (...args) {
             const url = typeof args[0] === 'string' ? args[0] : args[0]?.url || '';
+            // Skip monitoring our own Firestore writes and Firebase SDK calls to prevent feedback loops
+            const isInternalCall = url.includes('googleapis.com') ||
+                url.includes('firebaseio.com') ||
+                url.includes('.firebaseapp.com') ||
+                url.includes('firestore.googleapis.com') ||
+                url.includes('.netlify/functions/ai-monitor');
             try {
                 const response = await originalFetch.apply(this, args);
-                if (!response.ok && response.status >= 400) {
+                if (!isInternalCall && !response.ok && response.status >= 400) {
                     createEvent('network-error', `HTTP ${response.status}: ${url}`, {
                         status: response.status,
                         statusText: response.statusText,
@@ -211,10 +217,12 @@
                 }
                 return response;
             } catch (err) {
-                createEvent('network-error', `Fetch failed: ${url}`, {
-                    error: err.message,
-                    requestUrl: url.slice(0, 300)
-                });
+                if (!isInternalCall) {
+                    createEvent('network-error', `Fetch failed: ${url}`, {
+                        error: err.message,
+                        requestUrl: url.slice(0, 300)
+                    });
+                }
                 throw err;
             }
         };
@@ -230,11 +238,16 @@
 
         XMLHttpRequest.prototype.send = function () {
             this.addEventListener('loadend', function () {
-                if (this.status >= 400) {
-                    createEvent('network-error', `XHR ${this.status}: ${this._monitorData?.url}`, {
+                const reqUrl = this._monitorData?.url || '';
+                const isInternal = reqUrl.includes('googleapis.com') ||
+                    reqUrl.includes('firebaseio.com') ||
+                    reqUrl.includes('.firebaseapp.com') ||
+                    reqUrl.includes('.netlify/functions/ai-monitor');
+                if (!isInternal && this.status >= 400) {
+                    createEvent('network-error', `XHR ${this.status}: ${reqUrl}`, {
                         status: this.status,
                         method: this._monitorData?.method || 'GET',
-                        requestUrl: this._monitorData?.url || ''
+                        requestUrl: reqUrl
                     });
                 }
             });

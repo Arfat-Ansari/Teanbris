@@ -34,6 +34,12 @@ service cloud.firestore {
       allow create, update, delete: if request.auth != null;
     }
 
+    // Portfolio
+    match /portfolio/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     // ============================================
     // VENDOR PORTAL COLLECTIONS
     // ============================================

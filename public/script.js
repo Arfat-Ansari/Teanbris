@@ -176,10 +176,16 @@
         heroVideo.addEventListener('loadeddata', markReady, { once: true });
         heroVideo.addEventListener('playing', markReady, { once: true });
 
-        heroVideo.play().then(markReady).catch(markReady);
+        if (typeof heroVideo.play === 'function') {
+            heroVideo.play().then(markReady).catch(markReady);
+        } else {
+            markReady();
+        }
 
         heroVideo.addEventListener('pause', () => {
-            heroVideo.play().catch(() => { });
+            if (typeof heroVideo.play === 'function') {
+                heroVideo.play().catch(() => { });
+            }
         });
     }
 

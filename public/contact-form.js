@@ -48,6 +48,7 @@
             phone: sanitizeText(document.getElementById('phone')?.value),
             service: sanitizeText(document.getElementById('service')?.value),
             message: sanitizeText(document.getElementById('message')?.value),
+            _honey: sanitizeText(document.getElementById('honey-field')?.value),
             website: sanitizeText(document.querySelector('input[name=\"website\"]')?.value),
             formStartedAt: Number(document.querySelector('input[name=\"formStartedAt\"]')?.value || 0)
         };

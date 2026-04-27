@@ -45,6 +45,30 @@
         "destination": "/contact.html"
       },
       {
+        "source": "/projects",
+        "destination": "/projects.html"
+      },
+      {
+        "source": "/auth",
+        "destination": "/auth.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/login.html"
+      },
+      {
+        "source": "/thank-you",
+        "destination": "/thank-you.html"
+      },
+      {
+        "source": "/admin-setup",
+        "destination": "/admin-setup.html"
+      },
+      {
+        "source": "/reset-password",
+        "destination": "/reset-password.html"
+      },
+      {
         "source": "/admin",
         "destination": "/admin.html"
       },

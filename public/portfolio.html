@@ -479,6 +479,72 @@
         });
     </script>
     <!-- Firebase Auth -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
+            authDomain: "teanbris-studio.firebaseapp.com",
+            projectId: "teanbris-studio",
+            storageBucket: "teanbris-studio.firebasestorage.app",
+            messagingSenderId: "767155722425",
+            appId: "1:767155722425:web:30b4173fd549c3c0326368",
+            measurementId: "G-RTW93ZC0S1"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str || '');
+            return div.innerHTML;
+        }
+
+        async function loadPortfolio() {
+            try {
+                const q = query(collection(db, 'portfolio'), orderBy('createdAt', 'desc'));
+                const snap = await getDocs(q);
+                let html = '';
+                
+                const categoryNames = {
+                    'commercial': 'Commercial Support',
+                    'motion': 'Motion Deliverable',
+                    'event': 'Event Coverage',
+                    'creative': 'Communication Support',
+                    'animation': 'Animation Output',
+                    'social': 'Social Asset'
+                };
+
+                snap.docs.forEach((doc, index) => {
+                    const data = doc.data();
+                    const delay = (index % 3) * 100;
+                    const catName = categoryNames[data.category] || data.category;
+                    
+                    html += `
+                        <div class="portfolio-card revealed" data-category="${escapeHtml(data.category)}" data-delay="${delay}">
+                            <div class="portfolio-card__video">
+                                <iframe src="${escapeHtml(data.link)}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="portfolio-card__info">
+                                <h3>${escapeHtml(data.title)}</h3>
+                                <span class="portfolio-tag">${escapeHtml(catName)}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if(html) {
+                    const grid = document.getElementById('portfolio-grid');
+                    grid.insertAdjacentHTML('afterbegin', html);
+                }
+            } catch(e) {
+                console.error('Failed to load dynamic portfolio:', e);
+            }
+        }
+
+        loadPortfolio();
+    </script>
 </body>
 
 </html>

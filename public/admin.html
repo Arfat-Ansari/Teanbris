@@ -625,6 +625,7 @@
                 <button class="admin-tab" data-panel="contacts">Contacts</button>
                 <button class="admin-tab" data-panel="signins">Sign-in Logs</button>
                 <button class="admin-tab" data-panel="system-health" style="color:#f472b6;">System Health</button>
+                <button class="admin-tab" data-panel="portfolio">Portfolio</button>
             </div>
 
             <!-- ======================== MANAGE PROJECTS ======================== -->
@@ -950,6 +951,46 @@
             </div>
         </div>
 
+        <!-- ======================== PORTFOLIO ======================== -->
+        <div class="admin-panel-section" id="panel-portfolio">
+            <button class="toggle-form-btn" id="toggle-portfolio-form">+ Add Portfolio Video</button>
+            <div id="add-portfolio-wrapper" style="display:none;margin-bottom:2rem;">
+                <div class="admin-reg-card" style="padding:2rem;">
+                    <h3 style="font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;">
+                        Add Portfolio Video</h3>
+                    <form class="create-project-form" id="add-portfolio-form">
+                        <div class="form-group">
+                            <label>Video Title *</label>
+                            <input type="text" id="port-title" required placeholder="e.g. Adidas Ad">
+                        </div>
+                        <div class="form-group">
+                            <label>Embed Link (src URL) *</label>
+                            <input type="url" id="port-link" required placeholder="https://drive.google.com/file/d/.../preview">
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="port-category" required>
+                                <option value="commercial">Commercial Support</option>
+                                <option value="motion">Motion Deliverables</option>
+                                <option value="event">Event Coverage</option>
+                                <option value="creative">Communication Support</option>
+                                <option value="animation">Animation Outputs</option>
+                                <option value="social">Social Assets</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;margin-top:1.25rem;">
+                            <button type="submit" class="create-project-btn" id="port-submit-btn">Add Video</button>
+                            <button type="button" class="toggle-form-btn" id="cancel-portfolio" style="margin:0;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="admin-card-grid" id="portfolio-list">
+                <div class="admin-skeleton"></div>
+            </div>
+        </div>
+
         <!-- ======================== SYSTEM HEALTH ======================== -->
         <div class="admin-panel-section" id="panel-system-health">
             <div class="admin-toolbar">
@@ -1055,6 +1096,7 @@
         let allParticipants = [];
         let allSubmissions = [];
         let allMessages = [];
+        let allPortfolio = [];
         let allHealthLogs = [];
 
         // ============================================
@@ -1205,6 +1247,7 @@
                     fetchCollection('project-participants', 'joinedAt'),
                     fetchCollection('work-submissions', 'submittedAt'),
                     fetchCollection('messages', 'sentAt'),
+                    fetchCollection('portfolio', 'createdAt'),
                     fetchCollection('system-health-logs', 'timestamp')
                 ]);
 
@@ -1227,6 +1270,7 @@
                 allParticipants = participants;
                 allSubmissions = submissions;
                 allMessages = messages;
+                allPortfolio = portfolioItems;
                 allHealthLogs = healthLogs;
 
                 updateStats();
@@ -1286,6 +1330,7 @@
             renderRegistrations();
             renderContacts();
             renderSignins();
+            renderPortfolio();
             renderHealthLogs();
         }
 
@@ -1327,6 +1372,19 @@
                 };
 
                 await addDoc(collection(db, 'projects'), {
+                    ...data,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+
+                await addDoc(collection(db, 'notifications'), {
+                    title: 'New Project Posted',
+                    message: 'A new project is available: ' + data.name + ' (' + data.workType + ')',
+                    targetUserId: 'all',
+                    createdAt: serverTimestamp(),
+                    read: false,
+                    type: 'new_project'
+                });
                     ...data,
                     createdAt: serverTimestamp(),
                     updatedAt: serverTimestamp()
@@ -1410,6 +1468,97 @@
         // ============================================
         // PARTICIPANTS
         // ============================================
+        // ============================================
+        // PORTFOLIO
+        // ============================================
+        const togglePortfolioBtn = document.getElementById('toggle-portfolio-form');
+        const portfolioWrapper = document.getElementById('add-portfolio-wrapper');
+        const cancelPortfolioBtn = document.getElementById('cancel-portfolio');
+
+        if(togglePortfolioBtn) togglePortfolioBtn.addEventListener('click', () => {
+            portfolioWrapper.style.display = portfolioWrapper.style.display === 'none' ? 'block' : 'none';
+        });
+        if(cancelPortfolioBtn) cancelPortfolioBtn.addEventListener('click', () => { portfolioWrapper.style.display = 'none'; });
+
+        const addPortfolioForm = document.getElementById('add-portfolio-form');
+        if(addPortfolioForm) addPortfolioForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('port-submit-btn');
+            btn.textContent = 'Adding...';
+            btn.disabled = true;
+
+            try {
+                const data = {
+                    title: document.getElementById('port-title').value.trim(),
+                    link: document.getElementById('port-link').value.trim(),
+                    category: document.getElementById('port-category').value
+                };
+
+                await addDoc(collection(db, 'portfolio'), {
+                    ...data,
+                    createdAt: serverTimestamp()
+                });
+
+                // Send a notification!
+                let categoryName = "a video";
+                let opts = addPortfolioForm.querySelector('#port-category').options;
+                for(let i=0; i<opts.length; i++){ if(opts[i].value === data.category) categoryName = opts[i].text; }
+
+                await addDoc(collection(db, 'notifications'), {
+                    title: 'New Portfolio Item Added',
+                    message: 'A new video has been added to our portfolio: ' + data.title + ' (' + categoryName + ')',
+                    targetUserId: 'all',
+                    createdAt: serverTimestamp(),
+                    read: false,
+                    type: 'new_portfolio'
+                });
+
+                addPortfolioForm.reset();
+                portfolioWrapper.style.display = 'none';
+                await loadAllData();
+            } catch (err) {
+                console.error('Add portfolio error:', err);
+                alert('Error adding portfolio: ' + err.message);
+            } finally {
+                btn.textContent = 'Add Video';
+                btn.disabled = false;
+            }
+        });
+
+        function renderPortfolio() {
+            const container = document.getElementById('portfolio-list');
+            if(!container) return;
+
+            if (allPortfolio.length === 0) {
+                container.innerHTML = `<div class="admin-empty"><h3>No portfolio videos added yet</h3></div>`;
+                return;
+            }
+
+            container.innerHTML = allPortfolio.map(p => `
+                <div class="admin-reg-card">
+                    <div style="position:relative; width:100%; padding-bottom:56.25%; background:#000; border-radius:8px; overflow:hidden; margin-bottom:1rem;">
+                        <iframe src="${escapeHtml(p.link)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" loading="lazy"></iframe>
+                    </div>
+                    <h3 style="font-size:1rem;margin-bottom:0.5rem;color:#fff;">${escapeHtml(p.title)}</h3>
+                    <span class="inline-badge active">${escapeHtml(p.category)}</span>
+                    <button class="action-btn reject" style="margin-top:1rem; display:block;" onclick="deletePortfolioFn('${p.id}')">Delete</button>
+                    ${ p.createdAt ? `<div style="font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:0.5rem;">${formatTimestamp(p.createdAt)}</div>` : '' }
+                </div>
+            `).join('');
+        }
+
+        window.deletePortfolioFn = async (docId) => {
+            if(!confirm("Are you sure you want to delete this portfolio video?")) return;
+            try {
+                await deleteDoc(doc(db, 'portfolio', docId));
+                allPortfolio = allPortfolio.filter(p => p.id !== docId);
+                renderPortfolio();
+            } catch(e) {
+                console.error(e);
+                alert("Failed to delete video");
+            }
+        };
+
         function populateProjectFilter() {
             const select = document.getElementById('participant-project-filter');
             select.innerHTML = '<option value="all">All Projects</option>';

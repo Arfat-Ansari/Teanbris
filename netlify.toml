@@ -92,47 +92,12 @@
   status = 200
 
 # ============================
-# Vendor Portal
+# Vendor Portal (Legacy redirect)
 # ============================
 [[redirects]]
   from = "/vendor"
   to = "/auth.html"
   status = 302
-
-[[redirects]]
-  from = "/vendor-login"
-  to = "/vendor-login.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-dashboard"
-  to = "/vendor-dashboard.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-projects"
-  to = "/vendor-projects.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-my-projects"
-  to = "/vendor-my-projects.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-submit-work"
-  to = "/vendor-submit-work.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-profile"
-  to = "/vendor-profile.html"
-  status = 200
-
-[[redirects]]
-  from = "/vendor-messages"
-  to = "/vendor-messages.html"
-  status = 200
 
 # ============================
 # Netlify Functions - API Proxy
