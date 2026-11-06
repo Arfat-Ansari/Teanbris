@@ -38,7 +38,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=4">
     <link rel="stylesheet" href="site-system-2026.css?v=2">
-    <link rel="stylesheet" href="homepage-2026.css?v=5">
+    <link rel="stylesheet" href="homepage-2026.css?v=6">
     <script src="site-config.js" defer></script>
     <script src="site-monitor.js" defer></script>
     <script src="ai-watchdog.js" defer></script>
@@ -67,7 +67,7 @@
             </a>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="/services" class="nav-link">Capabilities</a></li>
-                <li><a href="/services#creative" class="nav-link">Creative Studio</a></li>
+                <li><a href="https://services.teanbrisstudio.in" class="nav-link">Creative Studio</a></li>
                 <li><a href="/process" class="nav-link">Quality</a></li>
                 <li><a href="/projects" class="nav-link">Projects</a></li>
                 <li><a href="/about" class="nav-link">Company</a></li>
@@ -96,7 +96,7 @@
                         <a href="/contact" class="ts-button ts-button--primary">Plan a data project <span aria-hidden="true">↗</span></a>
                         <a href="#live-projects" class="ts-button ts-button--ghost">See verified live work <span aria-hidden="true">↓</span></a>
                     </div>
-                    <a class="ts-studio-entry" href="/services#creative" aria-label="Explore Teanbris Creative Studio">
+                    <a class="ts-studio-entry" href="https://services.teanbrisstudio.in" aria-label="Explore Teanbris Creative Studio">
                         <span>Creative Studio</span>
                         <strong>Campaign, product, and synthetic media production, connected to the same delivery team.</strong>
                         <b aria-hidden="true">Explore ↗</b>
@@ -259,8 +259,10 @@
                     <span>Scroll through one connected object. Each face represents a different input, while the same review path keeps every decision traceable.</span>
                 </header>
                 <div class="ts-modality-stage">
-                    <div class="ts-data-scene ts-reveal" aria-label="A three dimensional data object that turns as the page scrolls">
+                    <div class="ts-data-scene ts-reveal" data-active-face="0" aria-label="Interactive three dimensional data object. Move the cursor, drag, scroll, or use the controls to inspect all four faces.">
                         <div class="ts-data-scene__halo" aria-hidden="true"></div>
+                        <p class="ts-data-instruction">Move cursor or drag to inspect every face.</p>
+                        <div class="ts-data-readout" aria-live="polite"><span>Active face</span><strong>01 / Voice</strong><small>Source and speaker context</small></div>
                         <div class="ts-data-prism" aria-hidden="true">
                             <div class="ts-data-face ts-data-face--front"><span>01</span><strong>VOICE</strong><small>source</small></div>
                             <div class="ts-data-face ts-data-face--back"><span>04</span><strong>REVIEW</strong><small>approve</small></div>
@@ -268,9 +270,15 @@
                             <div class="ts-data-face ts-data-face--left"><span>03</span><strong>TEXT</strong><small>judge</small></div>
                             <div class="ts-data-face ts-data-face--top"><strong>INPUT</strong></div>
                             <div class="ts-data-face ts-data-face--bottom"><strong>DELIVER</strong></div>
+                            <div class="ts-data-core"><i></i><i></i><i></i></div>
                         </div>
                         <div class="ts-data-axis" aria-hidden="true"><span>RAW INPUT</span><i></i><span>APPROVED BATCH</span></div>
-                        <p>One object. Multiple data shapes. A visible path from source to delivery.</p>
+                        <div class="ts-data-controls" aria-label="Choose a data object face">
+                            <button type="button" class="is-active" data-data-face="0" data-angle="0" aria-pressed="true"><span>01</span>Voice</button>
+                            <button type="button" data-data-face="1" data-angle="-90" aria-pressed="false"><span>02</span>Vision</button>
+                            <button type="button" data-data-face="2" data-angle="90" aria-pressed="false"><span>03</span>Text</button>
+                            <button type="button" data-data-face="3" data-angle="180" aria-pressed="false"><span>04</span>Review</button>
+                        </div>
                     </div>
                     <div class="ts-modality-list">
                         <article class="ts-modality-row ts-reveal"><span>01 / Voice</span><h3>Regional speech and conversational audio</h3><p>Speaker fit, recording instructions, pair coordination, and review rules designed around language and environment.</p></article>
@@ -311,7 +319,7 @@
                 <p>Human data operations for production AI.<br>Delhi, India · Serving globally.</p>
             </div>
             <div class="ts-footer__links">
-                <div><h3>Work</h3><a href="/ai-data-services">Capabilities</a><a href="/services#creative">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
+                <div><h3>Work</h3><a href="/ai-data-services">Capabilities</a><a href="https://services.teanbrisstudio.in">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
                 <div><h3>Company</h3><a href="/about">About</a><a href="/philosophy">Philosophy</a><a href="/contact">Contact</a></div>
                 <div><h3>Partner</h3><a href="/auth">Portal</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
                 <div><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -320,8 +328,8 @@
         </div>
     </footer>
 
-    <script src="site-shell-2026.js?v=4" defer></script>
+    <script src="site-shell-2026.js?v=5" defer></script>
     <script src="home-projects.js?v=20261106" defer></script>
-    <script src="homepage-2026.js?v=4" defer></script>
+    <script src="homepage-2026.js?v=5" defer></script>
 </body>
 </html>

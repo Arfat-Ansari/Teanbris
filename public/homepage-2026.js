@@ -34,25 +34,157 @@
     function initDataObject() {
         const section = document.getElementById('modalities');
         const scene = section?.querySelector('.ts-data-scene');
-        if (!section || !scene || reducedMotion.matches) return;
+        const prism = scene?.querySelector('.ts-data-prism');
+        const controls = Array.from(scene?.querySelectorAll('[data-data-face]') || []);
+        const readoutTitle = scene?.querySelector('.ts-data-readout strong');
+        const readoutDetail = scene?.querySelector('.ts-data-readout small');
+        if (!section || !scene || !prism || !controls.length) return;
+
+        const faces = [
+            { title: '01 / Voice', detail: 'Source and speaker context', angle: 0 },
+            { title: '02 / Vision', detail: 'Capture and scene variation', angle: -90 },
+            { title: '03 / Text', detail: 'Judgment and taxonomy', angle: 90 },
+            { title: '04 / Review', detail: 'Approval and delivery record', angle: 180 }
+        ];
 
         let frame = 0;
-        const update = () => {
+        let currentAngle = 0;
+        let scrollAngle = 0;
+        let scrollTilt = -8;
+        let scrollLift = 0;
+        let manualAngle = null;
+        let pointerActive = false;
+        let dragging = false;
+        let dragStartX = 0;
+        let dragStartAngle = 0;
+
+        const angularDistance = (first, second) => {
+            const distance = Math.abs(first - second) % 360;
+            return Math.min(distance, 360 - distance);
+        };
+
+        const faceForAngle = (angle) => {
+            const normalized = ((angle % 360) + 360) % 360;
+            return faces.reduce((best, face, index) => {
+                const faceAngle = ((face.angle % 360) + 360) % 360;
+                const distance = angularDistance(normalized, faceAngle);
+                return distance < best.distance ? { index, distance } : best;
+            }, { index: 0, distance: Infinity }).index;
+        };
+
+        const setActiveFace = (index) => {
+            const face = faces[index];
+            scene.dataset.activeFace = String(index);
+            if (readoutTitle) readoutTitle.textContent = face.title;
+            if (readoutDetail) readoutDetail.textContent = face.detail;
+            controls.forEach((control, controlIndex) => {
+                const active = controlIndex === index;
+                control.classList.toggle('is-active', active);
+                control.setAttribute('aria-pressed', String(active));
+            });
+        };
+
+        const render = (angle, tilt = scrollTilt, lift = scrollLift) => {
+            currentAngle = angle;
+            scene.style.setProperty('--data-turn', `${angle}deg`);
+            scene.style.setProperty('--data-tilt', `${tilt}deg`);
+            scene.style.setProperty('--data-lift', `${lift}px`);
+            setActiveFace(faceForAngle(angle));
+        };
+
+        const renderRestingState = () => {
+            const angle = manualAngle === null ? scrollAngle : manualAngle;
+            render(angle, scrollTilt, scrollLift);
+        };
+
+        const updateScrollState = () => {
+            frame = 0;
+            if (reducedMotion.matches) return;
             const rect = section.getBoundingClientRect();
             const travel = rect.height + window.innerHeight;
             const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
-            scene.style.setProperty('--data-turn', `${-28 + progress * 132}deg`);
-            scene.style.setProperty('--data-tilt', `${12 - progress * 24}deg`);
-            scene.style.setProperty('--data-lift', `${(progress - .5) * -18}px`);
-            frame = 0;
+            scrollAngle = -18 + progress * 378;
+            scrollTilt = 10 - progress * 20;
+            scrollLift = (progress - .5) * -18;
+            if (!pointerActive && !dragging && manualAngle === null) renderRestingState();
         };
-        const requestUpdate = () => {
+
+        const requestScrollUpdate = () => {
             if (frame) return;
-            frame = requestAnimationFrame(update);
+            frame = requestAnimationFrame(updateScrollState);
         };
-        window.addEventListener('scroll', requestUpdate, { passive: true });
-        window.addEventListener('resize', requestUpdate, { passive: true });
-        update();
+
+        window.addEventListener('scroll', () => {
+            if (manualAngle !== null && !pointerActive && !dragging) manualAngle = null;
+            requestScrollUpdate();
+        }, { passive: true });
+        window.addEventListener('resize', requestScrollUpdate, { passive: true });
+
+        scene.addEventListener('pointerenter', (event) => {
+            if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+            pointerActive = true;
+        });
+
+        scene.addEventListener('pointermove', (event) => {
+            if (reducedMotion.matches || event.target.closest('button')) return;
+            if (dragging) {
+                render(dragStartAngle + (event.clientX - dragStartX) * .72, scrollTilt, 0);
+                return;
+            }
+            if (event.pointerType !== 'mouse') return;
+            const rect = scene.getBoundingClientRect();
+            const horizontal = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            const vertical = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+            render((.5 - horizontal) * 360, (vertical - .5) * -18, 0);
+        });
+
+        scene.addEventListener('pointerleave', () => {
+            if (dragging) return;
+            pointerActive = false;
+            renderRestingState();
+        });
+
+        scene.addEventListener('pointerdown', (event) => {
+            if (reducedMotion.matches || event.target.closest('button')) return;
+            dragging = true;
+            pointerActive = true;
+            dragStartX = event.clientX;
+            dragStartAngle = currentAngle;
+            scene.dataset.dragging = 'true';
+            scene.setPointerCapture?.(event.pointerId);
+        });
+
+        const finishDrag = (event) => {
+            if (!dragging) return;
+            dragging = false;
+            pointerActive = false;
+            manualAngle = currentAngle;
+            scene.dataset.dragging = 'false';
+            if (scene.hasPointerCapture?.(event.pointerId)) scene.releasePointerCapture(event.pointerId);
+        };
+
+        scene.addEventListener('pointerup', finishDrag);
+        scene.addEventListener('pointercancel', finishDrag);
+
+        controls.forEach((control, index) => {
+            control.addEventListener('click', () => {
+                manualAngle = faces[index].angle;
+                pointerActive = false;
+                render(manualAngle, -8, 0);
+            });
+        });
+
+        reducedMotion.addEventListener?.('change', (event) => {
+            if (event.matches) {
+                manualAngle = faces[faceForAngle(currentAngle)].angle;
+                render(manualAngle, -8, 0);
+            } else {
+                manualAngle = null;
+                updateScrollState();
+            }
+        });
+
+        updateScrollState();
     }
 
     reducedMotion.addEventListener?.('change', (event) => {
