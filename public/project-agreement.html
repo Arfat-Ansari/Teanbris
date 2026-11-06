@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Project Agreement | Teanbris Studio</title>
+    <link rel="icon" href="/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/document-workflow.css?v=2">
+</head>
+<body>
+    <nav class="doc-toolbar" aria-label="Document controls">
+        <div class="doc-toolbar__group"><a href="/portal#payments">Back to portal</a><a id="switch-document" href="#">Open service agreement</a></div>
+        <div class="doc-toolbar__group"><button type="button" onclick="window.print()">Print / save PDF</button><button class="primary" type="button" id="accept-document">Accept agreement</button></div>
+    </nav>
+    <main class="document-sheet" id="agreement-sheet" aria-live="polite">
+        <header class="document-head">
+            <div class="document-brand"><img src="/logo-icon-transparent.png" alt=""><div><strong>Teanbris Studio</strong><span>Delhi, India · official@teanbrisstudio.in</span></div></div>
+            <div class="document-kind"><h1 id="document-title">Loading project agreement…</h1><p id="document-version">Project-specific controlled document</p></div>
+        </header>
+        <div class="document-summary">
+            <div><span>Project</span><strong id="summary-project">Loading…</strong></div>
+            <div><span>Effective date</span><strong id="summary-date">—</strong></div>
+            <div><span>Studio</span><strong>Teanbris Studio, Delhi, India</strong></div>
+            <div><span>Contributor / vendor</span><strong id="summary-party">Loading…</strong></div>
+        </div>
+        <div class="document-body" id="agreement-content"></div>
+        <aside class="document-note">This project-specific template records the operating agreement between Teanbris Studio and the contributor or vendor. It should be reviewed by qualified counsel before use for a project requiring jurisdiction-specific, regulated, or client-mandated terms.</aside>
+        <section class="acceptance no-print" aria-labelledby="acceptance-title">
+            <h2 id="acceptance-title" style="font:600 1.1rem Outfit,sans-serif;margin:0 0 14px;">Electronic acceptance</h2>
+            <div class="acceptance-grid"><div><label for="accept-name">Full legal name</label><input id="accept-name" autocomplete="name"></div><div><label for="accept-role">Role / company</label><input id="accept-role" placeholder="Individual contributor or company name"></div></div>
+            <label class="acceptance-check"><input type="checkbox" id="accept-check"> <span>I have read this document, I am authorized to accept it, and I agree that my typed name and recorded account identity constitute my electronic acceptance.</span></label>
+            <p class="document-status" id="agreement-status" role="status"></p>
+        </section>
+        <footer class="document-footer"><span>Teanbris Studio · Human data operations for production AI</span><span>Electronic records are retained with the project participation record.</span></footer>
+    </main>
+    <script type="module" src="/firebase-config.js"></script>
+    <script src="/project-agreement.js?v=2" defer></script>
+</body>
+</html>

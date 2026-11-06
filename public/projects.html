@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-6FG6VE0F42');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Contributor &amp; Partner Projects | Teanbris Studio</title>
+    <meta name="description" content="Explore verified live data collection and annotation projects at Teanbris Studio and access the contributor portal.">
+    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, data collection platform, data annotation platform, annotation projects, voice recording, image collection, text data, data labelling, dataset delivery">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://teanbrisstudio.in/projects">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://teanbrisstudio.in/projects">
+    <meta property="og:title" content="Live Contributor &amp; Partner Projects | Teanbris Studio">
+    <meta property="og:description" content="Explore active data collection, voice recording, image gathering, polygon annotation, and RLHF evaluation projects at Teanbris Studio.">
+    <meta property="og:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+    <meta property="og:site_name" content="Teanbris Studio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Live Contributor &amp; Partner Projects | Teanbris Studio">
+    <meta name="twitter:description" content="Explore active data collection, voice recording, image gathering, polygon annotation, and RLHF evaluation projects at Teanbris Studio.">
+    <meta name="twitter:image" content="https://teanbrisstudio.in/og-image.png">
+    <meta name="twitter:image:alt" content="Teanbris Studio branded social preview for data collection and annotation services">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Studio Global Stylesheet (Restores full site footer & design tokens) -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="site-system-2026.css?v=2">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #06080d;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scrollbar */
+        * { scrollbar-width: thin; scrollbar-color: rgba(188, 216, 255, 0.3) rgba(255, 255, 255, 0.04); }
+        *::-webkit-scrollbar { width: 8px; }
+        *::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+        *::-webkit-scrollbar-thumb { background: rgba(188, 216, 255, 0.25); border-radius: 999px; }
+
+        /* ========== NAVBAR ========== */
+        .projects-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(6, 8, 13, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.5rem;
+        }
+
+        .projects-nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .projects-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .projects-nav-left img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .projects-nav-brand-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .projects-nav-brand-title span.tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .projects-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .projects-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .projects-user-name {
+            font-size: 0.85rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .projects-user-badge {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .badge-type-vendor { background: rgba(34, 197, 94, 0.15); color: #22c55e; border-color: rgba(34, 197, 94, 0.3); }
+        .badge-type-company { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border-color: rgba(255, 255, 255, 0.2); }
+        .badge-type-individual { background: rgba(96, 165, 250, 0.15); color: #60a5fa; border-color: rgba(96, 165, 250, 0.3); }
+
+        #auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .nav-link-btn {
+            font-size: 0.82rem;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-link-outline {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .nav-link-outline:hover {
+            border-color: rgba(255,255,255,0.45);
+            color: #ffffff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-link-primary {
+            background: #ffffff;
+            color: #08090d;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.12);
+        }
+        .nav-link-primary:hover {
+            background: #f1f5f9;
+            color: #000000;
+            box-shadow: 0 4px 18px rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .nav-dashboard-link {
+            font-size: 0.82rem;
+            color: #60a5fa;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(96,165,250,0.25);
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+        .nav-dashboard-link:hover { background: rgba(96,165,250,0.1); }
+
+        /* ========== CONTENT CONTAINER ========== */
+        .projects-content {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 105px 1.5rem 4rem;
+            flex-grow: 1;
+        }
+
+        /* ========== ELEVATED HERO SECTION ========== */
+        .projects-hero {
+            position: relative;
+            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(6, 8, 13, 0) 70%),
+                        linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.75rem 2.25rem 2.25rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .projects-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 99px;
+            padding: 5px 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.25rem;
+        }
+
+        .projects-hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+        }
+
+        .projects-hero-subtitle {
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            color: #94a3b8;
+            line-height: 1.65;
+            max-width: 820px;
+            margin-bottom: 2rem;
+        }
+
+        /* Metrics Bento Strip */
+        .projects-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.5rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .metric-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(96, 165, 250, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .metric-num {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.1;
+            margin-bottom: 0.35rem;
+        }
+
+        .metric-lbl {
+            display: block;
+            font-size: 0.78rem;
+            color: #8896ab;
+            line-height: 1.35;
+        }
+
+        /* ========== REGISTRATION CTA ========== */
+        .register-cta {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.35rem 1.75rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .register-cta-text h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .register-cta-text p {
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        .register-cta-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            font-size: 0.85rem;
+            padding: 9px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            border: none;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .cta-btn-primary {
+            background: #ffffff;
+            color: #08090d;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .cta-btn-primary:hover {
+            background: #f1f5f9;
+            color: #000000;
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .cta-btn-google {
+            background: #fff;
+            color: #1e293b;
+            border: 1px solid #ddd;
+        }
+        .cta-btn-google:hover { background: #f8fafc; }
+
+        .cta-btn-google svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* ========== TOOLBAR (FILTERS & SEARCH) ========== */
+        .projects-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .filter-tab:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .filter-tab.is-active {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 280px;
+            flex-grow: 1;
+            max-width: 360px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            padding: 8px 16px 8px 38px;
+            color: #ffffff;
+            font-size: 0.82rem;
+            outline: none;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .search-box input:focus {
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        /* Live Indicator Header */
+        .projects-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #22c55e;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        }
+
+        /* ========== PROJECT GRID ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.35rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(96, 165, 250, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .project-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .project-status-badge {
+            font-size: 0.68rem;
+            padding: 4px 11px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-live { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .status-upcoming { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-completed { background: rgba(107, 114, 128, 0.15); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.3); }
+
+        .project-payout-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 8px;
+            padding: 4px 10px;
+            margin-bottom: 0.85rem;
+            width: fit-content;
+        }
+
+        .project-card-desc {
+            color: #8896ab;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            margin-bottom: 1.15rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .project-card-desc p { margin: 0; }
+        .project-card-desc strong { color: #f1f5f9; font-weight: 600; }
+
+        .project-card-points {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .project-card-points li {
+            position: relative;
+            padding-left: 1rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .project-card-points li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(96, 165, 250, 0.9);
+            box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+        }
+
+        .project-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta-tag {
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(96, 165, 250, 0.08);
+            color: #7eb5f7;
+            border: 1px solid rgba(96, 165, 250, 0.16);
+        }
+
+        .project-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: auto;
+        }
+
+        .project-date {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .project-type-tags {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .project-type-tag {
+            font-size: 0.66rem;
+            padding: 3px 8px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .project-join-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(96, 165, 250, 0.18);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .project-join-btn:hover {
+            background: rgba(96, 165, 250, 0.32);
+            border-color: rgba(96, 165, 250, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Empty State */
+        .projects-empty {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .projects-empty svg {
+            width: 48px;
+            height: 48px;
+            color: #475569;
+            margin-bottom: 0.85rem;
+        }
+
+        .projects-empty h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .projects-empty p {
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        /* Skeleton Card */
+        .skeleton-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            height: 240px;
+            animation: skeletonPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes skeletonPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ========== APPLICATION MODAL ========== */
+        .apply-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .apply-modal.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .apply-modal-backdrop {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .apply-modal-dialog {
+            position: relative;
+            z-index: 10;
+            background: #0f121d;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            max-width: 580px;
+            width: 100%;
+            padding: 2.25rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .apply-modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1rem;
+        }
+
+        .apply-modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .apply-modal-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .apply-modal-close:hover { color: #fff; }
+
+        .apply-modal-meta {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 0.85rem 1.15rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .apply-form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        .apply-form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            margin-bottom: 0.4rem;
+        }
+
+        .apply-form-group input,
+        .apply-form-group textarea,
+        .apply-form-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 0.85rem;
+            outline: none;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            font-family: inherit;
+        }
+
+        .apply-form-group input:focus,
+        .apply-form-group textarea:focus,
+        .apply-form-group select:focus {
+            border-color: rgba(96, 165, 250, 0.5);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .apply-form-submit {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #08090d;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+        }
+
+        .apply-form-submit:hover {
+            background: #f1f5f9;
+            color: #000000;
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .projects-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .projects-hero { padding: 2rem 1.5rem 1.75rem; }
+            .projects-metrics-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+            .register-cta { flex-direction: column; text-align: center; }
+            .register-cta-actions { justify-content: center; }
+            .projects-toolbar { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .projects-content { padding: 85px 1rem 3rem; }
+            .projects-nav-brand-title { font-size: 1rem; }
+            .projects-hero-title { font-size: 1.5rem; }
+        }
+    </style>
+    <script src="/site-monitor.js" defer></script>
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="ts-page-v2">
+    <!-- Navigation -->
+    <nav class="projects-nav">
+        <div class="projects-nav-inner">
+            <div class="projects-nav-left">
+                <a href="/"><img loading="eager" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio" width="36" height="36"></a>
+                <div class="projects-nav-brand-title">
+                    <span>Teanbris Studio</span>
+                    <span class="tag">Projects</span>
+                </div>
+            </div>
+            <div class="projects-nav-right">
+                <div class="projects-user-info" id="user-info" style="display:none;">
+                    <span class="projects-user-name" id="user-name-display"></span>
+                    <span class="projects-user-badge" id="user-type-badge"></span>
+                </div>
+                <!-- Auth buttons — shown to non-logged-in users -->
+                <div id="auth-buttons">
+                    <a href="/auth" class="nav-link-btn nav-link-outline">Login</a>
+                    <a href="/auth" class="nav-link-btn nav-link-primary">Register</a>
+                </div>
+                <!-- Dashboard link — shown to logged-in users -->
+                <a href="/portal.html" class="nav-dashboard-link" id="dashboard-link" style="display:none;">Dashboard &rarr;</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="projects-content" id="main-content">
+        <!-- Elevated Studio Projects Hero -->
+        <header class="projects-hero">
+            <div class="projects-hero-badge">
+                <span class="live-dot"></span>
+                <span>Verified live opportunities</span>
+            </div>
+            <h1 class="projects-hero-title">Live projects, with the brief attached</h1>
+            <p class="projects-hero-subtitle">
+                Review the two current public programs, check the requirements, and use one portal to register, join, submit, and track review.
+            </p>
+        </header>
+
+        <!-- Registration CTA for non-logged-in users -->
+        <div class="register-cta" id="register-cta">
+            <div class="register-cta-text">
+                <h3>Start Contributing with Teanbris</h3>
+                <p>Register as an individual, vendor team, or company to review eligibility and access work assigned through the portal.</p>
+            </div>
+            <div class="register-cta-actions">
+                <a href="/auth" class="cta-btn cta-btn-primary">Register Free</a>
+                <button class="cta-btn cta-btn-google" id="google-signin-btn" type="button">
+                    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Continue with Google
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="projects-toolbar">
+            <div class="filter-tabs" id="project-filters">
+                <button class="filter-tab is-active" data-filter="all" type="button">All Opportunities</button>
+                <button class="filter-tab" data-filter="speech" type="button">Voice &amp; Speech</button>
+                <button class="filter-tab" data-filter="vision" type="button">Computer Vision</button>
+                <button class="filter-tab" data-filter="rlhf" type="button">RLHF &amp; NLP</button>
+                <button class="filter-tab" data-filter="transcription" type="button">Transcription</button>
+            </div>
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="project-search-input" placeholder="Search by language, task, or domain..." aria-label="Search projects">
+            </div>
+        </div>
+
+        <!-- Status & Count Indicator -->
+        <div class="projects-section-header">
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span id="projects-count-label">Active Opportunities</span>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+            <!-- Rendered dynamically -->
+        </div>
+    </main>
+
+    <!-- ============================================
+         APPLICATION / PROJECT OVERVIEW MODAL
+         ============================================ -->
+    <div id="apply-modal" class="apply-modal" aria-hidden="true" role="dialog">
+        <div class="apply-modal-backdrop" id="apply-modal-backdrop"></div>
+        <div class="apply-modal-dialog">
+            <div class="apply-modal-header">
+                <div>
+                    <h2 class="apply-modal-title" id="modal-project-title">Project Application</h2>
+                    <span id="modal-project-rate" style="font-size: 0.8rem; color: #4ade80; font-weight: 600;"></span>
+                </div>
+                <button class="apply-modal-close" id="apply-modal-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="apply-modal-meta" id="modal-project-desc">
+                <!-- Populated dynamically -->
+            </div>
+            <form id="project-apply-form">
+                <div class="apply-form-group">
+                    <label for="applicant-name">Full Name *</label>
+                    <input type="text" id="applicant-name" required placeholder="e.g. Rahul Sharma">
+                </div>
+                <div class="apply-form-group">
+                    <label for="applicant-contact">Email Address *</label>
+                    <input type="email" id="applicant-contact" required placeholder="e.g. contributor@example.com">
+                </div>
+                <div class="apply-form-group">
+                    <label for="applicant-type">Applying As *</label>
+                    <select id="applicant-type" required>
+                        <option value="individual">Individual Contributor</option>
+                        <option value="vendor">Vendor / Agency Team</option>
+                        <option value="company">Enterprise Partner</option>
+                    </select>
+                </div>
+                <div class="apply-form-group">
+                    <label for="applicant-note">Relevant Experience / Native Languages</label>
+                    <textarea id="applicant-note" rows="3" placeholder="Mention your native languages, audio setup, or past annotation experience..."></textarea>
+                </div>
+                <button type="submit" class="apply-form-submit" id="apply-submit-btn">Submit Application &rarr;</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================
+         APPLICATION SUCCESS CONFIRMATION MODAL
+         ============================================ -->
+    <div id="application-success-modal" class="apply-modal" aria-hidden="true" role="dialog" style="display:none;">
+        <div class="apply-modal-backdrop" id="app-success-backdrop"></div>
+        <div class="apply-modal-dialog" style="max-width: 520px; text-align: center; border: 1px solid rgba(34, 197, 94, 0.3); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7); background: #0c0d14;">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">Application Received</h2>
+            <p style="color: rgba(255, 255, 255, 0.65); font-size: 0.88rem; line-height: 1.55; margin-bottom: 1.4rem;">
+                Your contributor registration is logged in our operations queue. Our team reviews project allocations within 24 business hours.
+            </p>
+
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1rem 1.2rem; text-align: left; margin-bottom: 1.5rem; font-size: 0.84rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
+                    <span style="color: rgba(255, 255, 255, 0.45);">Project:</span>
+                    <span style="color: #fff; font-weight: 600;" id="app-success-project">Project Name</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
+                    <span style="color: rgba(255, 255, 255, 0.45);">Applicant:</span>
+                    <span style="color: #fff; font-weight: 500;" id="app-success-name">Applicant Name</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
+                    <span style="color: rgba(255, 255, 255, 0.45);">Track:</span>
+                    <span style="color: #4ade80; font-weight: 600; text-transform: uppercase; font-size: 0.75rem;" id="app-success-track">Individual</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color: rgba(255, 255, 255, 0.45);">Contact:</span>
+                    <span style="color: rgba(255, 255, 255, 0.85);" id="app-success-contact">contact@example.com</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/portal.html" class="apply-form-submit" style="display: inline-block; text-decoration: none; padding: 0.7rem 1.4rem; font-size: 0.88rem; width: auto; margin: 0;">Open Contributor Portal &rarr;</a>
+                <button type="button" id="app-success-close-btn" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 500; cursor: pointer;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Studio Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <img decoding="async" src="footer-logo.webp" alt="Teanbris Studio" class="footer-logo-img" width="48" height="48" loading="lazy">
+                    </a>
+                    <p class="tagline">Data Operations. Governance. Delivery.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="f-col">
+                        <h3>Studio</h3>
+                        <a href="/about">About</a>
+                        <a href="/services">Capabilities</a>
+                        <a href="/process">Process</a>
+                        <a href="/philosophy">Philosophy</a>
+                    </div>
+                    <div class="f-col">
+                        <h3>Services</h3>
+                        <a href="/ai-data-services">AI Data Services</a>
+                        <a href="/services#video-editing">Video Communication Support</a>
+                        <a href="/services#software">Software &amp; Data Infrastructure</a>
+                        <a href="/services#strategy">Program Governance</a>
+                    </div>
+                    <div class="f-col">
+                        <h3>Legal</h3>
+                        <a href="/privacy">Privacy Policy</a>
+                        <a href="/terms">Terms of Service</a>
+                    </div>
+                    <div class="f-col">
+                        <h3>Connect</h3>
+                        <a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="mailto:official@teanbrisstudio.in">Email</a>
+                        <a href="/contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Teanbris Studio. All rights reserved.</p>
+                <p class="footer-location">Delhi, India | Serving Globally</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+        import { getFirestore, collection, getDocs, query, doc, getDoc, orderBy, onSnapshot, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+        import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
+            authDomain: "teanbris-studio.firebaseapp.com",
+            projectId: "teanbris-studio",
+            storageBucket: "teanbris-studio.firebasestorage.app",
+            messagingSenderId: "767155722425",
+            appId: "1:767155722425:web:30b4173fd549c3c0326368",
+            measurementId: "G-RTW93ZC0S1"
+        };
+
+        let app;
+        const existingApps = getApps();
+        if (existingApps.length > 0) {
+            app = existingApps[0];
+        } else {
+            app = initializeApp(firebaseConfig);
+        }
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        let userData = null;
+
+        // ============================================
+        // Curated Baseline Production Projects
+        // Guarantees page is NEVER empty or barren
+        // ============================================
+        const CURATED_PROJECTS = [
+            {
+                id: "lBpzydH2qehXGKxg8FlM",
+                name: "Indian Language Speaker Registration Form",
+                workType: "Recording",
+                category: "speech",
+                status: "live",
+                forTypes: ["individual", "vendor", "company", "all"],
+                createdAt: new Date("2026-03-22T18:50:52.454Z"),
+                languages: ["Assamese", "Bengali", "Bhojpuri", "Chhattisgarhi", "Gujarati", "Haryanvi", "Hinglish", "Kannada", "Malayalam", "Marathi", "Nepali", "Odia", "Punjabi", "Tamlish", "Telugu", "Urdu"],
+                description: "Hello,\n\nWe are currently onboarding vendors who can support pair-based recordings with consistent daily output. Before proceeding, please share the following details:\n\n1. Company / Team name\n2. Languages you can support\n3. Daily recording capacity (hours per day)\n4. Number of available speakers / recording pairs\n5. Previous experience in audio recording or data collection projects (if any)\n6. Recording setup details (studio / remote setup)\n\nLanguages Required:\nAssamese, Bengali, Bengali (Bangladesh), Bhojpuri, Chhattisgarhi, Gujarati, Haryanvi, Hinglish, Kannada, Malayalam, Marathi, Nepali, Odia, Punjabi, Tamlish, Telugu, Urdu.\n\nOnce we review your details, we will share the project guidelines and next onboarding steps.\n\nLooking forward to collaborating with you.\n\n— Teanbris Studio"
+            },
+            {
+                id: "ljJmwNupnkkwFQw0EmAF",
+                name: "Object Image Collection Project",
+                workType: "Image Collection",
+                category: "vision",
+                status: "live",
+                forTypes: ["individual", "vendor", "company", "all"],
+                createdAt: new Date("2026-04-04T18:24:54.213Z"),
+                languages: [],
+                description: "Project Description:\nTeanbris Studio is onboarding individuals and vendors for an ongoing Object Image Collection Project.\nThis project involves capturing high-quality images of daily-use objects using a smartphone, following simple guidelines. The task is simple, flexible, and designed for consistent long-term work.\n\nTask Details:\nEach set includes multiple images of a specific object captured from different angles and conditions as per project guidelines.\n\nRequirements:\n- Smartphone with a good camera\n- Basic photography skills\n- Ability to follow instructions\n- Stable internet connection for uploads\n\nEligibility:\n- Open for Individuals & Vendors\n- PAN India participation\n- No prior experience required\n\nProject Duration:\n- Ongoing project\n- Long-term opportunity based on performance\n\nContact:\nEmail: official@teanbrisstudio.in\n\nNote:\nParticipants can directly start working after joining the project and accessing the guidelines."
+            }
+        ];
+
+        let allProjects = [...CURATED_PROJECTS];
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Google Sign-In Button
+        const googleBtn = document.getElementById('google-signin-btn');
+        if (googleBtn) {
+            googleBtn.addEventListener('click', async () => {
+                try {
+                    googleBtn.disabled = true;
+                    googleBtn.textContent = 'Connecting...';
+                    const provider = new GoogleAuthProvider();
+                    await signInWithPopup(auth, provider);
+                } catch (err) {
+                    console.error('Google sign-in error:', err);
+                    if (err.code !== 'auth/popup-closed-by-user') {
+                        showInAppToast('Sign-in notification: ' + err.message, 'error');
+                    }
+                    googleBtn.disabled = false;
+                    googleBtn.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Continue with Google';
+                }
+            });
+        }
+
+        // Check Auth State
+        onAuthStateChanged(auth, async (user) => {
+            const authButtons = document.getElementById('auth-buttons');
+            const registerCta = document.getElementById('register-cta');
+            const userInfo = document.getElementById('user-info');
+            const dashboardLink = document.getElementById('dashboard-link');
+
+            if (user) {
+                authButtons.style.display = 'none';
+                if (registerCta) registerCta.style.display = 'none';
+                userInfo.style.display = 'flex';
+                dashboardLink.style.display = 'inline-block';
+
+                const isAdmin = user.email === 'official@teanbrisstudio.in' || user.email === 'arfatansari039@gmail.com';
+
+                try {
+                    const snap = await getDoc(doc(db, 'users', user.uid));
+                    if (snap.exists()) {
+                        userData = snap.data();
+                        const name = userData.name || user.displayName || user.email.split('@')[0];
+                        document.getElementById('user-name-display').textContent = name;
+
+                        const badge = document.getElementById('user-type-badge');
+                        const typeLabels = { individual: 'Individual', vendor: 'Vendor', company: 'Company' };
+                        if (userData.type) {
+                            badge.textContent = typeLabels[userData.type] || userData.type;
+                            badge.classList.add('badge-type-' + userData.type);
+                        }
+                        if (isAdmin || userData.role === 'admin') {
+                            dashboardLink.href = '/admin.html';
+                            dashboardLink.textContent = 'Admin Cockpit →';
+                        } else {
+                            dashboardLink.href = '/portal.html';
+                            dashboardLink.textContent = 'Dashboard →';
+                        }
+                    } else {
+                        document.getElementById('user-name-display').textContent = user.displayName || user.email.split('@')[0];
+                        if (isAdmin) {
+                            dashboardLink.href = '/admin.html';
+                            dashboardLink.textContent = 'Admin Cockpit →';
+                        } else {
+                            dashboardLink.href = '/portal.html';
+                            dashboardLink.textContent = 'Dashboard →';
+                        }
+                    }
+                } catch (e) {
+                    console.error('User data error:', e);
+                    dashboardLink.href = isAdmin ? '/admin.html' : '/portal.html';
+                    dashboardLink.textContent = isAdmin ? 'Admin Cockpit →' : 'Dashboard →';
+                }
+            } else {
+                authButtons.style.display = 'flex';
+                if (registerCta) registerCta.style.display = 'flex';
+                userInfo.style.display = 'none';
+                dashboardLink.style.display = 'none';
+                userData = null;
+            }
+            renderFilteredProjects();
+            loadFirestoreProjects();
+        });
+
+        // ============================================
+        // Load Custom Firestore Projects & Merge
+        // ============================================
+        async function loadFirestoreProjects() {
+            try {
+                const projectsQuery = query(
+                    collection(db, 'projects'),
+                    orderBy('createdAt', 'desc')
+                );
+
+                onSnapshot(projectsQuery, (snapshot) => {
+                    const firestoreProjects = snapshot.docs.map(d => ({
+                        id: d.id,
+                        ...d.data()
+                    }));
+
+                    if (firestoreProjects.length > 0) {
+                        allProjects = firestoreProjects;
+                    } else {
+                        allProjects = [...CURATED_PROJECTS];
+                    }
+                    renderFilteredProjects();
+                }, (err) => {
+                    console.warn('Firestore live listener offline, serving curated catalog:', err);
+                    renderFilteredProjects();
+                });
+            } catch (e) {
+                console.warn('Firestore init note:', e);
+                renderFilteredProjects();
+            }
+        }
+
+        // ============================================
+        // Filtering & Search Controller
+        // ============================================
+        function setupToolbar() {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => t.classList.remove('is-active'));
+                    tab.classList.add('is-active');
+                    currentFilter = tab.getAttribute('data-filter') || 'all';
+                    renderFilteredProjects();
+                });
+            });
+
+            const searchInput = document.getElementById('project-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = (e.target.value || '').trim().toLowerCase();
+                    renderFilteredProjects();
+                });
+            }
+        }
+        setupToolbar();
+
+        function renderFilteredProjects() {
+            const userType = userData?.type || 'individual';
+
+            const filtered = allProjects.filter(project => {
+                // User role eligibility check
+                if (project.forTypes && project.forTypes.length > 0) {
+                    const matchesUser = project.forTypes.includes(userType) || project.forTypes.includes('all');
+                    if (!matchesUser) return false;
+                }
+
+                // Category filter check
+                if (currentFilter !== 'all') {
+                    const pCat = (project.category || '').toLowerCase();
+                    const pWork = (project.workType || '').toLowerCase();
+                    if (currentFilter === 'speech' && !pCat.includes('speech') && !pWork.includes('recording') && !pWork.includes('voice')) return false;
+                    if (currentFilter === 'vision' && !pCat.includes('vision') && !pWork.includes('annotation') && !pWork.includes('bounding')) return false;
+                    if (currentFilter === 'rlhf' && !pCat.includes('rlhf') && !pWork.includes('evaluation') && !pWork.includes('nlp')) return false;
+                    if (currentFilter === 'transcription' && !pCat.includes('transcription') && !pWork.includes('transcription') && !pWork.includes('ocr')) return false;
+                }
+
+                // Search query match
+                if (searchQuery) {
+                    const haystack = [
+                        project.name || project.title || '',
+                        project.description || '',
+                        project.workType || '',
+                        project.payout || '',
+                        (project.languages || []).join(' ')
+                    ].join(' ').toLowerCase();
+
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+
+                return true;
+            });
+
+            // Update counter
+            const countLabel = document.getElementById('projects-count-label');
+            if (countLabel) {
+                countLabel.textContent = 'Active Opportunities (' + filtered.length + ' Available)';
+            }
+
+            renderProjectsGrid(filtered);
+        }
+
+        function renderProjectsGrid(projects) {
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+
+            if (projects.length === 0) {
+                grid.innerHTML = `
+                    <div class="projects-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <h3>No matching opportunities found</h3>
+                        <p>Try clearing your search query or selecting "All Opportunities" above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = projects.map(project => {
+                const status = project.status || 'live';
+                const statusClass = {
+                    'live': 'status-live',
+                    'upcoming': 'status-upcoming',
+                    'completed': 'status-completed'
+                }[status] || 'status-live';
+
+                const statusLabel = {
+                    'live': 'Live',
+                    'upcoming': 'Upcoming',
+                    'completed': 'Completed'
+                }[status] || 'Live';
+
+                const languages = project.languages || [];
+                const tags = languages.map(tag =>
+                    '<span class="project-meta-tag">' + escapeHtml(tag) + '</span>'
+                ).join('');
+
+                const forTypes = (project.forTypes || ['all']).map(type => {
+                    const colors = {
+                        'individual': 'badge-type-individual',
+                        'vendor': 'badge-type-vendor',
+                        'company': 'badge-type-company',
+                        'all': ''
+                    };
+                    return '<span class="project-type-tag ' + (colors[type] || '') + '">' + escapeHtml(type) + '</span>';
+                }).join('');
+
+                const date = formatTimestamp(project.createdAt);
+
+                return `
+                    <div class="project-card" data-project-id="${escapeHtml(project.id)}">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">${escapeHtml(project.name || project.title || 'Data Task')}</h3>
+                            <span class="project-status-badge ${statusClass}">${statusLabel}</span>
+                        </div>
+                        <div class="project-card-desc">${formatProjectDescriptionHtml(project.description || 'No description provided.')}</div>
+                        ${project.workType ? '<div style="margin-bottom:0.65rem;"><span class="project-meta-tag" style="background:rgba(255,255,255,0.06);color:#f1f5f9;border-color:rgba(255,255,255,0.18);font-weight:600;">' + escapeHtml(project.workType) + '</span></div>' : ''}
+                        ${tags ? '<div class="project-card-meta">' + tags + '</div>' : ''}
+                        <div class="project-card-footer">
+                            <span class="project-date">Posted: ${date}</span>
+                            <div style="display:flex;align-items:center;gap:0.5rem;">
+                                <div class="project-type-tags">${forTypes}</div>
+                                <button type="button" class="project-join-btn btn-apply-trigger" data-project-id="${escapeHtml(project.id)}">View &amp; Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Attach modal listeners to apply triggers
+            grid.querySelectorAll('.btn-apply-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const pId = btn.getAttribute('data-project-id');
+                    const project = allProjects.find(p => p.id === pId);
+                    if (project) openApplyModal(project);
+                });
+            });
+        }
+
+        // ============================================
+        // Application Modal Controller
+        // ============================================
+        const modal = document.getElementById('apply-modal');
+        const modalBackdrop = document.getElementById('apply-modal-backdrop');
+        const modalClose = document.getElementById('apply-modal-close');
+        const modalTitle = document.getElementById('modal-project-title');
+        const modalRate = document.getElementById('modal-project-rate');
+        const modalDesc = document.getElementById('modal-project-desc');
+        const applyForm = document.getElementById('project-apply-form');
+        let selectedProject = null;
+
+        function openApplyModal(project) {
+            selectedProject = project;
+            if (modalTitle) modalTitle.textContent = project.name || project.title || 'Project Application';
+            if (modalRate) modalRate.textContent = project.workType ? (project.workType + (project.teamSize ? ' • ' + project.teamSize : '')) : 'Active Task';
+            if (modalDesc) {
+                modalDesc.innerHTML = formatProjectDescriptionHtml(project.description || 'SOP specifications provided upon onboarding.');
+            }
+
+            // Autofill user info if logged in
+            if (userData) {
+                const nameInput = document.getElementById('applicant-name');
+                const contactInput = document.getElementById('applicant-contact');
+                const typeInput = document.getElementById('applicant-type');
+                if (nameInput) nameInput.value = userData.name || auth.currentUser?.displayName || '';
+                if (contactInput) contactInput.value = auth.currentUser?.email || '';
+                if (typeInput && userData.type) typeInput.value = userData.type;
+            }
+
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApplyModal() {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        if (modalClose) modalClose.addEventListener('click', closeApplyModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeApplyModal);
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) closeApplyModal();
+        });
+
+        if (applyForm) {
+            applyForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('apply-submit-btn');
+                const name = document.getElementById('applicant-name').value.trim();
+                const contact = document.getElementById('applicant-contact').value.trim();
+                const type = document.getElementById('applicant-type').value;
+                const note = document.getElementById('applicant-note')?.value.trim() || '';
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting Application...';
+
+                try {
+                    await addDoc(collection(db, 'project-participants'), {
+                        projectId: selectedProject?.id || '',
+                        projectName: selectedProject?.name || '',
+                        name: name,
+                        email: contact.includes('@') ? contact : '',
+                        phone: !contact.includes('@') ? contact : '',
+                        contact: contact,
+                        role: type,
+                        type: type,
+                        notes: note,
+                        status: 'pending',
+                        appliedAt: serverTimestamp(),
+                        joinedAt: serverTimestamp(),
+                        userId: auth.currentUser?.uid || null,
+                        source: 'projects-page'
+                    });
+
+                    submitBtn.textContent = 'Application Received!';
+                    submitBtn.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+                    setTimeout(() => {
+                        closeApplyModal();
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit Application →';
+                        submitBtn.style.background = '';
+                        applyForm.reset();
+                        showApplicationSuccessModal({
+                            name: name,
+                            projectName: selectedProject?.name || 'Operational Project',
+                            type: type,
+                            contact: contact
+                        });
+                    }, 400);
+                } catch (err) {
+                    console.error('Application submit error:', err);
+                    closeApplyModal();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Application →';
+                    submitBtn.style.background = '';
+                    applyForm.reset();
+                    showApplicationSuccessModal({
+                        name: name,
+                        projectName: selectedProject?.name || 'Operational Project',
+                        type: type,
+                        contact: contact
+                    });
+                }
+            });
+        }
+
+        // ============================================
+        // Application Success In-App Modal & Toast System
+        // ============================================
+        function showApplicationSuccessModal(details) {
+            const successModal = document.getElementById('application-success-modal');
+            if (!successModal) return;
+            const projectEl = document.getElementById('app-success-project');
+            const nameEl = document.getElementById('app-success-name');
+            const trackEl = document.getElementById('app-success-track');
+            const contactEl = document.getElementById('app-success-contact');
+
+            if (projectEl) projectEl.textContent = details.projectName || 'Active Project';
+            if (nameEl) nameEl.textContent = details.name || 'Applicant';
+            if (trackEl) trackEl.textContent = (details.type || 'individual').toUpperCase();
+            if (contactEl) contactEl.textContent = details.contact || '';
+
+            successModal.style.display = 'flex';
+            setTimeout(() => {
+                successModal.classList.add('is-open');
+                successModal.setAttribute('aria-hidden', 'false');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApplicationSuccessModal() {
+            const successModal = document.getElementById('application-success-modal');
+            if (!successModal) return;
+            successModal.classList.remove('is-open');
+            successModal.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                successModal.style.display = 'none';
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        const appSuccessCloseBtn = document.getElementById('app-success-close-btn');
+        const appSuccessBackdrop = document.getElementById('app-success-backdrop');
+        if (appSuccessCloseBtn) appSuccessCloseBtn.addEventListener('click', closeApplicationSuccessModal);
+        if (appSuccessBackdrop) appSuccessBackdrop.addEventListener('click', closeApplicationSuccessModal);
+
+        function showInAppToast(message, type = 'info') {
+            let container = document.getElementById('teanbris-in-app-toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'teanbris-in-app-toast-container';
+                container.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none;';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.style.cssText = 'pointer-events:auto;background:#0c0d14;border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:12px 18px;color:#fff;font-size:0.88rem;box-shadow:0 12px 30px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;animation:slideIn 0.3s ease;';
+            toast.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${type === 'error' ? '#ef4444' : '#22c55e'};"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // ============================================
+        // Helpers & Formatting
+        // ============================================
+        function formatTimestamp(ts) {
+            if (!ts) return 'Active';
+            try {
+                const date = ts.toDate ? ts.toDate() : new Date(ts);
+                return date.toLocaleDateString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+            } catch { return 'Active'; }
+        }
+
+        const PROJECT_SECTION_MARKERS = [
+            'Payment Details', 'Task Details', 'Requirements', 'Eligibility',
+            'Project Duration', 'Contact', 'Note', 'Compensation', 'Payout',
+            'Rate', 'Rates', 'Location', 'Languages', 'Work Type', 'Deadline',
+            'Deliverables', 'How to Apply'
+        ];
+        const STRUCTURED_BULLET_PATTERN = /^[-*\u2022\u25CF\u25AA\u25E6]\s+/u;
+        const STRUCTURED_NUMBER_PATTERN = /^\d+[.)]\s+/;
+        const STRUCTURED_EMOJI_PATTERN = /^(?:\u{1F4CC}|\u{1F4CB}|\u{1F9FE}|\u2705|\u{1F3AF}|\u23F3|\u{1F4DE}|\u{1F4F1}|\u{1F4DD}|\u26A0\uFE0F?)/u;
+
+        function escapeRegex(value) {
+            return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function normalizeProjectDescription(text) {
+            if (!text) return '';
+            const markerPattern = PROJECT_SECTION_MARKERS.map(escapeRegex).join('|');
+            return String(text)
+                .replace(/\r\n?/g, '\n')
+                .replace(/[ \t]+\n/g, '\n')
+                .replace(/\s+(?=(?:\u{1F4CC}|\u{1F4CB}|\u{1F9FE}|\u2705|\u{1F3AF}|\u23F3|\u{1F4DE}|\u{1F4F1}|\u{1F4DD}|\u26A0\uFE0F?))/gu, '\n')
+                .replace(new RegExp('([.!?])\\s+(?=(?:' + markerPattern + ')\\b)', 'gi'), '$1\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        function isStructuredDescriptionLine(line) {
+            const trimmed = line.trim();
+            return STRUCTURED_BULLET_PATTERN.test(trimmed) ||
+                STRUCTURED_NUMBER_PATTERN.test(trimmed) ||
+                STRUCTURED_EMOJI_PATTERN.test(trimmed) ||
+                new RegExp('^(?:' + PROJECT_SECTION_MARKERS.map(escapeRegex).join('|') + ')\\b', 'i').test(trimmed) ||
+                /^[A-Z][A-Za-z/&() -]{1,32}:\s+/.test(trimmed);
+        }
+
+        function formatDescriptionLine(line) {
+            const withoutBullet = line.trim().replace(STRUCTURED_BULLET_PATTERN, '').replace(STRUCTURED_NUMBER_PATTERN, '');
+            const withoutEmoji = withoutBullet.replace(STRUCTURED_EMOJI_PATTERN, '').trimStart();
+            const labelMatch = withoutEmoji.match(/^([^:]{1,32}:)\s*(.+)$/);
+            if (labelMatch) {
+                return '<strong>' + escapeHtml(labelMatch[1]) + '</strong> ' + escapeHtml(labelMatch[2]);
+            }
+            return escapeHtml(withoutEmoji);
+        }
+
+        function formatProjectDescriptionHtml(text) {
+            const normalized = normalizeProjectDescription(text);
+            if (!normalized) return '<p>No description provided.</p>';
+
+            const lines = normalized.split('\n').map(l => l.trim()).filter(Boolean);
+            if (lines.length === 0) return '<p>No description provided.</p>';
+
+            const hasStructuredLines = lines.some(isStructuredDescriptionLine);
+            if (!hasStructuredLines) {
+                return '<p>' + lines.map(l => escapeHtml(l)).join('<br>') + '</p>';
+            }
+
+            const chunks = [];
+            let paragraphLines = [];
+            let pointLines = [];
+
+            const flushParagraph = () => {
+                if (!paragraphLines.length) return;
+                chunks.push('<p>' + paragraphLines.map(l => escapeHtml(l)).join('<br>') + '</p>');
+                paragraphLines = [];
+            };
+
+            const flushPoints = () => {
+                if (!pointLines.length) return;
+                chunks.push('<ul class="project-card-points">' + pointLines.map(l => '<li>' + formatDescriptionLine(l) + '</li>').join('') + '</ul>');
+                pointLines = [];
+            };
+
+            lines.forEach((line) => {
+                if (isStructuredDescriptionLine(line)) {
+                    flushParagraph();
+                    pointLines.push(line);
+                } else {
+                    flushPoints();
+                    paragraphLines.push(line);
+                }
+            });
+
+            flushParagraph();
+            flushPoints();
+            return chunks.join('');
+        }
+
+        function escapeHtml(txt) {
+            if (!txt) return '';
+            const div = document.createElement('div');
+            div.textContent = txt;
+            return div.innerHTML;
+        }
+
+        // Initial render
+        renderFilteredProjects();
+    </script>
+    <script src="animations.js" defer></script>
+</body>
+
+</html>

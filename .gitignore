@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+teanbris-studio-main/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+functions/.env
+ngrok.yml
+
+# Firebase & Deployment
+.firebase/
+.netlify/
+*.log
+npm-debug.log*
+firebase-debug.log*
+
+# Runtime data, local QA, and generated evidence
+data/
+scratch/
+reports/
+/messages.json
+/uploads/
+public/uploads/
+
+# Local assistant state and unreferenced source duplicate
+.gemini/
+/ARFAT.png
+
+# IDE & OS files
+.vscode/
+.idea/
+.mimocode/
+teanbris-studio-main/.mimocode/
+.DS_Store
+Thumbs.db
+desktop.ini
+log.txt

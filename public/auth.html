@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-6FG6VE0F42');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication | Teanbris Studio</title>
+    <meta name="description" content="Secure sign in and registration for vendors, clients, and Teanbris Studio project participants.">
+    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, secure login, vendor registration, project portal">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/auth">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="vendor-portal.css">
+    <link rel="stylesheet" href="app-shell-2026.css?v=2">
+
+    <style>
+        .vendor-login-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        /* Account Type Grid */
+        .account-type-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .account-type-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .account-type-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .account-type-card svg {
+            width: 28px;
+            height: 28px;
+            stroke: rgba(255, 255, 255, 0.5);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .account-type-card span {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .account-type-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .account-type-card.selected {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .account-type-card.selected svg {
+            stroke: #ffffff;
+        }
+
+        .account-type-card.selected span {
+            color: #fff;
+        }
+
+        /* Loading overlay for redirect */
+        .auth-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .auth-loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: authSpin 0.8s linear infinite;
+        }
+
+        @keyframes authSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-loading-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        /* ============================================
+           PROFILE COMPLETION MODAL
+           ============================================ */
+        .profile-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+            padding: 1.5rem;
+        }
+
+        .profile-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .profile-modal {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(160deg, #0c0d12 0%, #090a0f 50%, #0a0b10 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            transform: translateY(30px) scale(0.95);
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease;
+        }
+
+        .profile-modal-overlay.active .profile-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .profile-modal .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-modal .modal-header .welcome-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #334155, #1e293b);
+        }
+
+        .profile-modal .modal-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .profile-modal .modal-header p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .profile-modal-close {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: #12121a;
+            color: #fff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 10020;
+            pointer-events: auto;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .profile-modal-overlay.active ~ .profile-modal-close,
+        .profile-modal-close.is-open {
+            display: flex !important;
+        }
+
+        .profile-modal-close:hover,
+        .profile-modal-close:focus-visible {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .profile-modal {
+            position: relative;
+            overflow: visible;
+        }
+
+        .profile-modal-skip {
+            display: block;
+            width: 100%;
+            margin-top: 0.75rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.82rem;
+            cursor: pointer;
+            padding: 0.75rem;
+            text-align: center;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .profile-modal-skip:hover {
+            color: #fff;
+        }
+
+        .profile-modal-skip {
+            display: block;
+            width: 100%;
+            margin-top: 0.75rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.82rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .profile-modal-skip:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .profile-modal .modal-error {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .profile-modal .vendor-login-btn {
+            background: linear-gradient(135deg, #334155, #1e293b);
+            color: #fff;
+        }
+
+        .profile-modal .vendor-login-btn:hover {
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, #475569, #334155);
+        }
+
+        /* Company name conditional visibility */
+        #modal-company-group.required-field label::after {
+            content: ' *';
+            color: #ef4444;
+        }
+    </style>
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="vendor-body">
+
+    <!-- Loading overlay (shown while waiting for Google redirect result) -->
+    <div class="auth-loading-overlay" id="auth-loading-overlay">
+        <div class="auth-loading-spinner"></div>
+        <p class="auth-loading-text">Signing you in with Google...</p>
+    </div>
+
+    <!-- Profile Completion Modal for New Google Auth Users -->
+    <div class="profile-modal-overlay" id="profile-modal-overlay">
+        <div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+            <div class="modal-header">
+                <div class="welcome-avatar" id="modal-avatar"></div>
+                <h2 id="profile-modal-title">Complete Your Profile</h2>
+                <p>Just a few details to set up your workspace</p>
+            </div>
+            <div id="modal-error" class="modal-error"></div>
+            
+            <form id="profile-completion-form">
+                <div class="vendor-form-group">
+                    <label style="margin-bottom:0.75rem; display:block;">Select Account Type <span class="required">*</span></label>
+                    <div class="account-type-grid" id="modal-account-grid">
+                        <label class="account-type-card selected">
+                            <input type="radio" name="modalAccountType" value="company" checked>
+                            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M13 3l8 4v14M9 11h2M9 15h2M15 11h2M15 15h2" /></svg>
+                            <span>Company</span>
+                        </label>
+                        <label class="account-type-card">
+                            <input type="radio" name="modalAccountType" value="vendor">
+                            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 7v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7M4 7l2-4h12l2 4M8 7v4m8-4v4" /></svg>
+                            <span>Vendor</span>
+                        </label>
+                        <label class="account-type-card">
+                            <input type="radio" name="modalAccountType" value="individual">
+                            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4" /></svg>
+                            <span>Individual</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="vendor-form-group">
+                    <label for="modal-phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="modal-phone" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+                
+                <div class="vendor-form-group" id="modal-company-group">
+                    <label for="modal-company" id="modal-company-label">Company Name</label>
+                    <input type="text" id="modal-company" placeholder="Your business name" required>
+                </div>
+
+                <button type="submit" class="vendor-login-btn" id="modal-submit-btn" style="width: 100%; border-radius: 8px; padding: 0.8rem; font-weight: 600; margin-top: 1rem; border: none; cursor: pointer; font-size: 1rem;">Complete Setup</button>
+            </form>
+            <a class="profile-modal-skip" id="profile-modal-skip" href="/portal.html">Skip for now — go to portal</a>
+        </div>
+    </div>
+    <!-- REAL LINK close — works even if JS fails -->
+    <a class="profile-modal-close" id="profile-modal-close" href="/portal.html" aria-label="Close and open portal">&times;</a>
+
+    <div class="vendor-login-wrapper">
+        <section class="auth-story-panel" aria-labelledby="auth-story-title">
+            <a class="auth-story-panel__brand" href="/">
+                <img src="logo-icon-transparent.png" alt="" width="36" height="36">
+                <span>Teanbris Studio</span>
+            </a>
+            <div>
+                <h1 id="auth-story-title">One place to find, complete, and track work.</h1>
+                <p>The portal keeps project requirements, submissions, review status, and messages connected to the same operating brief.</p>
+                <ol class="auth-story-panel__flow" aria-label="Portal workflow">
+                    <li>Find a project</li>
+                    <li>Confirm fit</li>
+                    <li>Submit work</li>
+                    <li>Track review</li>
+                </ol>
+            </div>
+            <div class="auth-story-panel__foot"><span>Secure contributor access</span><span>Delhi · Serving globally</span></div>
+        </section>
+        <div class="vendor-login-card" id="main-login-card">
+            <div class="login-logo">
+                <img loading="lazy" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio">
+                <h1>Teanbris Studio</h1>
+            </div>
+
+            <h2>Access Dashboard</h2>
+            <p class="login-subtitle">Register or sign in to your account</p>
+
+            <!-- Tabs -->
+            <div class="vendor-login-tabs" id="login-tabs">
+                <button class="vendor-login-tab active" data-tab="signin">Sign In</button>
+                <button class="vendor-login-tab" data-tab="signup">Register</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="signin-form">
+                <div class="vendor-form-group">
+                    <label for="signin-email">Email <span class="required">*</span></label>
+                    <input type="email" id="signin-email" placeholder="you@example.com" required>
+                </div>
+                <div class="vendor-form-group">
+                    <label for="signin-password">Password <span class="required">*</span></label>
+                    <input type="password" id="signin-password" placeholder="Your password" required minlength="6">
+                </div>
+                <button type="submit" class="vendor-login-btn" id="signin-btn">Sign In</button>
+            </form>
+
+            <!-- Sign Up Form (hidden by default) -->
+            <form id="signup-form" style="display:none;">
+
+                <div class="vendor-form-group">
+                    <label style="margin-bottom:0.75rem; display:block;">Select Account Type <span
+                            class="required">*</span></label>
+                    <div class="account-type-grid">
+                        <label class="account-type-card selected">
+                            <input type="radio" name="accountType" value="company" checked>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l8-4v18M13 3l8 4v14M9 11h2M9 15h2M15 11h2M15 15h2" />
+                            </svg>
+                            <span>Company</span>
+                        </label>
+                        <label class="account-type-card">
+                            <input type="radio" name="accountType" value="vendor">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 7h16M4 7v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7M4 7l2-4h12l2 4M8 7v4m8-4v4" />
+                            </svg>
+                            <span>Vendor</span>
+                        </label>
+                        <label class="account-type-card">
+                            <input type="radio" name="accountType" value="individual">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span>Individual</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="vendor-form-group">
+                    <label for="signup-name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="signup-name" placeholder="Your full name" required>
+                </div>
+                <div class="vendor-form-group">
+                    <label for="signup-email">Email <span class="required">*</span></label>
+                    <input type="email" id="signup-email" placeholder="you@example.com" required>
+                </div>
+                <div class="vendor-form-group">
+                    <label for="signup-phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="signup-phone" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+                <div class="vendor-form-group">
+                    <label for="signup-company">Company Name</label>
+                    <input type="text" id="signup-company" placeholder="Your business name (optional)">
+                </div>
+                <div class="vendor-form-group">
+                    <label for="signup-password">Password <span class="required">*</span></label>
+                    <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6">
+                </div>
+                <button type="submit" class="vendor-login-btn" id="signup-btn">Create Account</button>
+            </form>
+
+            <div class="vendor-login-divider"><span>or</span></div>
+
+            <!-- Google Sign In -->
+            <button class="vendor-google-btn" id="google-signin-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                Continue with Google
+            </button>
+
+            <p id="login-error" class="vendor-login-error"></p>
+            <p id="login-success" class="vendor-login-success"></p>
+
+            <p style="text-align:center;margin-top:1.5rem;font-size:0.82rem;color:rgba(255,255,255,0.3);">
+                <a href="/" style="color:rgba(255,255,255,0.5);">← Back to main site</a>
+            </p>
+        </div>
+    </div>
+
+    <footer style="margin-top:2rem;padding:1.25rem 1rem 1.75rem;text-align:center;border-top:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);font-size:0.86rem;">
+        <p style="margin:0 0 0.65rem;">&copy; 2026 Teanbris Studio. All rights reserved. &bull; Delhi, India | Serving Globally</p>
+        <p style="margin:0;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="/about" style="color:rgba(255,255,255,0.7);">About</a>
+            <a href="/services" style="color:rgba(255,255,255,0.7);">Services</a>
+            <a href="/contact" style="color:rgba(255,255,255,0.7);">Contact</a>
+            <a href="/privacy" style="color:rgba(255,255,255,0.7);">Privacy</a>
+            <a href="/terms" style="color:rgba(255,255,255,0.7);">Terms</a>
+            <a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener noreferrer" style="color: #e2e8f0;">LinkedIn</a>
+            <a href="mailto:official@teanbrisstudio.in" style="color:rgba(255,255,255,0.7);">Email</a>
+        </p>
+    </footer>
+
+    <script>
+        (function () {
+            function qs(id) { return document.getElementById(id); }
+
+            function openProfileModal() {
+                var overlay = qs('profile-modal-overlay');
+                var closeBtn = qs('profile-modal-close');
+                if (overlay) {
+                    overlay.classList.add('active');
+                    overlay.style.display = 'flex';
+                    overlay.style.opacity = '1';
+                    overlay.style.visibility = 'visible';
+                    overlay.style.pointerEvents = 'auto';
+                }
+                if (closeBtn) closeBtn.classList.add('is-open');
+            }
+
+            function closeProfileModalAndGo() {
+                var overlay = qs('profile-modal-overlay');
+                var closeBtn = qs('profile-modal-close');
+                try { sessionStorage.setItem('teanbris_profile_modal_dismissed', '1'); } catch (e) {}
+                if (overlay) {
+                    overlay.classList.remove('active');
+                    overlay.style.display = 'none';
+                    overlay.style.opacity = '0';
+                    overlay.style.visibility = 'hidden';
+                    overlay.style.pointerEvents = 'none';
+                }
+                if (closeBtn) closeBtn.classList.remove('is-open');
+                window.location.href = '/portal.html';
+            }
+
+            window.openProfileSetupModal = function () {
+                try {
+                    if (sessionStorage.getItem('teanbris_profile_modal_dismissed') === '1') {
+                        window.location.replace('/portal.html');
+                        return;
+                    }
+                } catch (e) {}
+                openProfileModal();
+            };
+            window.closeProfileSetupModal = closeProfileModalAndGo;
+            window.goToPortalFromAuth = closeProfileModalAndGo;
+
+            document.addEventListener('click', function (e) {
+                var t = e.target;
+                if (!t || !t.closest) return;
+                if (t.closest('#profile-modal-close') || t.closest('#profile-modal-skip')) {
+                    // Let the native <a href="/portal.html"> work.
+                    // Only mark dismissed + hide overlay (no preventDefault).
+                    try { sessionStorage.setItem('teanbris_profile_modal_dismissed', '1'); } catch (err) {}
+                    var overlay = qs('profile-modal-overlay');
+                    if (overlay) {
+                        overlay.classList.remove('active');
+                        overlay.style.display = 'none';
+                    }
+                    return;
+                }
+                if (t.id === 'profile-modal-overlay') {
+                    e.preventDefault();
+                    closeProfileModalAndGo();
+                }
+            }, true);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                var overlay = qs('profile-modal-overlay');
+                if (overlay && overlay.classList.contains('active')) {
+                    closeProfileModalAndGo();
+                }
+            });
+        })();
+    </script>
+    <script src="vendor-portal.js?v=20261106"></script>
+    <script>
+        (async function () {
+            await initVendorFirebase();
+
+            // ============================================
+            // Flags to prevent race conditions
+            // ============================================
+            let googleSignInInProgress = false;
+
+            // ============================================
+            // Helper: Check profile for Google users
+            // Existing -> redirect to dashboard
+            // New -> show modal
+            // ============================================
+            function getDestination(user, profile) {
+                const adminEmails = ["official@teanbrisstudio.in", "arfatansari039@gmail.com", "teanbrisstudio@gmail.com", "contact@teanbrisstudio.in"];
+                const email = (user && user.email) ? user.email.toLowerCase() : '';
+                if (adminEmails.includes(email) || (profile && (profile.role === 'admin' || profile.role === 'superadmin'))) {
+                    return '/admin.html';
+                }
+                return '/portal.html';
+            }
+
+            async function ensureProfileAndRedirect(user) {
+                currentGoogleUser = user;
+                try {
+                    const existingProfile = await getUserProfile(user.uid);
+                    if (existingProfile && existingProfile.type) {
+                        console.log('[auth] Profile already exists:', user.email);
+                        window.location.href = getDestination(user, existingProfile);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('[auth] Profile check failed:', err.message);
+                }
+                
+                // Hide loading UI, show modal
+                const overlay = document.getElementById('auth-loading-overlay');
+                if (overlay) overlay.classList.remove('active');
+                
+                console.log('[auth] New user detected, showing onboarding modal:', user.email);
+                
+                // Populate avatar with initial
+                const avatar = document.getElementById('modal-avatar');
+                if (avatar) avatar.textContent = getInitials(user.displayName || user.email || '?');
+                
+                const profileOverlay = document.getElementById('profile-modal-overlay');
+                if (window.openProfileSetupModal) {
+                    window.openProfileSetupModal();
+                } else if (profileOverlay) {
+                    profileOverlay.classList.add('active');
+                    profileOverlay.style.pointerEvents = 'auto';
+                    const cb = document.getElementById('profile-modal-close');
+                    if (cb) cb.classList.add('is-open');
+                }
+            }
+
+            // Close/Skip are real <a href="/portal.html"> links — no preventDefault here.
+
+            // ============================================
+            // Post-Auth Modal Form Handle
+            // ============================================
+            const modalForm = document.getElementById('profile-completion-form');
+            if (modalForm) {
+                // Initialize the radio buttons visual selection mapping
+                initRadioCards('#profile-completion-form');
+
+                // Toggle required 'company' based on account type
+                const radios = document.querySelectorAll('input[name="modalAccountType"]');
+                const compInput = document.getElementById('modal-company');
+                const compGroup = document.getElementById('modal-company-group');
+                
+                radios.forEach(r => r.addEventListener('change', (e) => {
+                    const type = e.target.value;
+                    if (type === 'company' || type === 'vendor') {
+                        compGroup.classList.add('required-field');
+                        compInput.required = true;
+                    } else {
+                        compGroup.classList.remove('required-field');
+                        compInput.required = false;
+                        compInput.value = '';
+                    }
+                }));
+
+                // Ensure initial state correctly reflects required field setup
+                compGroup.classList.add('required-field');
+                compInput.required = true;
+
+                modalForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (!currentGoogleUser) return;
+                    
+                    const btn = document.getElementById('modal-submit-btn');
+                    const errEl = document.getElementById('modal-error');
+                    errEl.style.display = 'none';
+                    btn.textContent = 'Saving Profile...';
+                    btn.disabled = true;
+                    
+                    try {
+                        const type = document.querySelector('input[name="modalAccountType"]:checked').value;
+                        const phone = document.getElementById('modal-phone').value.trim();
+                        const company = document.getElementById('modal-company').value.trim();
+                        
+                        const newProfile = {
+                            name: currentGoogleUser.displayName || currentGoogleUser.email.split('@')[0],
+                            email: currentGoogleUser.email,
+                            phone,
+                            company,
+                            type,
+                            role: 'vendor'
+                        };
+                        
+                        await createUserProfile(currentGoogleUser.uid, newProfile);
+                        
+                        // Show success checkmark in modal before redirect
+                        const modalContent = document.querySelector('.profile-modal');
+                        modalContent.innerHTML = `
+                            <div style="text-align:center;padding:2rem;">
+                                <div style="width:60px;height:60px;border-radius:50%;background: linear-gradient(135deg, #334155, #1e293b);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;font-weight:700;color:#fff;"></div>
+                                <h2 style="color:#fff;margin-bottom:0.5rem;">Setup Complete!</h2>
+                                <p style="color:rgba(255,255,255,0.6);">Redirecting to dashboard...</p>
+                            </div>
+                        `;
+                        
+                        setTimeout(() => { window.location.href = getDestination(currentGoogleUser, { type }); }, 800);
+                    } catch (error) {
+                        errEl.textContent = 'Failed to save profile: ' + error.message;
+                        errEl.style.display = 'block';
+                        btn.textContent = 'Complete Setup';
+                        btn.disabled = false;
+                    }
+                });
+            }
+
+            // ============================================
+            // Check if user is already signed in
+            // (Skip if Google sign-in is in progress)
+            // ============================================
+            onAuthChange(async (currentUser) => {
+                // CRITICAL: Don't interfere if Google sign-in popup is active
+                if (googleSignInInProgress) {
+                    console.log('[auth] onAuthChange fired but Google sign-in in progress, skipping.');
+                    return;
+                }
+
+                if (currentUser && !window.authHandled) {
+                    window.authHandled = true;
+                    console.log('[auth] User already signed in:', currentUser.email, '— redirecting to dashboard');
+                    
+                    const card = document.getElementById('main-login-card');
+                    if (card) {
+                        card.innerHTML = `
+                            <div style="text-align:center;padding:2rem;">
+                                <div style="width:60px;height:60px;border-radius:50%;background: linear-gradient(135deg, #334155, #1e293b);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;font-weight:700;color:#fff;"></div>
+                                <h2 style="color:#fff;margin-bottom:0.5rem;">Welcome back!</h2>
+                                <p style="color:rgba(255,255,255,0.6);">Signed in as ${currentUser.email}. Redirecting...</p>
+                            </div>`;
+                    }
+                    // Redirect with a small delay for visual feedback
+                    const profile = await getUserProfile(currentUser.uid);
+                    setTimeout(() => { window.location.href = getDestination(currentUser, profile); }, 500);
+                }
+            });
+
+            // ============================================
+            // UI Setup
+            // ============================================
+            const tabs = document.querySelectorAll('.vendor-login-tab');
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            const errorEl = document.getElementById('login-error');
+            const successEl = document.getElementById('login-success');
+
+            // Handle URL Parameters (e.g. ?mode=register)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('mode') === 'register') {
+                tabs[1].click();
+            }
+
+            // Radio Button Card Selection Logic
+            function initRadioCards(containerSelector) {
+                const radios = document.querySelectorAll(containerSelector + ' input[type="radio"]');
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        e.target.closest('.account-type-grid').querySelectorAll('.account-type-card')
+                            .forEach(card => card.classList.remove('selected'));
+                        if (e.target.checked) {
+                            e.target.closest('.account-type-card').classList.add('selected');
+                        }
+                    });
+                });
+            }
+            initRadioCards('#signup-form');
+
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const isSignup = tab.dataset.tab === 'signup';
+                    signinForm.style.display = isSignup ? 'none' : 'block';
+                    signupForm.style.display = isSignup ? 'block' : 'none';
+                    hideMessages();
+                });
+            });
+
+            function showError(msg) {
+                errorEl.textContent = msg;
+                errorEl.style.display = 'block';
+                successEl.style.display = 'none';
+            }
+
+            function showSuccess(msg) {
+                successEl.textContent = msg;
+                successEl.style.display = 'block';
+                errorEl.style.display = 'none';
+            }
+
+            function hideMessages() {
+                errorEl.style.display = 'none';
+                successEl.style.display = 'none';
+            }
+
+            function getErrorMsg(code) {
+                const msgs = {
+                    'auth/email-already-in-use': 'This email is already registered. Please sign in.',
+                    'auth/invalid-email': 'Invalid email address.',
+                    'auth/weak-password': 'Password must be at least 6 characters.',
+                    'auth/wrong-password': 'Incorrect password.',
+                    'auth/user-not-found': 'No account found. Please register first.',
+                    'auth/too-many-requests': 'Too many attempts. Try again later.',
+                    'auth/invalid-credential': 'Invalid email or password.',
+                    'auth/popup-closed-by-user': 'Sign in was cancelled.',
+                    'auth/network-request-failed': 'Network error. Check your connection.',
+                    'auth/unauthorized-domain': 'Google Auth Error: This domain is not authorized. Add localhost to Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains.'
+                };
+                return msgs[code] || `Error: ${code}`;
+            }
+
+            // ============================================
+            // Sign In (email/password)
+            // ============================================
+            signinForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideMessages();
+                const email = document.getElementById('signin-email').value.trim();
+                const password = document.getElementById('signin-password').value;
+                const btn = document.getElementById('signin-btn');
+
+                btn.textContent = 'Signing in...';
+                btn.disabled = true;
+
+                try {
+                    const cred = await vendorSignIn(email, password);
+                    window.authHandled = true;
+                    const profile = await getUserProfile(cred.user.uid);
+                    showSuccess('Signed in! Redirecting...');
+                    setTimeout(() => { window.location.href = getDestination(cred.user, profile); }, 800);
+                } catch (error) {
+                    showError(getErrorMsg(error.code));
+                    btn.textContent = 'Sign In';
+                    btn.disabled = false;
+                }
+            });
+
+            // ============================================
+            // Sign Up (email/password)
+            // ============================================
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideMessages();
+
+                const name = document.getElementById('signup-name').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const phone = document.getElementById('signup-phone').value.trim();
+                const company = document.getElementById('signup-company').value.trim();
+                const type = document.querySelector('input[name="accountType"]:checked').value;
+                const password = document.getElementById('signup-password').value;
+                const btn = document.getElementById('signup-btn');
+
+                if (!name || !email || !phone || !password || !type) {
+                    showError('Please fill in all required fields.');
+                    return;
+                }
+
+                btn.textContent = 'Creating account...';
+                btn.disabled = true;
+
+                try {
+                    const cred = await vendorSignUp(email, password);
+                    await vendorUpdateProfile(cred.user, { displayName: name });
+                    window.authHandled = true;
+
+                    const newProfile = {
+                        name,
+                        email,
+                        phone,
+                        company: company || '',
+                        type,
+                        role: 'vendor'
+                    };
+                    await createUserProfile(cred.user.uid, newProfile);
+
+                    showSuccess('Account created! Redirecting...');
+                    setTimeout(() => { window.location.href = getDestination(cred.user, newProfile); }, 800);
+                } catch (error) {
+                    showError(getErrorMsg(error.code));
+                    btn.textContent = 'Create Account';
+                    btn.disabled = false;
+                }
+            });
+
+            // ============================================
+            // Google Sign In — POPUP
+            // Fixed: Set flag BEFORE popup to prevent
+            // onAuthChange race condition
+            // ============================================
+            document.getElementById('google-signin-btn').addEventListener('click', async () => {
+                hideMessages();
+                const googleBtn = document.getElementById('google-signin-btn');
+                const originalContent = googleBtn.innerHTML;
+                
+                // CRITICAL: Set flag BEFORE the popup so onAuthChange doesn't interfere
+                googleSignInInProgress = true;
+                
+                try {
+                    googleBtn.innerHTML = '<div style="display:inline-block;width:1rem;height:1rem;border:2px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:#fff;animation:authSpin 0.8s linear infinite;margin-right:8px;vertical-align:middle;"></div> Signing in...';
+                    googleBtn.disabled = true;
+
+                    console.log('[auth] Starting Google sign-in popup...');
+                    const result = await vendorGoogleSignIn();
+                    
+                    if (result && result.user) {
+                        window.authHandled = true;
+                        const user = result.user;
+                        console.log('[auth] Google sign-in successful:', user.email);
+
+                        // Show loading overlay
+                        const overlay = document.getElementById('auth-loading-overlay');
+                        if (overlay) {
+                            overlay.classList.add('active');
+                        }
+
+                        // Show success state
+                        const card = document.getElementById('main-login-card');
+                        if (card) {
+                            card.innerHTML = `
+                                <div style="text-align:center;padding:2rem;">
+                                    <div style="width:60px;height:60px;border-radius:50%;background: linear-gradient(135deg, #334155, #1e293b);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;font-weight:700;color:#fff;"></div>
+                                    <h2 style="color:#fff;margin-bottom:0.5rem;">Welcome, ${user.displayName || 'User'}!</h2>
+                                    <p style="color:rgba(255,255,255,0.6);">Signed in as ${user.email}. Redirecting to dashboard...</p>
+                                </div>`;
+                        }
+
+                        // Auto-create profile if needed, then redirect to dashboard
+                        await ensureProfileAndRedirect(user);
+                    } else {
+                        console.log('[auth] Google sign-in returned null (popup cancelled)');
+                        googleSignInInProgress = false;
+                        googleBtn.innerHTML = originalContent;
+                        googleBtn.disabled = false;
+                    }
+                } catch (error) {
+                    console.error('[auth] Google sign-in error:', error);
+                    googleSignInInProgress = false;
+                    showError(getErrorMsg(error.code) || error.message || 'Failed to sign in with Google. Please try again.');
+                    googleBtn.innerHTML = originalContent;
+                    googleBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
+    <script id="profile-close-fallback">
+        document.addEventListener('DOMContentLoaded', function () {
+            // Native links already go to /portal.html.
+            // Just remember dismissal so the modal does not immediately re-open.
+            document.addEventListener('click', function (e) {
+                var t = e.target && e.target.closest ? e.target.closest('#profile-modal-close, #profile-modal-skip') : null;
+                if (!t) return;
+                try { sessionStorage.setItem('teanbris_profile_modal_dismissed', '1'); } catch (err) {}
+            });
+        });
+    </script>
+    <script src="app-shell-2026.js?v=2" defer></script>
+</body>
+
+</html>

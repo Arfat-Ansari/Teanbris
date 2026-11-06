@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-6FG6VE0F42');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Work | Vendor Portal — Teanbris Studio</title>
+    <meta name="description" content="Secure Teanbris Studio portal page.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/account/dashboard/submit-work">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../logo.png">
+    <link rel="stylesheet" href="../../vendor-portal.css">
+    <link rel="stylesheet" href="../../app-shell-2026.css?v=2">
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="vendor-body">
+    <nav class="vendor-nav">
+        <div class="vendor-nav-inner">
+            <div class="vendor-nav-left">
+                <img loading="lazy" decoding="async" src="../../logo.webp" alt="Teanbris Studio">
+                <h1>Teanbris Studio</h1>
+                <span class="portal-badge" id="portal-badge">Vendor Portal</span>
+            </div>
+            <div class="vendor-nav-right">
+                <a href="index.html" class="vendor-nav-link">Dashboard</a>
+                <a href="projects.html" class="vendor-nav-link participant-only">Projects</a>
+                <a href="my-projects.html" class="vendor-nav-link participant-only">My Projects</a>
+                <a href="submit-work.html" class="vendor-nav-link active">Submit Work</a>
+                <a href="messages.html" class="vendor-nav-link participant-only">Messages</a>
+                <a href="profile.html" class="vendor-nav-link participant-only">Profile</a>
+                <a href="../../admin.html" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
+                <div class="vendor-nav-user">
+                    <div class="vendor-nav-avatar" id="nav-avatar">?</div>
+                </div>
+                <button class="vendor-logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="vendor-content">
+        <div class="vendor-page-header">
+            <h2>Submit Work</h2>
+            <p>Submit your completed recordings and work for review</p>
+        </div>
+
+        <div class="submit-work-layout">
+            <!-- Submission Form -->
+            <div class="submit-work-card">
+                <h3>New Submission</h3>
+                <form id="submit-form">
+                    <div class="vendor-form-group">
+                        <label for="submit-project">Select Project <span class="required">*</span></label>
+                        <select id="submit-project" required>
+                            <option value="">— Select a project —</option>
+                        </select>
+                    </div>
+                    <div class="vendor-form-group">
+                        <label for="submit-work-type">Work Type <span class="required">*</span></label>
+                        <select id="submit-work-type" required>
+                            <option value="">— Select type —</option>
+                            <option value="recording">Voice Recording</option>
+                            <option value="annotation">Annotation</option>
+                            <option value="translation">Translation</option>
+                            <option value="transcription">Transcription</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="vendor-form-group">
+                        <label for="submit-language">Language <span class="required">*</span></label>
+                        <select id="submit-language" required>
+                            <option value="">— Select language —</option>
+                        </select>
+                    </div>
+                    <div class="vendor-form-group">
+                        <label for="submit-quantity">Quantity / Hours Completed <span class="required">*</span></label>
+                        <input type="text" id="submit-quantity" placeholder="e.g. 5 hours, 100 recordings" required>
+                    </div>
+                    <div class="vendor-form-group">
+                        <label for="submit-link">Work Link / Drive URL</label>
+                        <input type="url" id="submit-link" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div class="vendor-form-group">
+                        <label for="submit-notes">Notes</label>
+                        <textarea id="submit-notes" rows="3" placeholder="Any additional details..."
+                            style="width:100%;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.8rem 1rem;font-size:0.92rem;font-family:'Inter',sans-serif;color:#fff;outline:none;resize:vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-btn">Submit for Review</button>
+                </form>
+            </div>
+
+            <!-- Previous Submissions -->
+            <div>
+                <h3 style="font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:1rem;">My
+                    Submissions</h3>
+                <div id="submissions-list">
+                    <div class="vendor-loading">
+                        <div class="vendor-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../vendor-portal.js?v=20261106"></script>
+    <script>
+        (async function () {
+            await initVendorFirebase();
+            const user = await requireAuth('../../auth.html');
+
+            const isAdmin = user.email === 'official@teanbrisstudio.in';
+            if (isAdmin) {
+                document.querySelectorAll('.participant-only').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-flex');
+            }
+
+            document.getElementById('nav-avatar').textContent = getInitials(user.displayName);
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await vendorSignOut();
+                window.location.href = '../../auth.html';
+            });
+
+            // Populate language dropdown
+            const langSelect = document.getElementById('submit-language');
+            LANGUAGES_LIST.forEach(lang => {
+                const opt = document.createElement('option');
+                opt.value = lang;
+                opt.textContent = lang;
+                langSelect.appendChild(opt);
+            });
+
+            // Load user's joined projects
+            try {
+                const [participations, projects] = await Promise.all([
+                    getMyParticipations(user.uid),
+                    getProjects()
+                ]);
+
+                const projectMap = {};
+                projects.forEach(p => { projectMap[p.id] = p; });
+
+                const projectSelect = document.getElementById('submit-project');
+                const addedIds = new Set();
+
+                participations.forEach(p => {
+                    const project = projectMap[p.projectId];
+                    if (project) {
+                        const opt = document.createElement('option');
+                        opt.value = p.projectId;
+                        opt.textContent = project.name + " (Joined)";
+                        projectSelect.appendChild(opt);
+                        addedIds.add(p.projectId);
+                    }
+                });
+
+                projects.forEach(project => {
+                    if (project.status === 'active' && !addedIds.has(project.id)) {
+                        const opt = document.createElement('option');
+                        opt.value = project.id;
+                        opt.textContent = project.name;
+                        projectSelect.appendChild(opt);
+                        addedIds.add(project.id);
+                    }
+                });
+
+                // Load submissions
+                const submissions = await getMySubmissions(user.uid);
+                renderSubmissions(submissions, projectMap);
+
+            } catch (err) {
+                console.error('Load error:', err);
+            }
+
+            // Submit form
+            document.getElementById('submit-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('submit-btn');
+
+                const data = {
+                    userId: user.uid,
+                    userName: user.displayName || '',
+                    userEmail: user.email,
+                    projectId: document.getElementById('submit-project').value,
+                    workType: document.getElementById('submit-work-type').value,
+                    language: document.getElementById('submit-language').value,
+                    quantity: document.getElementById('submit-quantity').value.trim(),
+                    link: document.getElementById('submit-link').value.trim(),
+                    notes: document.getElementById('submit-notes').value.trim()
+                };
+
+                if (!data.projectId || !data.workType || !data.language || !data.quantity) {
+                    showToast('Please fill in all required fields', 'error');
+                    return;
+                }
+
+                btn.textContent = 'Submitting...';
+                btn.disabled = true;
+
+                try {
+                    await submitWork(data);
+                    showToast('Work submitted for review!', 'success');
+                    document.getElementById('submit-form').reset();
+
+                    // Reload submissions
+                    const projects = await getProjects();
+                    const projectMap = {};
+                    projects.forEach(p => { projectMap[p.id] = p; });
+                    const submissions = await getMySubmissions(user.uid);
+                    renderSubmissions(submissions, projectMap);
+
+                } catch (err) {
+                    console.error('Submit error:', err);
+                    showToast('Error submitting work. Please try again.', 'error');
+                } finally {
+                    btn.textContent = 'Submit for Review';
+                    btn.disabled = false;
+                }
+            });
+
+            function renderSubmissions(submissions, projectMap) {
+                const container = document.getElementById('submissions-list');
+
+                if (submissions.length === 0) {
+                    container.innerHTML = `
+                        <div class="vendor-empty">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <h3>No submissions yet</h3>
+                            <p>Submit your work to see it here</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = submissions.map(s => {
+                    const project = projectMap[s.projectId] || {};
+                    return `
+                        <div style="background:rgba(16,16,18,0.65);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:1.25rem;margin-bottom:0.75rem;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                                <h3 style="font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:600;">${escapeHtml(project.name || s.projectId)}</h3>
+                                <span class="status-badge ${(s.status || 'pending').toLowerCase()}">${escapeHtml(s.status || 'pending')}</span>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.82rem;">
+                                <div><span style="color:rgba(255,255,255,0.35);">Type:</span> <span style="color:rgba(255,255,255,0.7);">${escapeHtml(s.workType)}</span></div>
+                                <div><span style="color:rgba(255,255,255,0.35);">Language:</span> <span style="color:rgba(255,255,255,0.7);">${escapeHtml(s.language)}</span></div>
+                                <div><span style="color:rgba(255,255,255,0.35);">Quantity:</span> <span style="color:rgba(255,255,255,0.7);">${escapeHtml(s.quantity)}</span></div>
+                                <div><span style="color:rgba(255,255,255,0.35);">Submitted:</span> <span style="color:rgba(255,255,255,0.7);">${formatTimestamp(s.submittedAt)}</span></div>
+                            </div>
+                            ${s.link ? `<div style="margin-top:0.5rem;font-size:0.82rem;"><a href="${escapeHtml(s.link)}" target="_blank" style="color:#60a5fa;">View work &rarr;</a></div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+        })();
+    </script>
+    <script src="../../app-shell-2026.js?v=2" defer></script>
+</body>
+
+</html>

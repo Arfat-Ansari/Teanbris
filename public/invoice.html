@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow">
+    <title>Raise Invoice | Teanbris Studio</title>
+    <link rel="icon" href="/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/document-workflow.css?v=2">
+</head>
+<body>
+    <nav class="doc-toolbar" aria-label="Invoice controls"><div class="doc-toolbar__group"><a href="/portal#payments">Back to payments</a></div><div class="doc-toolbar__group"><button type="button" onclick="window.print()">Print / save PDF</button><button class="primary" type="submit" form="invoice-form" id="invoice-submit">Raise invoice</button></div></nav>
+    <main class="document-sheet" aria-live="polite">
+        <header class="document-head"><div class="document-brand"><img src="/logo-icon-transparent.png" alt=""><div><strong>Teanbris Studio</strong><span>Delhi, India · official@teanbrisstudio.in</span></div></div><div class="document-kind"><h1>Contributor invoice</h1><p>Project-linked payment request</p></div></header>
+        <div class="document-summary"><div><span>Bill to</span><strong>Teanbris Studio · Delhi, India</strong></div><div><span>Project</span><strong id="invoice-project">Loading…</strong></div><div><span>Contributor / vendor</span><strong id="invoice-party">Loading…</strong></div><div><span>Project cycle</span><strong id="invoice-cycle">—</strong></div></div>
+        <div class="eligibility-message" id="eligibility-message">Checking project completion and invoice eligibility…</div>
+        <form class="invoice-form" id="invoice-form">
+            <div><label for="invoice-number">Invoice number</label><input id="invoice-number" required></div>
+            <div><label for="invoice-date">Invoice date</label><input id="invoice-date" type="date" required></div>
+            <div><label for="invoice-units">Accepted units / hours</label><input id="invoice-units" type="number" min="0" step="0.01" required></div>
+            <div><label for="invoice-rate">Rate per unit</label><input id="invoice-rate" type="number" min="0" step="0.01" required></div>
+            <div><label for="invoice-currency">Currency</label><select id="invoice-currency"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div>
+            <div><label for="invoice-tax">GSTIN / tax ID (optional)</label><input id="invoice-tax"></div>
+            <div class="wide"><label for="invoice-address">Contributor billing address</label><textarea id="invoice-address" required></textarea></div>
+            <div class="wide"><label for="invoice-notes">Reference or payment notes (do not enter passwords or card details)</label><textarea id="invoice-notes"></textarea></div>
+        </form>
+        <div class="invoice-total"><div><span><span>Subtotal</span><span id="invoice-subtotal">INR 0.00</span></span><strong><span>Invoice total</span><span id="invoice-total">INR 0.00</span></strong></div></div>
+        <div class="document-body"><section><h2>Payment terms</h2><p>A correct invoice for accepted work is ordinarily targeted for payment within <strong>45 to 60 calendar days</strong> after receipt and approval. Settlement may extend up to <strong>90 calendar days</strong> where client acceptance, a correction or dispute, compliance checks, banking or regulatory processing, or events outside reasonable control delay payment. Status and any required action remain visible in the portal.</p></section></div>
+        <p class="document-status" id="invoice-status" role="status"></p>
+        <footer class="document-footer"><span>Teanbris Studio · Contributor payment record</span><span id="invoice-record-id">Not submitted</span></footer>
+    </main>
+    <script type="module" src="/firebase-config.js"></script>
+    <script src="/invoice.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Private and authenticated areas
+Disallow: /account/
+Disallow: /dashboard/
+Disallow: /panel/
+Disallow: /settings/
+Disallow: /admin/
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin-setup
+Disallow: /admin-setup.html
+Disallow: /auth
+Disallow: /auth.html
+Disallow: /login
+Disallow: /login.html
+Disallow: /reset-password
+Disallow: /reset-password.html
+Disallow: /thank-you
+Disallow: /thank-you.html
+Disallow: /oauth/
+Disallow: /portal.html
+Disallow: /portal
+Disallow: /uploads/
+
+Sitemap: https://teanbrisstudio.in/sitemap.xml

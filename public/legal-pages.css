@@ -1,0 +1,95 @@
+/* Legal pages (Privacy / Terms) */
+.legal-main {
+    padding-top: 110px;
+}
+
+.legal-hero {
+    padding-bottom: 1.5rem;
+}
+
+.legal-lead {
+    max-width: 720px;
+    margin-top: 0.75rem;
+}
+
+.legal-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.legal-toc a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.legal-toc a:hover {
+    border-color: rgba(168, 85, 247, 0.45);
+    color: #fff;
+    background: rgba(168, 85, 247, 0.12);
+}
+
+.legal-container {
+    max-width: 860px;
+}
+
+.legal-section {
+    background: rgba(15, 15, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 1.25rem;
+}
+
+.legal-section h2 {
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    color: #fff;
+    margin: 0 0 1rem;
+    letter-spacing: 0.01em;
+}
+
+.legal-section h3 {
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: 1.05rem;
+    color: #e9d5ff;
+    margin: 1.35rem 0 0.55rem;
+}
+
+.legal-section p {
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.7;
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+}
+
+.legal-section ul {
+    margin: 0 0 1rem 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.legal-section li {
+    margin-bottom: 0.45rem;
+    line-height: 1.6;
+    font-size: 0.94rem;
+}
+
+@media (max-width: 720px) {
+    .legal-main {
+        padding-top: 96px;
+    }
+
+    .legal-section {
+        border-radius: 14px;
+        padding: 1.1rem;
+    }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-6FG6VE0F42');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <title>Admin Setup - One Time Only</title>
+    <meta name="description" content="Internal setup page for Teanbris Studio admin access.">
+    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, admin setup">
+    <meta name="author" content="Arfat Ansari">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/admin-setup">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0b;
+            color: #fff;
+            font-family: 'Inter', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: rgba(16, 16, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .card h1 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.92rem;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        input:focus {
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .msg {
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .msg.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            display: block;
+        }
+
+        .msg.success {
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            display: block;
+        }
+
+        .info {
+            background: rgba(96, 165, 250, 0.06);
+            border: 1px solid rgba(96, 165, 250, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .creds {
+            background: rgba(52, 211, 153, 0.05);
+            border: 1px solid rgba(52, 211, 153, 0.15);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .creds strong {
+            color: #34d399;
+        }
+    </style>
+    <script src="/site-config.js" defer></script>
+    <link rel="stylesheet" href="/app-shell-2026.css?v=2">
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="admin-setup-v2">
+    <div class="card">
+        <h1>Admin Account Setup</h1>
+        <p>Create a test admin account you can use to sign into the admin panel with email and password.</p>
+
+        <div class="info">
+            Select an authorized admin email below and set a password to configure your credentials.
+        </div>
+
+        <label for="email">Admin Email</label>
+        <select id="email" style="width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; color: #fff; font-size: 0.92rem; outline: none; margin-bottom: 1rem;">
+            <option value="official@teanbrisstudio.in" style="background:#111; color:#fff;">official@teanbrisstudio.in</option>
+            <option value="arfatansari039@gmail.com" style="background:#111; color:#fff;">arfatansari039@gmail.com</option>
+            <option value="teanbrisstudio@gmail.com" style="background:#111; color:#fff;">teanbrisstudio@gmail.com</option>
+            <option value="contact@teanbrisstudio.in" style="background:#111; color:#fff;">contact@teanbrisstudio.in</option>
+        </select>
+
+        <label>Set Password (min 6 characters)</label>
+        <input type="password" id="password" placeholder="Enter a password" minlength="6">
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirm-password" placeholder="Confirm password" minlength="6">
+
+        <button id="setup-btn">Create Test Admin Account</button>
+
+        <div id="msg" class="msg"></div>
+        <div id="creds" class="creds" style="display:none;"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+        const existing = getApps();
+        const app = existing[0] || initializeApp({
+            apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
+            authDomain: "teanbris-studio.firebaseapp.com",
+            projectId: "teanbris-studio",
+            storageBucket: "teanbris-studio.firebasestorage.app",
+            messagingSenderId: "767155722425",
+            appId: "1:767155722425:web:30b4173fd549c3c0326368"
+        });
+
+        const auth = getAuth(app);
+
+        document.getElementById('setup-btn').addEventListener('click', async function () {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            const btn = document.getElementById('setup-btn');
+            const msgEl = document.getElementById('msg');
+            const credsEl = document.getElementById('creds');
+
+            msgEl.className = 'msg';
+            msgEl.style.display = 'none';
+            credsEl.style.display = 'none';
+
+            if (!password || password.length < 6) {
+                msgEl.textContent = 'Password must be at least 6 characters.';
+                msgEl.className = 'msg error';
+                return;
+            }
+
+            if (password !== confirm) {
+                msgEl.textContent = 'Passwords do not match.';
+                msgEl.className = 'msg error';
+                return;
+            }
+
+            btn.textContent = 'Setting up...';
+            btn.disabled = true;
+
+            try {
+                // Try to create new account
+                await createUserWithEmailAndPassword(auth, email, password);
+                msgEl.textContent = 'Test admin account created successfully!';
+                msgEl.className = 'msg success';
+                credsEl.textContent = 'Account created. Sign in at admin.html with the email and password you just set. Do not share these credentials.';
+                credsEl.style.display = 'block';
+            } catch (error) {
+                if (error.code === 'auth/email-already-in-use') {
+                    // Account already exists, try signing in to verify password works
+                    try {
+                        await signInWithEmailAndPassword(auth, email, password);
+                        msgEl.textContent = 'Account already exists and your password works!';
+                        msgEl.className = 'msg success';
+                        credsEl.textContent = 'Account exists and this password works. Sign in at admin.html.';
+                        credsEl.style.display = 'block';
+                    } catch (signInErr) {
+                        msgEl.textContent = 'Account already exists but password does not match. Try a different password or use the one you set before.';
+                        msgEl.className = 'msg error';
+                    }
+                } else {
+                    msgEl.textContent = 'Error: ' + (error.message || error.code);
+                    msgEl.className = 'msg error';
+                }
+            } finally {
+                btn.textContent = 'Create Test Admin Account';
+                btn.disabled = false;
+            }
+        });
+    </script>
+    <script src="/app-shell-2026.js?v=2" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+version: 2
+authtoken: replace_with_your_ngrok_token
+tunnels:
+  teanbris:
+    proto: http
+    addr: 3000

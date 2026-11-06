@@ -1,0 +1,8 @@
+{
+  "name": "teanbris-netlify-functions",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^10.3.1"
+  }
+}

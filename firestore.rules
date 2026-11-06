@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token != null
+        && 'email' in request.auth.token
+        && request.auth.token.email.lower() in [
+          'official@teanbrisstudio.in',
+          'arfatansari039@gmail.com',
+          'teanbrisstudio@gmail.com',
+          'contact@teanbrisstudio.in'
+        ];
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function ownsExistingRecord() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /contact-submissions/{docId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.message is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /registrations/{userId} {
+      allow create, update: if isOwner(userId) || isAdmin();
+      allow read: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /signin-logs/{docId} {
+      allow create: if signedIn();
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /live-projects/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projects/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow create, read, update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /project-participants/{docId} {
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.projectId is string
+        && request.resource.data.name is string;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /participations/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin() || ownsExistingRecord();
+      allow update: if isAdmin()
+        || (ownsExistingRecord()
+          && request.resource.data.userId == request.auth.uid
+          && (!('status' in request.resource.data)
+            || request.resource.data.status in [
+              resource.data.status, 'interest', 'training', 'in-progress',
+              'submitted', 'invoice-submitted'
+            ])
+          && (!('step' in request.resource.data) || request.resource.data.step <= 5)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'ndaAcceptedAt', 'ndaAcceptedName', 'ndaAcceptedRole', 'ndaVersion',
+            'ndaUrl', 'ndaLink', 'serviceAgreementAcceptedAt',
+            'serviceAgreementAcceptedName', 'serviceAgreementAcceptedRole',
+            'serviceAgreementVersion', 'serviceAgreementUrl', 'status', 'step',
+            'invoiceId', 'invoiceStatus', 'invoiceSubmittedAt',
+            'finishedUploading', 'autoSubmitted', 'autoSubmittedAt', 'updatedAt'
+          ]));
+      allow delete: if isAdmin();
+    }
+
+    match /work-submissions/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin() || ownsExistingRecord();
+      allow update, delete: if isAdmin();
+    }
+
+    match /submissions/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin() || ownsExistingRecord();
+      allow update, delete: if isAdmin();
+    }
+
+    match /messages/{userId} {
+      allow create, read, update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /items/{itemId} {
+        allow create, read: if isOwner(userId) || isAdmin();
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    match /notifications/{docId} {
+      allow create, update, delete: if isAdmin();
+      allow read: if signedIn()
+        && (resource.data.targetUserId == 'all'
+          || resource.data.targetUserId == request.auth.uid
+          || resource.data.targetUserId == request.auth.token.email);
+    }
+
+    match /notification-reads/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin() || ownsExistingRecord();
+      allow update: if isAdmin()
+        || (ownsExistingRecord()
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'notificationId', 'readAt'
+          ]));
+      allow delete: if isAdmin() || ownsExistingRecord();
+    }
+
+    match /announcements/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /invoices/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.participationId == docId
+        && get(/databases/$(database)/documents/participations/$(docId)).data.userId == request.auth.uid
+        && get(/databases/$(database)/documents/participations/$(docId)).data.invoiceEligible == true;
+      allow read: if isAdmin() || ownsExistingRecord();
+      allow update: if isAdmin()
+        || (ownsExistingRecord()
+          && request.resource.data.userId == request.auth.uid
+          && resource.data.status in ['submitted', 'needs_correction']
+          && request.resource.data.status in ['submitted', 'needs_correction']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'invoiceNumber', 'invoiceDate', 'units', 'rate', 'currency',
+            'amount', 'taxId', 'billingAddress', 'notes', 'status',
+            'submittedAt', 'updatedAt', 'paymentTermsDays',
+            'maximumExceptionalDays'
+          ]));
+      allow delete: if isAdmin();
+    }
+
+    match /payouts/{docId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    match /validations/{docId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid)
+        || (signedIn() && resource.data.userEmail == request.auth.token.email);
+      allow write: if isAdmin();
+    }
+
+    match /system-health-logs/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /ai-health-reports/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

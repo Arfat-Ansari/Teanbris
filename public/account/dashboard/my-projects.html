@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-6FG6VE0F42');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Vendor Portal — Teanbris Studio</title>
+    <meta name="description" content="Secure Teanbris Studio portal page.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://teanbrisstudio.in/account/dashboard/my-projects">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../logo.png">
+    <link rel="stylesheet" href="../../vendor-portal.css">
+    <link rel="stylesheet" href="../../app-shell-2026.css?v=2">
+    <script src="/site-config.js" defer></script>
+    <script src="/ai-watchdog.js" defer></script>
+</head>
+
+<body class="vendor-body">
+    <nav class="vendor-nav">
+        <div class="vendor-nav-inner">
+            <div class="vendor-nav-left">
+                <img loading="lazy" decoding="async" src="../../logo.webp" alt="Teanbris Studio">
+                <h1>Teanbris Studio</h1>
+                <span class="portal-badge" id="portal-badge">Vendor Portal</span>
+            </div>
+            <div class="vendor-nav-right">
+                <a href="index.html" class="vendor-nav-link">Dashboard</a>
+                <a href="projects.html" class="vendor-nav-link participant-only">Projects</a>
+                <a href="my-projects.html" class="vendor-nav-link active">My Projects</a>
+                <a href="submit-work.html" class="vendor-nav-link participant-only">Submit Work</a>
+                <a href="messages.html" class="vendor-nav-link participant-only">Messages</a>
+                <a href="profile.html" class="vendor-nav-link participant-only">Profile</a>
+                <a href="../../admin.html" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
+                <div class="vendor-nav-user">
+                    <div class="vendor-nav-avatar" id="nav-avatar">?</div>
+                </div>
+                <button class="vendor-logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="vendor-content">
+        <div class="vendor-page-header">
+            <h2>My Projects</h2>
+            <p>Projects you've joined and your participation status</p>
+        </div>
+
+        <div id="my-projects-container">
+            <div class="vendor-loading">
+                <div class="vendor-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../vendor-portal.js?v=20261106"></script>
+    <script>
+        (async function () {
+            await initVendorFirebase();
+            const user = await requireAuth('../../auth.html');
+
+            const isAdmin = user.email === 'official@teanbrisstudio.in';
+            if (isAdmin) {
+                document.querySelectorAll('.participant-only').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-flex');
+            }
+
+            document.getElementById('nav-avatar').textContent = getInitials(user.displayName);
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await vendorSignOut();
+                window.location.href = '../../auth.html';
+            });
+
+            try {
+                const [participations, projects] = await Promise.all([
+                    getMyParticipations(user.uid),
+                    getProjects()
+                ]);
+
+                const container = document.getElementById('my-projects-container');
+                const projectMap = {};
+                projects.forEach(p => { projectMap[p.id] = p; });
+
+                if (participations.length === 0) {
+                    container.innerHTML = `
+                        <div class="vendor-empty">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <h3>No projects joined yet</h3>
+                            <p>Browse <a href="projects.html" style="color:#60a5fa;">available projects</a> to get started</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Build table
+                container.innerHTML = `
+                    <table class="vendor-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Work Type</th>
+                                <th>Languages Offered</th>
+                                <th>Total Speakers</th>
+                                <th>Status</th>
+                                <th>Joined On</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${participations.map(p => {
+                    const project = projectMap[p.projectId] || {};
+                    const langSummary = [];
+                    if (p.languageData) {
+                        Object.entries(p.languageData).forEach(([lang, data]) => {
+                            if (!data.na && data.speakers > 0) {
+                                langSummary.push(`${lang}: ${data.speakers}`);
+                            }
+                        });
+                    }
+                    return `
+                                    <tr>
+                                        <td style="font-weight:500;color:#fff;">${escapeHtml(project.name || p.projectId)}</td>
+                                        <td>${escapeHtml(project.workType || '—')}</td>
+                                        <td style="font-size:0.82rem;">${langSummary.length > 0 ? langSummary.join(', ') : '—'}</td>
+                                        <td>${p.totalSpeakers || '—'}</td>
+                                        <td><span class="status-badge ${(p.status || 'pending').toLowerCase()}">${escapeHtml(p.status || 'pending')}</span></td>
+                                        <td>${formatTimestamp(p.joinedAt)}</td>
+                                    </tr>
+                                `;
+                }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (err) {
+                console.error('Load my projects error:', err);
+                document.getElementById('my-projects-container').innerHTML = `
+                    <div class="vendor-empty">
+                        <h3>Error loading your projects</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        })();
+    </script>
+    <script src="../../app-shell-2026.js?v=2" defer></script>
+</body>
+
+</html>

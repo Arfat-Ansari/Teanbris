@@ -1,0 +1,17 @@
+const fs = require('fs');
+const auth = fs.readFileSync('public/auth.html', 'utf8');
+console.log('close onclick', auth.includes('closeProfileSetupModal'));
+console.log('early capture click', auth.includes("addEventListener('click'"));
+console.log('pointer-events auto', auth.includes('pointer-events: auto'));
+const idx = fs.readFileSync('public/index.html', 'utf8');
+console.log('index gsap', idx.includes('gsap@3.13.0'));
+console.log('index motion.js', idx.includes('js/motion.js'));
+console.log('hero title attr', idx.includes('data-hero="title"'));
+console.log('counter attr', idx.includes('data-counter'));
+console.log('lenis', idx.includes('lenis'));
+const motion = fs.readFileSync('public/js/motion.js', 'utf8');
+console.log('motion initHero', motion.includes('function initHero'));
+console.log('motion initT2', motion.includes('function initT2Reveals'));
+console.log('motion reduced', motion.includes('prefers-reduced-motion'));
+const styles = fs.readFileSync('public/styles.css', 'utf8');
+console.log('css no forced hide', !/.reveal-on-scroll\s*\{\s*opacity:\s*0/.test(styles));
