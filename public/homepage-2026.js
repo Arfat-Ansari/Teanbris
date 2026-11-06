@@ -31,6 +31,30 @@
         });
     }
 
+    function initDataObject() {
+        const section = document.getElementById('modalities');
+        const scene = section?.querySelector('.ts-data-scene');
+        if (!section || !scene || reducedMotion.matches) return;
+
+        let frame = 0;
+        const update = () => {
+            const rect = section.getBoundingClientRect();
+            const travel = rect.height + window.innerHeight;
+            const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
+            scene.style.setProperty('--data-turn', `${-28 + progress * 132}deg`);
+            scene.style.setProperty('--data-tilt', `${12 - progress * 24}deg`);
+            scene.style.setProperty('--data-lift', `${(progress - .5) * -18}px`);
+            frame = 0;
+        };
+        const requestUpdate = () => {
+            if (frame) return;
+            frame = requestAnimationFrame(update);
+        };
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate, { passive: true });
+        update();
+    }
+
     reducedMotion.addEventListener?.('change', (event) => {
         if (event.matches) finishHero();
     });
@@ -39,6 +63,11 @@
         if (event.persisted) finishHero();
     });
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startHero, { once: true });
-    else startHero();
+    function init() {
+        startHero();
+        initDataObject();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
 })();

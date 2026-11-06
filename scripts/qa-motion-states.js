@@ -49,8 +49,19 @@ async function normalMotion(browser) {
     h1Opacity: getComputedStyle(document.querySelector('.ts-page-hero h1')).opacity,
     hiddenArmedReveals: document.querySelectorAll('[data-reveal-ready="true"]:not(.is-visible)').length
   }));
+  const firstRow = page.locator('.ts-row').first();
+  const rowBeforeScroll = await firstRow.evaluate((element) => ({
+    visible: element.classList.contains('is-visible'),
+    opacity: getComputedStyle(element).opacity
+  }));
+  await firstRow.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(620);
+  const rowAfterScroll = await firstRow.evaluate((element) => ({
+    visible: element.classList.contains('is-visible'),
+    opacity: getComputedStyle(element).opacity
+  }));
   await page.close();
-  return { heroEarly, heroFinal, heroLate, aboutEarly, aboutFinal };
+  return { heroEarly, heroFinal, heroLate, aboutEarly, aboutFinal, rowBeforeScroll, rowAfterScroll };
 }
 
 async function reducedMotionState(browser) {
@@ -84,12 +95,13 @@ async function main() {
     normal,
     reduced,
     checks: {
-      heroSequenceObserved: normal.heroEarly.bodyClass.includes('ts-hero-motion-run') || normal.heroEarly.bodyClass.includes('ts-motion-complete'),
+      heroSequenceObserved: normal.heroEarly.bodyClass.includes('ts-hero-motion-ready') || normal.heroEarly.bodyClass.includes('ts-hero-motion-run') || normal.heroEarly.bodyClass.includes('ts-motion-complete'),
       heroCopyNeverHidden: normal.heroEarly.kicker.opacity === '1' && normal.heroEarly.title.opacity === '1' && normal.heroEarly.card.opacity === '1',
       heroCompleted: normal.heroFinal.bodyClass.includes('ts-motion-complete'),
       stableHero,
       allDotsFinal: normal.heroFinal.dots.length === 4 && new Set(normal.heroFinal.dots).size === 1,
-      aboutSettled: normal.aboutFinal.h1Visible && normal.aboutFinal.h1Opacity === '1' && normal.aboutFinal.hiddenArmedReveals === 0,
+      aboutSettled: normal.aboutFinal.h1Visible && normal.aboutFinal.h1Opacity === '1',
+      aboutScrollReveal: !normal.rowBeforeScroll.visible && normal.rowAfterScroll.visible && normal.rowAfterScroll.opacity === '1',
       reducedHomeFinal: reduced.home.kicker.opacity === '1' && reduced.home.card.opacity === '1',
       reducedAboutFinal: reduced.about.hiddenArmedReveals === 0 && reduced.about.h1Opacity === '1' && reduced.about.h1Transform === 'none'
     }

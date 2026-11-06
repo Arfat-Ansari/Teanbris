@@ -15,6 +15,7 @@ const filesToSync = [
     'homepage-2026.js',
     'site-system-2026.css',
     'site-shell-2026.js',
+    'legal-pages.css',
     'teanbris-data-field.svg',
     'app-shell-2026.css',
     'app-shell-2026.js',

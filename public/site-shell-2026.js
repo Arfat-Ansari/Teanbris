@@ -30,6 +30,21 @@
         const menu = document.getElementById('nav-menu');
         if (!nav) return;
 
+        if (menu && document.body.classList.contains('ts-page-v2')) {
+            const links = [
+                ['/services', 'Capabilities'],
+                ['/services#creative', 'Creative Studio'],
+                ['/process', 'Quality'],
+                ['/projects', 'Projects'],
+                ['/about', 'Company'],
+                ['/auth', 'Partner portal'],
+                ['/contact', 'Talk to us', 'nav-link--cta']
+            ];
+            menu.innerHTML = links.map(([href, label, extraClass = '']) => (
+                `<li><a href="${href}" class="nav-link ${extraClass}">${label}</a></li>`
+            )).join('');
+        }
+
         let ticking = false;
         const updateNav = () => {
             nav.classList.toggle('scrolled', window.scrollY > 24);
@@ -90,20 +105,57 @@
             ].join(',')).forEach((item) => item.classList.add('ts-reveal-v2'));
         }
 
-        // Text and layout content remain in their final position at all times.
-        // The previous intersection choreography briefly hid already-painted text,
-        // which looked like fluctuation during fast scroll and font loading.
-        document.querySelectorAll('.ts-reveal-v2, .enterprise-home-v2 .ts-reveal').forEach((item) => {
-            item.classList.add('is-visible');
-            item.removeAttribute('data-reveal-ready');
-            item.style.removeProperty('--ts-reveal-delay');
+        document.querySelectorAll('.legal-section').forEach((item) => item.classList.add('ts-reveal-v2'));
+
+        const items = Array.from(document.querySelectorAll('.ts-reveal-v2, .enterprise-home-v2 .ts-reveal'));
+        if (!items.length) return;
+
+        if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+            items.forEach((item) => item.classList.add('is-visible'));
+            return;
+        }
+
+        items.forEach((item, index) => {
+            item.dataset.revealReady = 'true';
+            item.style.setProperty('--ts-reveal-delay', `${Math.min(index % 3, 2) * 70}ms`);
         });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+
+        items.forEach((item) => observer.observe(item));
+    }
+
+    function initPublicFooter() {
+        const footer = document.querySelector('footer');
+        if (!footer || !document.body.classList.contains('ts-page-v2')) return;
+        footer.className = 'ts-footer-v2';
+        footer.innerHTML = `
+            <div class="ts-shell">
+                <div class="ts-footer-v2__top">
+                    <a href="/" class="ts-footer-v2__brand"><img src="logo-icon-transparent.png" alt=""><span>Teanbris Studio</span></a>
+                    <p>Human data operations for production AI.<br>Delhi, India · Serving globally.</p>
+                </div>
+                <div class="ts-footer-v2__links">
+                    <div><h3>Work</h3><a href="/services">Capabilities</a><a href="/services#creative">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
+                    <div><h3>Company</h3><a href="/about">About</a><a href="/philosophy">Operating standards</a><a href="/contact">Contact</a></div>
+                    <div><h3>Partner</h3><a href="/auth">Portal</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
+                    <div><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener">LinkedIn</a></div>
+                </div>
+                <div class="ts-footer-v2__bottom"><span>© 2026 Teanbris Studio</span><span>Human work. Clear systems.</span></div>
+            </div>`;
     }
 
     function init() {
         document.body.classList.add('page-loaded');
         initSkipLink();
         initNavigation();
+        initPublicFooter();
         initReveals();
     }
 
