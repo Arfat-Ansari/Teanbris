@@ -496,11 +496,12 @@ body.reduced-media-mode .service-card--video video {
 }
 
 .nav-link {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
     position: relative;
-    font-weight: 400;
-    letter-spacing: 0.01em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
     transition: color 0.3s var(--ease-smooth);
 }
 

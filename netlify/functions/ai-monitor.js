@@ -6,8 +6,24 @@
 
 const NVIDIA_API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const NVIDIA_MODEL = 'google/gemma-4-31b-it';
-const FIREBASE_PROJECT_ID = 'teanbris-studio';
-const FIREBASE_API_KEY = 'AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4';
+const { getApps, initializeApp, cert, applicationDefault } = require('firebase-admin/app');
+const { getAuth } = require('firebase-admin/auth');
+const { getFirestore } = require('firebase-admin/firestore');
+const crypto = require('crypto');
+
+const ADMIN_EMAILS = new Set([
+    'official@teanbrisstudio.in',
+    'arfatansari039@gmail.com',
+    'teanbrisstudio@gmail.com',
+    'contact@teanbrisstudio.in'
+]);
+const ALLOWED_ORIGINS = new Set([
+    'https://teanbrisstudio.in',
+    'https://www.teanbrisstudio.in',
+    'https://services.teanbrisstudio.in',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+]);
 
 const SITE_BASE = 'https://teanbrisstudio.in';
 const SITE_PAGES = [
@@ -16,12 +32,45 @@ const SITE_PAGES = [
     '/projects'
 ];
 
-const CORS_HEADERS = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
+function corsHeaders(origin) {
+    const headers = {
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Monitor-Secret',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Content-Type': 'application/json'
-};
+        'Content-Type': 'application/json',
+        'Vary': 'Origin'
+    };
+    if (ALLOWED_ORIGINS.has(origin)) headers['Access-Control-Allow-Origin'] = origin;
+    return headers;
+}
+
+function getFirebaseAdmin() {
+    if (getApps().length) return getApps()[0];
+    const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (serviceAccountJson) {
+        return initializeApp({ credential: cert(JSON.parse(serviceAccountJson)) });
+    } else {
+        return initializeApp({ credential: applicationDefault() });
+    }
+}
+
+function safeSecretMatch(provided, expected) {
+    if (!provided || !expected) return false;
+    const left = Buffer.from(String(provided));
+    const right = Buffer.from(String(expected));
+    return left.length === right.length && crypto.timingSafeEqual(left, right);
+}
+
+async function authorize(event) {
+    if (safeSecretMatch(event.headers['x-monitor-secret'], process.env.MONITOR_SECRET)) {
+        return { type: 'scheduled' };
+    }
+    const authorization = String(event.headers.authorization || event.headers.Authorization || '');
+    if (!authorization.toLowerCase().startsWith('bearer ')) return null;
+    getFirebaseAdmin();
+    const decoded = await getAuth().verifyIdToken(authorization.slice(7).trim(), true);
+    const email = String(decoded.email || '').toLowerCase();
+    return ADMIN_EMAILS.has(email) ? { type: 'admin', uid: decoded.uid, email } : null;
+}
 
 // ============================================
 // Call NVIDIA Gemma 4 API
@@ -87,43 +136,12 @@ function parseAIResponse(raw) {
 }
 
 // ============================================
-// Write report to Firestore (REST API)
+// Write report with the Admin SDK so public Firestore writes stay disabled.
 // ============================================
 async function writeToFirestore(data) {
-    const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/ai-health-reports?key=${FIREBASE_API_KEY}`;
-
-    // Convert JS object to Firestore field format
-    function toFirestoreValue(val) {
-        if (val === null || val === undefined) return { nullValue: null };
-        if (typeof val === 'boolean') return { booleanValue: val };
-        if (typeof val === 'number') return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
-        if (typeof val === 'string') return { stringValue: val.slice(0, 10000) };
-        if (Array.isArray(val)) return { arrayValue: { values: val.map(toFirestoreValue) } };
-        if (typeof val === 'object') {
-            const fields = {};
-            for (const [k, v] of Object.entries(val)) {
-                fields[k] = toFirestoreValue(v);
-            }
-            return { mapValue: { fields } };
-        }
-        return { stringValue: String(val) };
-    }
-
-    const fields = {};
-    for (const [key, value] of Object.entries(data)) {
-        fields[key] = toFirestoreValue(value);
-    }
-
     try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fields })
-        });
-        if (!response.ok) {
-            const detail = (await response.text()).slice(0, 500);
-            throw new Error(`Firestore returned ${response.status}: ${detail}`);
-        }
+        getFirebaseAdmin();
+        await getFirestore().collection('ai-health-reports').add(data);
         return true;
     } catch (err) {
         console.warn('[AI Monitor] Firestore write failed:', err.message);
@@ -312,20 +330,32 @@ Analyze the results and respond with this exact JSON:
 // Main Handler
 // ============================================
 exports.handler = async (event) => {
+    const origin = event.headers.origin || event.headers.Origin || '';
+    const headers = corsHeaders(origin);
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+        return { statusCode: 403, headers, body: JSON.stringify({ error: 'Origin not allowed' }) };
+    }
     // CORS preflight
     if (event.httpMethod === 'OPTIONS') {
-        return { statusCode: 200, headers: CORS_HEADERS, body: '' };
+        return { statusCode: 200, headers, body: '' };
     }
 
     if (event.httpMethod !== 'POST') {
         return {
             statusCode: 405,
-            headers: CORS_HEADERS,
+            headers,
             body: JSON.stringify({ error: 'Method not allowed' })
         };
     }
 
     try {
+        if (!event.body || Buffer.byteLength(event.body, 'utf8') > 100 * 1024) {
+            return { statusCode: 413, headers, body: JSON.stringify({ error: 'Request is too large' }) };
+        }
+        const identity = await authorize(event);
+        if (!identity) {
+            return { statusCode: 401, headers, body: JSON.stringify({ error: 'Admin authentication required' }) };
+        }
         const body = JSON.parse(event.body || '{}');
         const { action, healthData, pageUrl } = body;
 
@@ -336,7 +366,7 @@ exports.handler = async (event) => {
                 if (!healthData || !Array.isArray(healthData) || healthData.length === 0) {
                     return {
                         statusCode: 400,
-                        headers: CORS_HEADERS,
+                        headers,
                         body: JSON.stringify({ error: 'healthData array required' })
                     };
                 }
@@ -347,7 +377,7 @@ exports.handler = async (event) => {
                 if (!healthData) {
                     return {
                         statusCode: 400,
-                        headers: CORS_HEADERS,
+                        headers,
                         body: JSON.stringify({ error: 'healthData required' })
                     };
                 }
@@ -361,14 +391,14 @@ exports.handler = async (event) => {
             default:
                 return {
                     statusCode: 400,
-                    headers: CORS_HEADERS,
+                    headers,
                     body: JSON.stringify({ error: 'Invalid action. Use: analyze-logs, analyze-user-issue, or site-check' })
                 };
         }
 
         return {
             statusCode: 200,
-            headers: CORS_HEADERS,
+            headers,
             body: JSON.stringify({
                 success: true,
                 action,
@@ -381,7 +411,7 @@ exports.handler = async (event) => {
         console.error('[AI Monitor] Error:', error);
         return {
             statusCode: 500,
-            headers: CORS_HEADERS,
+            headers,
             body: JSON.stringify({
                 success: false,
                 error: error.message || 'AI analysis failed'

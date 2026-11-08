@@ -38,6 +38,7 @@
         const controls = Array.from(scene?.querySelectorAll('[data-data-face]') || []);
         const readoutTitle = scene?.querySelector('.ts-data-readout strong');
         const readoutDetail = scene?.querySelector('.ts-data-readout small');
+        const compactObject = window.matchMedia('(max-width: 820px)');
         if (!section || !scene || !prism || !controls.length) return;
 
         const faces = [
@@ -52,11 +53,14 @@
         let scrollAngle = 0;
         let scrollTilt = -8;
         let scrollLift = 0;
+        let explodeProgress = 0;
+        let explodeZ = 0;
         let manualAngle = null;
         let pointerActive = false;
         let dragging = false;
         let dragStartX = 0;
         let dragStartAngle = 0;
+        let manualSetAt = 0;
 
         const angularDistance = (first, second) => {
             const distance = Math.abs(first - second) % 360;
@@ -84,17 +88,19 @@
             });
         };
 
-        const render = (angle, tilt = scrollTilt, lift = scrollLift) => {
+        const render = (angle, tilt = scrollTilt, lift = scrollLift, explode = explodeProgress, explodeZVal = explodeZ) => {
             currentAngle = angle;
             scene.style.setProperty('--data-turn', `${angle}deg`);
             scene.style.setProperty('--data-tilt', `${tilt}deg`);
             scene.style.setProperty('--data-lift', `${lift}px`);
+            scene.style.setProperty('--explode', typeof explode === 'number' ? explode.toFixed(3) : String(explode));
+            scene.style.setProperty('--explode-z', typeof explodeZVal === 'number' ? `${explodeZVal.toFixed(1)}px` : String(explodeZVal));
             setActiveFace(faceForAngle(angle));
         };
 
         const renderRestingState = () => {
             const angle = manualAngle === null ? scrollAngle : manualAngle;
-            render(angle, scrollTilt, scrollLift);
+            render(angle, scrollTilt, scrollLift, explodeProgress, explodeZ);
         };
 
         const updateScrollState = () => {
@@ -106,6 +112,12 @@
             scrollAngle = -18 + progress * 378;
             scrollTilt = 10 - progress * 20;
             scrollLift = (progress - .5) * -18;
+
+            // Keep the internal layers legible without pulling the face plates apart on small screens.
+            const bell = Math.sin(progress * Math.PI);
+            explodeProgress = Math.max(0, Math.min(1, Math.pow(bell, 1.2)));
+            explodeZ = explodeProgress * (compactObject.matches ? 0 : 28);
+
             if (!pointerActive && !dragging && manualAngle === null) renderRestingState();
         };
 
@@ -115,7 +127,7 @@
         };
 
         window.addEventListener('scroll', () => {
-            if (manualAngle !== null && !pointerActive && !dragging) manualAngle = null;
+            if (manualAngle !== null && !pointerActive && !dragging && performance.now() - manualSetAt > 360) manualAngle = null;
             requestScrollUpdate();
         }, { passive: true });
         window.addEventListener('resize', requestScrollUpdate, { passive: true });
@@ -128,14 +140,14 @@
         scene.addEventListener('pointermove', (event) => {
             if (reducedMotion.matches || event.target.closest('button')) return;
             if (dragging) {
-                render(dragStartAngle + (event.clientX - dragStartX) * .72, scrollTilt, 0);
+                render(dragStartAngle + (event.clientX - dragStartX) * .72, scrollTilt, 0, explodeProgress, explodeZ);
                 return;
             }
             if (event.pointerType !== 'mouse') return;
             const rect = scene.getBoundingClientRect();
             const horizontal = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
             const vertical = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-            render((.5 - horizontal) * 360, (vertical - .5) * -18, 0);
+            render((.5 - horizontal) * 360, (vertical - .5) * -18, 0, explodeProgress, explodeZ);
         });
 
         scene.addEventListener('pointerleave', () => {
@@ -169,15 +181,17 @@
         controls.forEach((control, index) => {
             control.addEventListener('click', () => {
                 manualAngle = faces[index].angle;
+                manualSetAt = performance.now();
                 pointerActive = false;
-                render(manualAngle, -8, 0);
+                const selectedExplode = compactObject.matches ? 0 : Math.max(explodeZ, 16);
+                render(manualAngle, -8, 0, compactObject.matches ? 0 : Math.max(explodeProgress, 0.35), selectedExplode);
             });
         });
 
         reducedMotion.addEventListener?.('change', (event) => {
             if (event.matches) {
                 manualAngle = faces[faceForAngle(currentAngle)].angle;
-                render(manualAngle, -8, 0);
+                render(manualAngle, -8, 0, 0, 0);
             } else {
                 manualAngle = null;
                 updateScrollState();

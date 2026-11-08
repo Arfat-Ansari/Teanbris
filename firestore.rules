@@ -26,9 +26,26 @@ service cloud.firestore {
     }
 
     match /contact-submissions/{docId} {
-      allow create: if request.resource.data.name is string
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'phone', 'service', 'message', 'submittedAt',
+          'source', 'status', 'deliveryStatus'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
         && request.resource.data.email is string
-        && request.resource.data.message is string;
+        && request.resource.data.email.size() <= 180
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data['service'] is string
+        && request.resource.data['service'].size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 20
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.source == 'website-contact-form'
+        && request.resource.data.status == 'new'
+        && request.resource.data.deliveryStatus == 'stored-client-fallback';
       allow read, update, delete: if isAdmin();
     }
 
@@ -61,7 +78,18 @@ service cloud.firestore {
     match /project-participants/{docId} {
       allow create: if request.resource.data.status == 'pending'
         && request.resource.data.projectId is string
-        && request.resource.data.name is string;
+        && request.resource.data.projectId.size() > 0
+        && request.resource.data.projectId.size() <= 160
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && (!('notes' in request.resource.data)
+          || (request.resource.data.notes is string && request.resource.data.notes.size() <= 2000))
+        && (!('contact' in request.resource.data)
+          || (request.resource.data.contact is string && request.resource.data.contact.size() <= 180))
+        && (!('userId' in request.resource.data)
+          || request.resource.data.userId == null
+          || (signedIn() && request.resource.data.userId == request.auth.uid));
       allow read: if isAdmin()
         || (signedIn() && resource.data.userId == request.auth.uid);
       allow update, delete: if isAdmin();
@@ -175,13 +203,32 @@ service cloud.firestore {
     }
 
     match /system-health-logs/{docId} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().hasOnly([
+          'type', 'message', 'severity', 'page', 'url', 'userAgent',
+          'screenSize', 'timeOnPage', 'details', 'timestamp', 'clientTimestamp'
+        ])
+        && request.resource.data.type is string
+        && request.resource.data.type.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.severity in ['critical', 'warning', 'info', 'healthy']
+        && request.resource.data.page is string
+        && request.resource.data.page.size() <= 300
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 1000
+        && request.resource.data.userAgent is string
+        && request.resource.data.userAgent.size() <= 200
+        && request.resource.data.screenSize is string
+        && request.resource.data.screenSize.size() <= 40
+        && request.resource.data.timeOnPage is number
+        && request.resource.data.details is map
+        && request.resource.data.clientTimestamp is string
+        && request.resource.data.clientTimestamp.size() <= 40;
       allow read, update, delete: if isAdmin();
     }
 
     match /ai-health-reports/{docId} {
-      allow create: if true;
-      allow read, update, delete: if isAdmin();
+      allow read, create, update, delete: if isAdmin();
     }
   }
 }

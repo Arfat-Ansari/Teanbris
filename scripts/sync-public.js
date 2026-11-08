@@ -24,6 +24,8 @@ const filesToSync = [
     'admin.html',
     'admin-setup.html',
     'about.html',
+    'arfat-ansari.html',
+    '404.html',
     'about-modern.css',
     'services.html',
     'process.html',
@@ -73,7 +75,7 @@ filesToSync.forEach(file => {
     }
 });
 
-const directoriesToSync = ['account'];
+const directoriesToSync = ['account', 'assets'];
 directoriesToSync.forEach((directory) => {
     const sourceDirectory = path.join(srcDir, directory);
     const destinationDirectory = path.join(destDir, directory);

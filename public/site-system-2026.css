@@ -31,13 +31,38 @@ html {
 }
 
 body.ts-page-v2 {
+    position: relative;
     min-height: 100vh;
     margin: 0;
     overflow-x: clip;
-    background: var(--ts-ink);
+    background-color: var(--ts-ink);
+    background-image:
+        radial-gradient(1200px circle at 15% -10%, rgba(118, 217, 247, 0.04) 0%, transparent 60%),
+        radial-gradient(1000px circle at 85% 110%, rgba(153, 232, 194, 0.025) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 80% at 50% 50%, transparent 40%, rgba(3, 7, 12, 0.72) 100%);
+    background-attachment: fixed;
     color: var(--ts-text-dark);
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed Non-Interactive Ambient Lighting Vignette Overlay */
+body.ts-page-v2::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(118, 217, 247, 0.03) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(4, 9, 14, 0.65) 100%);
+    opacity: 0.9;
+}
+
+/* Ensure all page content stacks cleanly above fixed ambient vignette */
+body.ts-page-v2 > * {
+    position: relative;
+    z-index: 1;
 }
 
 body.ts-page-v2::selection {
@@ -76,6 +101,8 @@ body.ts-page-v2::selection {
     z-index: 2000;
     top: 12px;
     left: 12px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
     padding: 11px 15px;
     border-radius: 8px;
     background: var(--ts-paper-raised);
@@ -116,7 +143,7 @@ body.ts-page-v2::selection {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 20px;
 }
 
 .ts-page-v2 .nav-logo {
@@ -126,6 +153,7 @@ body.ts-page-v2::selection {
     min-height: 44px;
     color: var(--ts-text-dark);
     text-decoration: none;
+    flex-shrink: 0;
 }
 
 .ts-page-v2 .logo-img {
@@ -140,15 +168,17 @@ body.ts-page-v2::selection {
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: -.025em;
+    white-space: nowrap;
 }
 
 .ts-page-v2 .nav-menu {
     display: flex;
     align-items: center;
-    gap: clamp(18px, 2.5vw, 36px);
+    gap: clamp(12px, 1.8vw, 24px);
     margin: 0;
     padding: 0;
     list-style: none;
+    flex-shrink: 0;
 }
 
 .ts-page-v2 .nav-link {
@@ -159,6 +189,7 @@ body.ts-page-v2::selection {
     color: #a8b4bd;
     font-size: .8rem;
     font-weight: 500;
+    white-space: nowrap;
     text-decoration: none;
     transition: color var(--ts-ui) ease;
 }
@@ -315,7 +346,12 @@ body.ts-page-v2::selection {
 }
 
 .ts-section-v2--paper {
-    background: var(--ts-paper);
+    background-color: var(--ts-paper);
+    background-image:
+        linear-gradient(rgba(7, 16, 24, .02) 1px, transparent 1px),
+        url("assets/bg/tactile-paper-grain.webp");
+    background-size: 100% 64px, 512px 512px;
+    background-repeat: repeat, repeat;
     color: var(--ts-text-light);
     color-scheme: light;
 }
@@ -448,6 +484,13 @@ body.ts-page-v2::selection {
     border: 1px solid var(--ts-line-dark);
     border-radius: 14px;
     background: rgba(255, 255, 255, .025);
+    position: relative;
+    transition: border-color .24s ease, background .24s ease, box-shadow .24s ease, transform .24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-panel-v2:hover {
+    border-color: rgba(118, 217, 247, .32);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, .55), 0 0 24px -4px rgba(118, 217, 247, .08);
 }
 
 .ts-section-v2--paper .ts-panel-v2 {
@@ -463,12 +506,100 @@ body.ts-page-v2::selection {
     grid-column: span 6;
 }
 
+/* Modality 3D Relief Badges (F13 - services.html) */
+.ts-modality-badge {
+    position: absolute;
+    top: clamp(20px, 2.5vw, 28px);
+    right: clamp(20px, 2.5vw, 28px);
+    width: clamp(48px, 5vw, 60px);
+    height: clamp(48px, 5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ts-modality-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .6));
+    transition: transform .36s cubic-bezier(0.16, 1, 0.3, 1), filter .36s ease;
+}
+
+.ts-panel-v2:hover .ts-modality-badge img {
+    transform: translateY(-2px) scale(1.08);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .8)) drop-shadow(0 0 16px rgba(118, 217, 247, .25));
+}
+
 .ts-contact-brief {
     grid-column: span 5;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%),
+        var(--ts-ink-raised);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 24px 48px -12px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+.ts-contact-brief::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(118, 217, 247, 0.45) 30%, rgba(255, 255, 255, 0.5) 50%, rgba(153, 232, 194, 0.35) 70%, transparent 100%);
+    pointer-events: none;
+}
+
+.ts-contact-brief > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ts-signal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ts-contact-brief > span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ts-signal);
+    box-shadow: 0 0 8px rgba(118, 217, 247, 0.8);
+}
+
+.ts-contact-brief .ts-note {
+    border-radius: 6px 12px 12px 6px;
+    border-left: 3px solid var(--ts-signal);
+    background: rgba(118, 217, 247, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .ts-contact-form {
     grid-column: span 7;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%),
+        var(--ts-ink-raised);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+        0 24px 48px -12px rgba(0, 0, 0, 0.55);
 }
 
 .ts-panel-v2 > span {
@@ -526,6 +657,341 @@ body.ts-page-v2::selection {
     text-underline-offset: 3px;
 }
 
+/* Founder showcase card with tactile dark OLED backing and executive lead bar (F14) */
+.ts-founder-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(290px, 350px);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: stretch;
+    padding: clamp(32px, 4.5vw, 54px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 92% 12%, rgba(118, 217, 247, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+        linear-gradient(135deg, #0d1821 0%, #071018 100%);
+    box-shadow:
+        0 28px 72px rgba(7, 16, 24, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 0 1px rgba(118, 217, 247, 0.05);
+    color: var(--ts-text-dark);
+    color-scheme: dark;
+    overflow: hidden;
+}
+
+.ts-founder-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+}
+
+.ts-founder-card__eyebrow {
+    font-family: Outfit, Inter, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ts-signal);
+}
+
+.ts-founder-card__title {
+    margin: 0;
+    font-family: Outfit, Inter, sans-serif;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+}
+
+.ts-founder-card__lead {
+    margin: 0;
+    font-family: Outfit, Inter, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #dbe1e5;
+}
+
+.ts-founder-card__desc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--ts-muted-dark);
+}
+
+.ts-founder-card__principles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ts-founder-principle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+}
+
+.ts-founder-principle strong {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: -0.01em;
+}
+
+.ts-founder-principle span {
+    color: #9cb1c1;
+    line-height: 1.55;
+}
+
+.ts-founder-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(16px, 2.5vw, 32px);
+    margin-top: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ts-founder-card__meta span {
+    color: #71818d;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ts-founder-card__meta b {
+    display: block;
+    margin-top: 4px;
+    color: #dbe1e5;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Executive Lead Bar (All over the right) */
+.ts-founder-card__leadbar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 32px);
+    background: rgba(5, 11, 17, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 0 1px rgba(118, 217, 247, 0.04);
+}
+
+.ts-leadbar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ts-signal);
+}
+
+.ts-leadbar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ts-signal);
+    box-shadow: 0 0 10px var(--ts-signal);
+    animation: ts-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ts-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.ts-leadbar-linkedin {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(14, 30, 44, 0.9) 0%, rgba(8, 18, 27, 0.95) 100%);
+    border: 1px solid rgba(118, 217, 247, 0.28);
+    border-radius: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform var(--ts-ui) ease, border-color var(--ts-ui) ease, box-shadow var(--ts-ui) ease;
+}
+
+.ts-leadbar-linkedin:hover {
+    transform: translateY(-2px);
+    border-color: var(--ts-signal);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(118, 217, 247, 0.18);
+}
+
+.ts-leadbar-linkedin__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(118, 217, 247, 0.12);
+    border: 1px solid rgba(118, 217, 247, 0.3);
+    color: var(--ts-signal);
+    flex-shrink: 0;
+}
+
+.ts-leadbar-linkedin__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ts-leadbar-linkedin__label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8da1b0;
+}
+
+.ts-leadbar-linkedin__name {
+    font-family: Outfit, Inter, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.ts-leadbar-linkedin__badge {
+    font-size: 0.74rem;
+    color: var(--ts-signal);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.ts-leadbar-creds {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ts-leadbar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ts-leadbar-item__label {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #71818d;
+}
+
+.ts-leadbar-item__value {
+    font-size: 0.84rem;
+    color: #dbe1e5;
+    font-weight: 500;
+}
+
+.ts-leadbar-item__link {
+    color: var(--ts-signal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--ts-ui) ease;
+}
+
+.ts-leadbar-item__link:hover {
+    color: #ffffff;
+}
+
+.ts-leadbar-cta {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.ts-leadbar-button {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.86rem;
+}
+
+@media (max-width: 960px) {
+    .ts-founder-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .ts-founder-card__principles {
+        grid-template-columns: 1fr;
+    }
+
+    .ts-founder-card__leadbar {
+        width: 100%;
+    }
+}
+
+/* =========================================================================
+   3D Pipeline Stage Flow (F12 - process.html)
+   ========================================================================= */
+.ts-stage-pipeline {
+    position: relative;
+    margin-top: clamp(24px, 3vw, 40px);
+}
+
+.ts-stage-pipeline__visual {
+    position: relative;
+    margin-bottom: clamp(36px, 5vw, 54px);
+    border: 1px solid var(--ts-line-dark);
+    border-radius: 16px;
+    background: #071018;
+    overflow: hidden;
+    box-shadow: 0 20px 48px -12px rgba(0, 0, 0, .7), 0 0 32px -4px rgba(118, 217, 247, .06);
+}
+
+.ts-stage-pipeline__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 60%, rgba(118, 217, 247, .08), transparent 70%);
+}
+
+.ts-stage-pipeline__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .8));
+    transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-stage-pipeline__visual:hover .ts-stage-pipeline__img {
+    transform: scale(1.02);
+}
+
+.ts-stage-pipeline__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 48px rgba(7, 16, 24, .85);
+    background: linear-gradient(180deg, rgba(7, 16, 24, .15) 0%, transparent 20%, transparent 80%, rgba(7, 16, 24, .4) 100%);
+}
+
 .ts-flow {
     position: relative;
     margin: 0;
@@ -548,8 +1014,14 @@ body.ts-page-v2::selection {
     display: grid;
     grid-template-columns: 40px minmax(220px, .55fr) 1fr;
     gap: clamp(20px, 4vw, 64px);
-    padding: 30px 0;
+    padding: 30px 8px;
     border-bottom: 1px solid var(--ts-line-dark);
+    border-radius: 8px;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.ts-flow li:hover {
+    background: rgba(255, 255, 255, .018);
 }
 
 .ts-flow__dot {
@@ -560,6 +1032,21 @@ body.ts-page-v2::selection {
     border-radius: 50%;
     background: var(--ts-signal);
     box-shadow: 0 0 0 6px var(--ts-ink);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ts-flow li:hover .ts-flow__dot {
+    box-shadow: 0 0 0 6px var(--ts-ink), 0 0 16px var(--ts-signal);
+    transform: scale(1.15);
+}
+
+/* Stage Gate Illumination for stages 05 and 06 */
+.ts-flow__dot--mint {
+    background: var(--ts-verified);
+}
+
+.ts-flow li:hover .ts-flow__dot--mint {
+    box-shadow: 0 0 0 6px var(--ts-ink), 0 0 16px var(--ts-verified);
 }
 
 .ts-flow h3 {
@@ -687,11 +1174,17 @@ body.ts-page-v2::selection {
     width: 100%;
     min-height: 50px;
     padding: 13px 15px;
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 8px;
     background: #071018;
     color: #fff;
-    transition: border-color var(--ts-ui) ease, box-shadow var(--ts-ui) ease;
+    transition: border-color var(--ts-ui) ease, box-shadow var(--ts-ui) ease, background-color var(--ts-ui) ease;
+}
+
+.ts-form-v2 input:hover,
+.ts-form-v2 select:hover,
+.ts-form-v2 textarea:hover {
+    border-color: rgba(255, 255, 255, 0.32);
 }
 
 .ts-form-v2 textarea {
@@ -703,15 +1196,26 @@ body.ts-page-v2::selection {
 .ts-form-v2 select:focus,
 .ts-form-v2 textarea:focus {
     border-color: var(--ts-signal);
-    box-shadow: 0 0 0 3px rgba(118,217,247,.12);
+    background-color: #09141e;
+    box-shadow: 0 0 0 1px var(--ts-signal), 0 0 0 4px rgba(118, 217, 247, 0.28);
     outline: none;
+}
+
+.ts-form-v2 input:focus-visible,
+.ts-form-v2 select:focus-visible,
+.ts-form-v2 textarea:focus-visible {
+    border-color: var(--ts-signal);
+    box-shadow: 0 0 0 2px #071018, 0 0 0 4px var(--ts-signal);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
 }
 
 /* Closing and footer */
 .ts-closing-v2 {
+    position: relative;
     padding: clamp(78px, 9vw, 128px) 0;
     border-top: 1px solid var(--ts-line-dark);
-    background: #050b10;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(118, 217, 247, 0.04) 0%, transparent 65%), #050b10;
 }
 
 .ts-closing-v2__layout {

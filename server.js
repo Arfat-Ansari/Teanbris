@@ -10,8 +10,11 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { Resend } = require('resend');
-
+const { getApps, initializeApp } = require('firebase-admin/app');
+const { getAuth } = require('firebase-admin/auth');
 const crypto = require('crypto');
+
+if (!getApps().length) initializeApp();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,7 +30,26 @@ if (!fs.existsSync(uploadDir)) {
 // ============================================
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(cors({ origin: true }));
+const allowedOrigins = new Set([
+    'https://teanbrisstudio.in',
+    'https://www.teanbrisstudio.in',
+    'https://services.teanbrisstudio.in',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+]);
+app.use(cors({
+    origin(origin, callback) {
+        const isLocalDevelopment = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin || '');
+        if (!origin || allowedOrigins.has(origin) || isLocalDevelopment) return callback(null, true);
+        return callback(new Error('Origin not allowed by CORS'));
+    }
+}));
+app.use((error, req, res, next) => {
+    if (error?.message === 'Origin not allowed by CORS') {
+        return res.status(403).json({ error: 'Origin not allowed' });
+    }
+    return next(error);
+});
 app.use(compression({ level: 6, threshold: 1024 }));
 
 // ============================================
@@ -52,9 +74,11 @@ function parseMultipartBuffer(buffer, contentType) {
             const content = body.slice(headerEnd + 4);
             const nameMatch = /name="([^"]+)"/i.exec(headerText);
             const fileMatch = /filename="([^"]*)"/i.exec(headerText);
+            const typeMatch = /content-type:\s*([^\r\n]+)/i.exec(headerText);
             parts.push({
                 name: nameMatch ? nameMatch[1] : '',
                 filename: fileMatch ? fileMatch[1] : null,
+                contentType: typeMatch ? typeMatch[1].trim().toLowerCase() : '',
                 data: content
             });
         }
@@ -65,19 +89,25 @@ function parseMultipartBuffer(buffer, contentType) {
 
 function safeUploadName(originalName) {
     const base = path.basename(String(originalName || 'file')).replace(/[^\w.\-]+/g, '_');
-    const id = crypto.randomBytes(6).toString('hex');
+    const id = crypto.randomBytes(16).toString('hex');
     return `${Date.now()}_${id}_${base || 'file'}`;
 }
 
-app.post('/api/drive/upload', (req, res) => {
+app.post('/api/drive/upload', async (req, res) => {
     const auth = String(req.headers.authorization || '');
     if (!auth.toLowerCase().startsWith('bearer ')) {
         return res.status(401).json({ error: 'Missing Authorization bearer token' });
     }
 
+    try {
+        req.authUser = await getAuth().verifyIdToken(auth.slice(7).trim(), true);
+    } catch (_) {
+        return res.status(401).json({ error: 'Invalid or expired authentication token' });
+    }
+
     const chunks = [];
     let size = 0;
-    const maxBytes = 650 * 1024 * 1024;
+    const maxBytes = 100 * 1024 * 1024;
 
     req.on('data', (chunk) => {
         size += chunk.length;
@@ -99,6 +129,25 @@ app.post('/api/drive/upload', (req, res) => {
             const filePart = parts.find((p) => p.filename);
             if (!filePart || !filePart.data.length) {
                 return res.status(400).json({ error: 'No file field found' });
+            }
+            const allowedTypes = new Map([
+                ['application/json', ['.json']], ['application/pdf', ['.pdf']],
+                ['application/zip', ['.zip']], ['application/x-zip-compressed', ['.zip']],
+                ['application/gzip', ['.gz', '.gzip']], ['application/msword', ['.doc']],
+                ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', ['.docx']],
+                ['application/vnd.ms-excel', ['.xls']],
+                ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ['.xlsx']],
+                ['application/vnd.ms-powerpoint', ['.ppt']],
+                ['application/vnd.openxmlformats-officedocument.presentationml.presentation', ['.pptx']],
+                ['text/csv', ['.csv']], ['text/tab-separated-values', ['.tsv']], ['text/plain', ['.txt']],
+                ['image/jpeg', ['.jpg', '.jpeg']], ['image/png', ['.png']], ['image/gif', ['.gif']], ['image/webp', ['.webp']],
+                ['audio/mpeg', ['.mp3']], ['audio/ogg', ['.ogg', '.oga']], ['audio/wav', ['.wav']],
+                ['audio/x-wav', ['.wav']], ['audio/webm', ['.webm']], ['audio/mp4', ['.m4a', '.mp4']],
+                ['video/mp4', ['.mp4']], ['video/webm', ['.webm']], ['video/quicktime', ['.mov']]
+            ]);
+            const extension = path.extname(filePart.filename).toLowerCase();
+            if (!allowedTypes.has(filePart.contentType) || !allowedTypes.get(filePart.contentType).includes(extension)) {
+                return res.status(415).json({ error: 'Unsupported file type' });
             }
             const fileName = safeUploadName(filePart.filename);
             fs.writeFileSync(path.join(uploadDir, fileName), filePart.data);
@@ -148,13 +197,13 @@ app.use((req, res, next) => {
         "base-uri 'self'",
         "object-src 'none'",
         "frame-ancestors 'none'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://apis.google.com",
+        "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://apis.google.com",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "img-src 'self' data: blob: https://res.cloudinary.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+        "img-src 'self' data: blob: https://res.cloudinary.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com",
         "font-src 'self' https://fonts.gstatic.com data:",
-        "connect-src 'self' https://www.gstatic.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://formsubmit.co https://api.resend.com https://res.cloudinary.com https://teanbris-studio.firebaseapp.com https://teanbrisstudio.in",
+        "connect-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://formsubmit.co https://api.resend.com https://res.cloudinary.com https://teanbris-studio.firebaseapp.com https://teanbrisstudio.in",
         "media-src 'self' blob: https://res.cloudinary.com",
-        "frame-src 'self' https://teanbris-studio.firebaseapp.com https://accounts.google.com https://drive.google.com",
+        "frame-src 'self' https://teanbris-studio.firebaseapp.com https://accounts.google.com https://drive.google.com https://streamable.com",
         "form-action 'self' https://formsubmit.co",
         'upgrade-insecure-requests',
         'block-all-mixed-content'
@@ -174,6 +223,8 @@ app.use((req, res, next) => {
     // res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Origin-Agent-Cluster', '?1');
+    res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+    res.setHeader('X-XSS-Protection', '0');
     next();
 });
 
@@ -196,6 +247,12 @@ app.use(express.static(staticRoot, {
     lastModified: true,
     setHeaders: (res, filePath) => {
         res.setHeader('Cache-Control', getStaticCacheControl(filePath));
+        if (path.resolve(filePath).startsWith(path.resolve(uploadDir) + path.sep)) {
+            res.setHeader('Cache-Control', 'private, no-store');
+            res.setHeader('Content-Disposition', 'attachment');
+            res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+        }
     }
 }));
 
@@ -631,6 +688,9 @@ app.get('/', (req, res) => res.sendFile(path.join(staticRoot, 'index.html')));
 app.get('/login', (req, res) => res.redirect('/auth'));
 app.get('/auth', (req, res) => res.sendFile(path.join(staticRoot, 'auth.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(staticRoot, 'admin.html')));
+app.get('/admin-setup', (req, res) => res.sendFile(path.join(staticRoot, 'admin-setup.html')));
+app.get('/reset-password', (req, res) => res.sendFile(path.join(staticRoot, 'reset-password.html')));
+app.get('/thank-you', (req, res) => res.sendFile(path.join(staticRoot, 'thank-you.html')));
 app.get('/projects', (req, res) => res.sendFile(path.join(staticRoot, 'projects.html')));
 app.get('/robots.txt', (req, res) => res.sendFile(path.join(staticRoot, 'robots.txt')));
 app.get('/sitemap.xml', (req, res) => res.sendFile(path.join(staticRoot, 'sitemap.xml')));
@@ -638,11 +698,14 @@ app.get('/manifest.json', (req, res) => res.sendFile(path.join(staticRoot, 'mani
 
 const seoPages = {
     '/about': 'about.html',
+    '/arfat-ansari': 'arfat-ansari.html',
     '/services': 'services.html',
     '/ai-data-services': 'ai-data-services.html',
     '/process': 'process.html',
     '/philosophy': 'philosophy.html',
-    '/contact': 'contact.html'
+    '/contact': 'contact.html',
+    '/privacy': 'privacy.html',
+    '/terms': 'terms.html'
 };
 
 Object.entries(seoPages).forEach(([route, file]) => {
@@ -687,13 +750,13 @@ app.get('/:page.html', (req, res) => {
     const filePath = path.join(staticRoot, `${page}.html`);
     res.sendFile(filePath, (err) => {
         if (err) {
-            res.status(404).sendFile(path.join(staticRoot, 'index.html'));
+            res.status(404).sendFile(path.join(staticRoot, '404.html'));
         }
     });
 });
 
 app.get('*', (req, res) => {
-    res.redirect('/');
+    res.status(404).sendFile(path.join(staticRoot, '404.html'));
 });
 
 // ============================================

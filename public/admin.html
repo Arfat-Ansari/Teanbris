@@ -16,7 +16,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | Teanbris Studio</title>
     <meta name="description" content="Secure internal admin access for Teanbris Studio operations only.">
-    <meta name="keywords" content="Teanbris, Teanbris Studio, Arfat Ansari, admin portal">
     <meta name="author" content="Arfat Ansari">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://teanbrisstudio.in/admin">
@@ -3853,6 +3852,15 @@
         // ============================================
         const AI_ENDPOINT = '/.netlify/functions/ai-monitor';
 
+        async function getAIRequestHeaders() {
+            const currentUser = auth.currentUser;
+            if (!currentUser) throw new Error('Admin authentication required');
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + await currentUser.getIdToken()
+            };
+        }
+
         async function loadAIReports() {
             const container = document.getElementById('ai-reports-container');
             if (!container) return;
@@ -3944,7 +3952,7 @@
 
                 const response = await fetch(AI_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await getAIRequestHeaders(),
                     body: JSON.stringify({ action: 'analyze-logs', healthData: logsToSend })
                 });
 
@@ -3970,7 +3978,7 @@
             try {
                 const response = await fetch(AI_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await getAIRequestHeaders(),
                     body: JSON.stringify({ action: 'site-check' })
                 });
 
@@ -4102,7 +4110,7 @@
 
                 const response = await fetch(AI_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await getAIRequestHeaders(),
                     body: JSON.stringify({ action: 'analyze-logs', healthData: logsToSend })
                 });
 
@@ -4129,7 +4137,7 @@
             try {
                 const response = await fetch(AI_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await getAIRequestHeaders(),
                     body: JSON.stringify({ action: 'site-check' })
                 });
 

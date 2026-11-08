@@ -27,6 +27,9 @@
     window.__teanbrisWatchdogActive = true;
 
     const WATCHDOG_CONFIG = {
+        // Public visitors are monitored locally, but only authenticated admins may
+        // invoke the paid AI endpoint. This prevents anonymous quota abuse.
+        enableAnonymousAI: false,
         aiEndpoint: '/.netlify/functions/ai-monitor',
         maxAICallsPerSession: 3,         // Don't flood the API
         criticalThreshold: 2,             // N critical issues before calling AI
@@ -268,6 +271,7 @@
     // Check if we should call AI
     // ============================================
     function checkCriticalThreshold() {
+        if (!WATCHDOG_CONFIG.enableAnonymousAI) return;
         if (_aiCallCount >= WATCHDOG_CONFIG.maxAICallsPerSession) return;
         if (Date.now() - _lastAICall < WATCHDOG_CONFIG.cooldownMs) return;
 
@@ -285,6 +289,7 @@
     // Call AI for real-time analysis
     // ============================================
     async function triggerAIAnalysis() {
+        if (!WATCHDOG_CONFIG.enableAnonymousAI) return;
         if (_aiCallCount >= WATCHDOG_CONFIG.maxAICallsPerSession) return;
         if (Date.now() - _lastAICall < WATCHDOG_CONFIG.cooldownMs) return;
 

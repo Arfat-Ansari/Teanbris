@@ -11,12 +11,15 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
     { loc: '/', changefreq: 'weekly', priority: '1.0', image: 'og-image.png' },
     { loc: '/about', changefreq: 'monthly', priority: '0.9', image: 'og-image.png' },
+    { loc: '/arfat-ansari', changefreq: 'monthly', priority: '0.9', image: 'og-image.png' },
     { loc: '/services', changefreq: 'weekly', priority: '0.9', image: 'og-image.png' },
     { loc: '/ai-data-services', changefreq: 'weekly', priority: '0.95', image: 'og-image.png' },
     { loc: '/projects', changefreq: 'daily', priority: '0.9', image: 'og-image.png' },
     { loc: '/process', changefreq: 'monthly', priority: '0.75', image: 'og-image.png' },
     { loc: '/philosophy', changefreq: 'monthly', priority: '0.7', image: 'og-image.png' },
-    { loc: '/contact', changefreq: 'weekly', priority: '0.85', image: 'og-image.png' }
+    { loc: '/contact', changefreq: 'weekly', priority: '0.85', image: 'og-image.png' },
+    { loc: '/privacy', changefreq: 'yearly', priority: '0.3' },
+    { loc: '/terms', changefreq: 'yearly', priority: '0.3' }
 ];
 
 function buildUrlEntry(page) {

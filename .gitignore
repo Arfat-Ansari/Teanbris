@@ -26,6 +26,7 @@ public/uploads/
 
 # Local assistant state and unreferenced source duplicate
 .gemini/
+.agents/
 /ARFAT.png
 
 # IDE & OS files

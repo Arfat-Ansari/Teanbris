@@ -1,13 +1,14 @@
 /* ============================================
    TEANBRIS STUDIO - AI Chatbot (Teanbris AI)
-   Powered by NVIDIA NIM
+   Safe local assistant — no browser-side API credentials
    ============================================ */
 
 (function () {
     'use strict';
 
     // Configuration
-    const NVIDIA_API_KEY = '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';
+    const ENABLE_REMOTE_AI = false;
+    const NVIDIA_API_KEY = '';
     const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
     const MODEL_ID = 'meta/llama-3.1-405b-instruct';
 
@@ -56,7 +57,7 @@ DELIVERY PROCESS
 
 CONTACT
 - Email: official@teanbrisstudio.in
-- LinkedIn: linkedin.com/in/arfat-ansari-1536753a4/
+- LinkedIn: linkedin.com/in/arfat-ansari-1851a0331/
 - Website pages: AI Data Services, Services, Process, Projects, About, Contact
 
 RESPONSE RULES
@@ -64,7 +65,7 @@ RESPONSE RULES
 2. For Teanbris-related questions, prioritize operational accuracy and concise answers.
 3. Use calm, technical, execution-focused language.
 4. Keep simple answers to 2-4 sentences; expand only when needed.
-5. For pricing questions: "Pricing is scoped by data volume, complexity, QA depth, and timeline. Share requirements at official@teanbrisstudio.infor an execution estimate."
+5. For pricing questions: "Pricing is scoped by data volume, complexity, QA depth, and timeline. Share requirements at official@teanbrisstudio.in for an execution estimate."
 6. For career questions: "Send your resume and relevant work samples to official@teanbrisstudio.in."
 7. Do not use emojis.
 8. Guide serious inquiries to the Contact page or email.`;
@@ -108,7 +109,7 @@ Delivery is managed through SOP compliance and acceptance-based release criteria
 
 **Email**: official@teanbrisstudio.in
 **Location**: Delhi, India (global delivery)
-**LinkedIn**: linkedin.com/in/arfat-ansari-1536753a4/
+**LinkedIn**: linkedin.com/in/arfat-ansari-1851a0331/
 
 Use the Contact page to share scope, volume, and timelines.`,
 
@@ -311,6 +312,15 @@ How can I assist you today?`;
         return FALLBACK_RESPONSES[intent] || FALLBACK_RESPONSES.default;
     }
 
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     // Message rendering
     function addMessage(text, sender) {
         const container = document.getElementById('chatbot-messages');
@@ -318,7 +328,7 @@ How can I assist you today?`;
         msgDiv.classList.add('message', sender);
 
         // Markdown parsing (bold, line breaks, bullet points)
-        const formattedText = text
+        const formattedText = escapeHtml(text)
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/\n- /g, '<br>&bull; ')
             .replace(/\n/g, '<br>');
@@ -345,6 +355,12 @@ How can I assist you today?`;
         let botResponse = null;
 
         try {
+            if (!ENABLE_REMOTE_AI) {
+                botResponse = getFallbackResponse(userText);
+                chatHistory.push({ role: 'user', content: userText });
+                chatHistory.push({ role: 'assistant', content: botResponse });
+                if (chatHistory.length > 16) chatHistory = chatHistory.slice(-16);
+            } else {
             const messages = [{ role: 'system', content: SYSTEM_PROMPT }];
 
             if (chatHistory.length > 0) {
@@ -385,6 +401,7 @@ How can I assist you today?`;
                 if (chatHistory.length > 16) chatHistory = chatHistory.slice(-16);
             } else {
                 throw new Error('Invalid response format from API');
+            }
             }
         } catch (error) {
             console.warn('Teanbris AI: API unavailable, using fallback -', error.message);

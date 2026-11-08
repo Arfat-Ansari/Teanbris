@@ -125,9 +125,9 @@ async function main() {
 
   check(
     'Creative Studio is visible from the hero and has a real service destination',
-    hasAll(index, ['ts-studio-entry', 'Creative Studio', '/services#creative'])
-      && hasAll(read('public/services.html'), ['id="creative"', 'Creative Studio', 'creative-studio']),
-    'Hero entry and services section'
+    hasAll(index, ['ts-studio-entry', 'Creative Studio', 'https://services.teanbrisstudio.in'])
+      && hasAll(read('public/site-shell-2026.js'), ['Creative Studio', 'https://services.teanbrisstudio.in']),
+    'Hero entry and external Creative Studio domain'
   );
 
   check(

@@ -17,31 +17,38 @@
         location: 'Delhi, India',
         founder: {
             name: 'Arfat Ansari',
-            title: 'Founder',
+            title: 'Founder and Systems Lead',
             sameAs: [
                 'https://www.linkedin.com/in/arfat-ansari-1851a0331/'
             ]
         },
         organizationProfiles: [],
-        keywords: 'Teanbris, Teanbris Studio, Arfat Ansari, data collection platform, data annotation platform, annotation projects, voice recording, image collection, text data, data labelling, dataset delivery',
         themeColor: '#0a0a0a',
         gscVerification: 'googlea7b0a652115ca939',
-        gaId: window.TEANBRIS_GA_ID || 'G-RTW93ZC0S1'
+        gaId: window.TEANBRIS_GA_ID || 'G-6FG6VE0F42'
     };
 
     const PAGE_CONFIG = {
         index: {
-            title: 'Teanbris Studio | Human Data for Production AI',
-            description: 'Managed data collection, annotation, evaluation, and quality workflows for voice, vision, text, and multimodal AI systems.',
+            title: 'AI Data Collection & Annotation Services | Teanbris Studio',
+            description: 'Teanbris Studio runs managed AI data collection, annotation, human evaluation, RLHF, and quality workflows for voice, vision, text, and multimodal systems.',
             path: '/',
             type: 'WebSite',
             includeSchema: true
         },
         about: {
-            title: 'About Teanbris Studio | Human Data Operations',
-            description: 'Meet Teanbris Studio and the operating model behind our human data collection, annotation, evaluation, workflow, and delivery programs.',
+            title: 'About Teanbris Studio & Founder Arfat Ansari',
+            description: 'Meet Teanbris Studio founder Arfat Ansari and learn how the company runs accountable AI data collection, annotation, evaluation, and delivery programs.',
             path: '/about',
             type: 'AboutPage',
+            includeSchema: true
+        },
+        'arfat-ansari': {
+            title: 'Arfat Ansari | Founder of Teanbris Studio',
+            description: 'Arfat Ansari is the founder and systems lead of Teanbris Studio, directing AI data program design, workflow infrastructure, quality, and delivery from Delhi, India.',
+            path: '/arfat-ansari',
+            type: 'ProfilePage',
+            ogType: 'profile',
             includeSchema: true
         },
         services: {
@@ -80,10 +87,24 @@
             includeSchema: true
         },
         projects: {
-            title: 'Live Data Collection Projects | Teanbris Studio',
-            description: 'Browse live Teanbris Studio projects for data collection, voice recording, image gathering, and annotation work.',
+            title: 'Live Contributor & Partner Projects | Teanbris Studio',
+            description: 'Explore verified live data collection and annotation projects at Teanbris Studio and access the contributor portal.',
             path: '/projects',
             type: 'CollectionPage',
+            includeSchema: true
+        },
+        privacy: {
+            title: 'Privacy Policy | Teanbris Studio',
+            description: 'How Teanbris Studio collects, uses, stores, and protects personal data for contributors, vendors, clients, and visitors.',
+            path: '/privacy',
+            type: 'WebPage',
+            includeSchema: true
+        },
+        terms: {
+            title: 'Terms of Service | Teanbris Studio',
+            description: 'Master terms of service and vendor agreement for Teanbris Studio platforms, projects, and AI data services.',
+            path: '/terms',
+            type: 'WebPage',
             includeSchema: true
         },
         'thank-you': {
@@ -207,7 +228,8 @@
     function pathToKey(pathname) {
         const normalized = normalizePath(pathname);
         if (normalized === '/') return 'index';
-        return normalized.replace(/^\//, '').replace(/\.html$/i, '');
+        const key = normalized.replace(/^\//, '').replace(/\.html$/i, '');
+        return key === 'account/dashboard/index' ? 'account/dashboard' : key;
     }
 
     function isRestrictedPath(key) {
@@ -316,10 +338,9 @@
         document.title = page.title;
         setMeta('name', 'title', page.title);
         setMeta('name', 'description', page.description);
-        setMeta('name', 'keywords', SITE_CONFIG.keywords);
         setMeta('name', 'author', SITE_CONFIG.founder.name);
         setMeta('name', 'theme-color', SITE_CONFIG.themeColor);
-        setMeta('name', 'robots', page.noindex ? 'noindex, nofollow' : 'index, follow');
+        setMeta('name', 'robots', page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         setMeta('name', 'twitter:card', 'summary_large_image');
         setMeta('name', 'twitter:title', page.title);
         setMeta('name', 'twitter:description', page.description);
@@ -330,7 +351,7 @@
             setMeta('name', 'google-site-verification', SITE_CONFIG.gscVerification);
         }
 
-        setMeta('property', 'og:type', 'website');
+        setMeta('property', 'og:type', page.ogType || 'website');
         setMeta('property', 'og:url', canonical);
         setMeta('property', 'og:title', page.title);
         setMeta('property', 'og:description', page.description);
@@ -357,6 +378,7 @@
     function injectStructuredData(context) {
         const page = context.page;
         if (page.noindex || page.includeSchema === false) return;
+        if (document.head.querySelector('script[type="application/ld+json"]:not([data-teanbris-schema])')) return;
 
         Array.from(document.querySelectorAll('script[data-teanbris-schema]')).forEach((node) => node.remove());
 
@@ -372,7 +394,7 @@
             alternateName: SITE_CONFIG.alternateName,
             url: SITE_CONFIG.url,
             logo: absoluteAssetUrl(SITE_CONFIG.logo),
-            founder: { '@id': `${SITE_CONFIG.url}/#founder` },
+            founder: { '@id': `${SITE_CONFIG.url}/arfat-ansari#person` },
             description: SITE_CONFIG.description,
             contactPoint: [{
                 '@type': 'ContactPoint',
@@ -386,11 +408,11 @@
         schemaEntries.push({
             '@context': 'https://schema.org',
             '@type': 'Person',
-            '@id': `${SITE_CONFIG.url}/#founder`,
+            '@id': `${SITE_CONFIG.url}/arfat-ansari#person`,
             name: SITE_CONFIG.founder.name,
             jobTitle: SITE_CONFIG.founder.title,
             worksFor: { '@id': `${SITE_CONFIG.url}/#organization` },
-            url: SITE_CONFIG.url,
+            url: `${SITE_CONFIG.url}/arfat-ansari`,
             sameAs: SITE_CONFIG.founder.sameAs.slice()
         });
 
@@ -403,7 +425,7 @@
             description: page.description,
             isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
             about: { '@id': `${SITE_CONFIG.url}/#organization` },
-            inLanguage: 'en-US'
+            inLanguage: 'en-IN'
         });
 
         if (context.key === 'index') {
@@ -413,12 +435,7 @@
                 '@id': `${SITE_CONFIG.url}/#website`,
                 url: SITE_CONFIG.url,
                 name: SITE_CONFIG.name,
-                description: SITE_CONFIG.description,
-                potentialAction: {
-                    '@type': 'SearchAction',
-                    target: `${SITE_CONFIG.url}/?q={search_term_string}`,
-                    'query-input': 'required name=search_term_string'
-                }
+                description: SITE_CONFIG.description
             });
 
             schemaEntries.push({
@@ -478,7 +495,7 @@
                 page_location: window.location.href,
                 page_path: cleanPath(context.pathname || '/'),
                 anonymize_ip: true,
-                send_page_view: true
+                send_page_view: false
             });
         };
 

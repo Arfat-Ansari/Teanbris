@@ -10,10 +10,16 @@ exports.handler = async (event) => {
     console.log('[AI Cron] Scheduled health check triggered at', new Date().toISOString());
 
     try {
+        if (!process.env.MONITOR_SECRET) {
+            throw new Error('MONITOR_SECRET environment variable is not configured');
+        }
         // Call the ai-monitor function with site-check action
         const response = await fetch(`${SITE_BASE}/.netlify/functions/ai-monitor`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Monitor-Secret': process.env.MONITOR_SECRET
+            },
             body: JSON.stringify({ action: 'site-check' })
         });
 

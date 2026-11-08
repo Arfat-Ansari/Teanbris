@@ -11,24 +11,23 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teanbris Studio | Human Data for Production AI</title>
-    <meta name="title" content="Teanbris Studio | Human Data for Production AI">
-    <meta name="description" content="Managed data collection, annotation, evaluation, and quality workflows for production AI systems.">
-    <meta name="keywords" content="AI data collection, data annotation, human evaluation, RLHF, speech data, image collection, Teanbris Studio">
+    <title>AI Data Collection &amp; Annotation Services | Teanbris Studio</title>
+    <meta name="title" content="AI Data Collection &amp; Annotation Services | Teanbris Studio">
+    <meta name="description" content="Teanbris Studio runs managed AI data collection, annotation, human evaluation, RLHF, and quality workflows for voice, vision, text, and multimodal systems.">
     <meta name="author" content="Arfat Ansari">
     <meta name="theme-color" content="#071018">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://teanbrisstudio.in/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://teanbrisstudio.in/">
-    <meta property="og:title" content="Teanbris Studio | Human Data for Production AI">
-    <meta property="og:description" content="Managed human data operations for voice, vision, text, and multimodal AI systems.">
+    <meta property="og:title" content="AI Data Collection &amp; Annotation Services | Teanbris Studio">
+    <meta property="og:description" content="Managed AI data collection, annotation, evaluation, RLHF, and quality workflows for voice, vision, text, and multimodal systems.">
     <meta property="og:image" content="https://teanbrisstudio.in/og-image.png">
     <meta property="og:image:alt" content="Teanbris Studio branded social preview">
     <meta property="og:site_name" content="Teanbris Studio">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Teanbris Studio | Human Data for Production AI">
-    <meta name="twitter:description" content="Managed human data operations for production AI systems.">
+    <meta name="twitter:title" content="AI Data Collection &amp; Annotation Services | Teanbris Studio">
+    <meta name="twitter:description" content="Managed AI data collection, annotation, evaluation, RLHF, and quality workflows for production AI systems.">
     <meta name="twitter:image" content="https://teanbrisstudio.in/og-image.png">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
@@ -45,16 +44,44 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Teanbris Studio",
-      "url": "https://teanbrisstudio.in/",
-      "logo": "https://teanbrisstudio.in/logo.png",
-      "description": "Managed data collection, annotation, evaluation, and quality workflows for production AI systems.",
-      "email": "official@teanbrisstudio.in",
-      "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN"},
-      "sameAs": ["https://www.linkedin.com/in/arfat-ansari-1851a0331/"],
-      "founder": {"@type": "Person", "name": "Arfat Ansari"},
-      "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "official@teanbrisstudio.in", "url": "https://teanbrisstudio.in/contact"}
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://teanbrisstudio.in/#organization",
+          "name": "Teanbris Studio",
+          "alternateName": "Teanbris",
+          "url": "https://teanbrisstudio.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://teanbrisstudio.in/logo.png",
+            "contentUrl": "https://teanbrisstudio.in/logo.png"
+          },
+          "description": "Managed AI data collection, annotation, human evaluation, RLHF, and quality workflows for production AI systems.",
+          "email": "official@teanbrisstudio.in",
+          "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN"},
+          "areaServed": "Worldwide",
+          "founder": {"@id": "https://teanbrisstudio.in/arfat-ansari#person"},
+          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "official@teanbrisstudio.in", "url": "https://teanbrisstudio.in/contact"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://teanbrisstudio.in/arfat-ansari#person",
+          "name": "Arfat Ansari",
+          "url": "https://teanbrisstudio.in/arfat-ansari",
+          "jobTitle": "Founder and Systems Lead",
+          "sameAs": ["https://www.linkedin.com/in/arfat-ansari-1851a0331/"],
+          "worksFor": {"@id": "https://teanbrisstudio.in/#organization"}
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://teanbrisstudio.in/#website",
+          "url": "https://teanbrisstudio.in/",
+          "name": "Teanbris Studio",
+          "alternateName": ["Teanbris", "Teanbris Studio AI Data Operations"],
+          "publisher": {"@id": "https://teanbrisstudio.in/#organization"},
+          "inLanguage": "en-IN"
+        }
+      ]
     }
     </script>
 </head>
@@ -264,13 +291,46 @@
                         <p class="ts-data-instruction">Move cursor or drag to inspect every face.</p>
                         <div class="ts-data-readout" aria-live="polite"><span>Active face</span><strong>01 / Voice</strong><small>Source and speaker context</small></div>
                         <div class="ts-data-prism" aria-hidden="true">
-                            <div class="ts-data-face ts-data-face--front"><span>01</span><strong>VOICE</strong><small>source</small></div>
-                            <div class="ts-data-face ts-data-face--back"><span>04</span><strong>REVIEW</strong><small>approve</small></div>
-                            <div class="ts-data-face ts-data-face--right"><span>02</span><strong>VISION</strong><small>capture</small></div>
-                            <div class="ts-data-face ts-data-face--left"><span>03</span><strong>TEXT</strong><small>judge</small></div>
+                            <!-- Internal Hardware Layers revealed during explosion -->
+                            <div class="ts-data-layer ts-data-layer--core ts-data-layer--wafer">
+                                <img src="assets/3d/hardware-core-wafer.webp" alt="Hardware core processor wafer" class="ts-data-layer__asset" width="1024" height="1024" loading="eager">
+                            </div>
+                            <div class="ts-data-layer ts-data-layer--chassis">
+                                <img src="assets/3d/hardware-chassis.webp" alt="Modular hardware chassis frame" class="ts-data-layer__asset" width="1024" height="1024" loading="eager">
+                            </div>
+
+                            <!-- Modality Face Plates separating outward along normal axes -->
+                            <div class="ts-data-face ts-data-face--front ts-data-layer--face" data-modality="voice">
+                                <img src="assets/3d/modality-voice.webp" alt="Voice modality acoustic plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
+                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
+                                <span>01</span>
+                                <small>source</small>
+                                <strong>VOICE</strong>
+                            </div>
+                            <div class="ts-data-face ts-data-face--back ts-data-layer--face" data-modality="review">
+                                <img src="assets/3d/modality-review.webp" alt="Review modality audit plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
+                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
+                                <span>04</span>
+                                <small>approve</small>
+                                <strong>REVIEW</strong>
+                            </div>
+                            <div class="ts-data-face ts-data-face--right ts-data-layer--face" data-modality="vision">
+                                <img src="assets/3d/modality-vision.webp" alt="Vision modality optical plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
+                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
+                                <span>02</span>
+                                <small>capture</small>
+                                <strong>VISION</strong>
+                            </div>
+                            <div class="ts-data-face ts-data-face--left ts-data-layer--face" data-modality="text">
+                                <img src="assets/3d/modality-text.webp" alt="Text modality semantic tokenizer plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
+                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
+                                <span>03</span>
+                                <small>judge</small>
+                                <strong>TEXT</strong>
+                            </div>
                             <div class="ts-data-face ts-data-face--top"><strong>INPUT</strong></div>
                             <div class="ts-data-face ts-data-face--bottom"><strong>DELIVER</strong></div>
-                            <div class="ts-data-core"><i></i><i></i><i></i></div>
+                            <div class="ts-data-core" aria-hidden="true"><i></i><i></i><i></i></div>
                         </div>
                         <div class="ts-data-axis" aria-hidden="true"><span>RAW INPUT</span><i></i><span>APPROVED BATCH</span></div>
                         <div class="ts-data-controls" aria-label="Choose a data object face">
@@ -320,7 +380,7 @@
             </div>
             <div class="ts-footer__links">
                 <div><h3>Work</h3><a href="/ai-data-services">Capabilities</a><a href="https://services.teanbrisstudio.in">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
-                <div><h3>Company</h3><a href="/about">About</a><a href="/philosophy">Philosophy</a><a href="/contact">Contact</a></div>
+                <div><h3>Company</h3><a href="/about">About</a><a href="/arfat-ansari">Arfat Ansari</a><a href="/philosophy">Philosophy</a><a href="/contact">Contact</a></div>
                 <div><h3>Partner</h3><a href="/auth">Portal</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
                 <div><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener">LinkedIn</a></div>
             </div>

@@ -143,7 +143,7 @@
                 </div>
                 <div class="ts-footer-v2__links">
                     <div><h3>Work</h3><a href="/services">Capabilities</a><a href="https://services.teanbrisstudio.in">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
-                    <div><h3>Company</h3><a href="/about">About</a><a href="/philosophy">Operating standards</a><a href="/contact">Contact</a></div>
+                    <div><h3>Company</h3><a href="/about">About</a><a href="/arfat-ansari">Arfat Ansari</a><a href="/philosophy">Operating standards</a><a href="/contact">Contact</a></div>
                     <div><h3>Partner</h3><a href="/auth">Portal</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
                     <div><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener">LinkedIn</a></div>
                 </div>

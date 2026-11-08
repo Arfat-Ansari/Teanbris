@@ -100,6 +100,44 @@
   }
 })();
 
+function safeStorageFileName(name) {
+  return String(name || "file").replace(/[^a-zA-Z0-9._-]+/g, "_").slice(-160) || "file";
+}
+
+async function uploadPortalFile(file, folder, onProgress) {
+  await window._firebaseReady;
+  var user = window._auth && window._auth.currentUser;
+  if (!user) throw new Error("Please sign in before uploading a file.");
+  if (!file || !file.size) throw new Error("Please select a valid file.");
+  if (file.size > 100 * 1024 * 1024) throw new Error("File is too large! Maximum allowed size is 100 MB per file.");
+
+  var storageApi = window._storageModule;
+  var storage = window._storage;
+  if (!storageApi || !storage) throw new Error("Secure file storage is unavailable. Please try again.");
+
+  var cleanFolder = String(folder || "general").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 60) || "general";
+  var randomId = (window.crypto && window.crypto.randomUUID)
+    ? window.crypto.randomUUID()
+    : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  var objectPath = "user-uploads/" + user.uid + "/" + cleanFolder + "/" + randomId + "_" + safeStorageFileName(file.name);
+  var objectRef = storageApi.ref(storage, objectPath);
+  var task = storageApi.uploadBytesResumable(objectRef, file, {
+    contentType: file.type || "application/octet-stream",
+    customMetadata: { originalName: String(file.name || "file").slice(0, 160) }
+  });
+
+  await new Promise(function (resolve, reject) {
+    task.on("state_changed", function (snapshot) {
+      if (typeof onProgress === "function" && snapshot.totalBytes) {
+        onProgress((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+      }
+    }, reject, resolve);
+  });
+
+  var url = await storageApi.getDownloadURL(task.snapshot.ref);
+  return { id: objectPath, name: file.name, link: url, url: url, size: file.size };
+}
+
 
 function initPortal(user, profile) {
   var welcomeTitle = document.querySelector("[data-welcome-title]");
@@ -396,21 +434,9 @@ async function loadSubmitWork(user, profile) {
     try {
       if (fileInput && fileInput.files && fileInput.files.length > 0) {
         status.textContent = "Uploading file attachment...";
-        var projName = select.options[select.selectedIndex].text;
-        var fData = new FormData();
-        fData.append("file", fileInput.files[0]);
-        fData.append("role", profile.role || "freelancer");
-        fData.append("userName", profile.name || user.email);
-        fData.append("projectName", projName);
-        fData.append("docType", workType || "Work Done");
-        
-        var tk = await user.getIdToken();
-        var uRes = await fetch("/api/drive/upload", { method: "POST", headers: { "Authorization": "Bearer " + tk }, body: fData });
-        if (uRes.ok) {
-          var uj = await uRes.json();
-          if (uj.link && !link) {
-            link = uj.link;
-          }
+        var uj = await uploadPortalFile(fileInput.files[0], "submissions");
+        if (uj.link && !link) {
+          link = uj.link;
         }
       }
       
@@ -581,28 +607,7 @@ function loadProfile(user, profile) {
       if (cvFileEl && cvFileEl.files.length > 0) {
         status.textContent = "Uploading CV...";
 
-        // Extract old Drive file ID for auto-deletion on re-upload
-        var oldCvFileId = "";
-        if (profile.cvUrl) {
-          var cvMatch = profile.cvUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-          if (cvMatch && cvMatch[1]) oldCvFileId = cvMatch[1];
-        }
-
-        var formData = new FormData();
-        formData.append("file", cvFileEl.files[0]);
-        formData.append("projectName", "Profile CVs");
-        formData.append("role", updateData.role);
-        formData.append("userName", updateData.name || user.email);
-        formData.append("docType", "CVs");
-        if (oldCvFileId) formData.append("oldFileId", oldCvFileId);
-
-        var token = await user.getIdToken();
-        var res = await fetch("/api/drive/upload", {
-          method: "POST",
-          headers: { "Authorization": "Bearer " + token },
-          body: formData
-        });
-        var result = await res.json();
+        var result = await uploadPortalFile(cvFileEl.files[0], "profile-cvs");
         if (!result.id) throw new Error(result.error || "CV Upload failed");
         updateData.cvUrl = result.link;
         updateData.cvName = cvFileEl.files[0].name;
@@ -1305,48 +1310,13 @@ function wireStepActions(projectId, partId, step, user, body, project, part) {
 
       try {
         var file = fileInput.files[0];
-        if (file.size > 600 * 1024 * 1024) {
-          throw new Error("File is too large! Maximum allowed size is 600 MB per file.");
+        if (file.size > 100 * 1024 * 1024) {
+          throw new Error("File is too large! Maximum allowed size is 100 MB per file.");
         }
         
         progressBar.style.display = "block";
-        var formData = new FormData();
-        formData.append("file", file);
-        formData.append("projectName", project.name || "General");
-
-        var pDoc = await db.collection("users").doc(user.uid).get();
-        var role = pDoc.exists ? pDoc.data().role : "freelancer";
-        var userName = pDoc.exists ? pDoc.data().name : user.email;
-
-        formData.append("role", role);
-        formData.append("userName", userName);
-        formData.append("docType", "Submissions");
-
-        var currentUser = getAuth().currentUser;
-        var token = await currentUser.getIdToken();
-
-        var result = await new Promise((resolve, reject) => {
-          var xhr = new XMLHttpRequest();
-          xhr.open("POST", "/api/drive/upload", true);
-          xhr.setRequestHeader("Authorization", "Bearer " + token);
-          
-          xhr.upload.onprogress = function(e) {
-            if (e.lengthComputable) {
-              var percent = (e.loaded / e.total) * 100;
-              progressFill.style.width = percent + "%";
-            }
-          };
-          
-          xhr.onload = function() {
-            if (xhr.status >= 200 && xhr.status < 300) {
-              try { resolve(JSON.parse(xhr.responseText)); } 
-              catch(err) { reject(new Error("Invalid response from server")); }
-            } else {
-              reject(new Error("Upload failed with status: " + xhr.status));
-            }
-          };
-          xhr.onerror = function() { reject(new Error("Network error occurred during upload")); };
-          xhr.send(formData);
+        var result = await uploadPortalFile(file, "submissions", function(percent) {
+          progressFill.style.width = percent + "%";
         });
 
         if (result.error || !result.id) throw new Error(result.error || "Upload failed");
@@ -1453,37 +1423,10 @@ function wireStepActions(projectId, partId, step, user, body, project, part) {
       invoiceBtn.textContent = "Uploading...";
       try {
         var file = fileInput.files[0];
-        if (file.size > 600 * 1024 * 1024) {
-          throw new Error("File is too large! Maximum allowed size is 600 MB per file.");
+        if (file.size > 100 * 1024 * 1024) {
+          throw new Error("File is too large! Maximum allowed size is 100 MB per file.");
         }
-        var formData = new FormData();
-        formData.append("file", file);
-        formData.append("projectName", project.name || "General");
-        
-        var pDoc = await db.collection("users").doc(user.uid).get();
-        var role = pDoc.exists ? pDoc.data().role : "freelancer";
-        var userName = pDoc.exists ? pDoc.data().name : user.email;
-        
-        formData.append("role", role);
-        formData.append("userName", userName);
-        formData.append("docType", "Invoices");
-
-        // Auto-delete old invoice on re-upload
-        if (part && part.invoiceUrl) {
-          var invMatch = part.invoiceUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-          if (invMatch && invMatch[1]) formData.append("oldFileId", invMatch[1]);
-        }
-
-        var currentUser = getAuth().currentUser;
-        var token = await currentUser.getIdToken();
-        
-        var res = await fetch("/api/drive/upload", {
-          method: "POST",
-          headers: { "Authorization": "Bearer " + token },
-          body: formData
-        });
-        
-        var result = await res.json();
+        var result = await uploadPortalFile(file, "invoices");
         if (result.error || !result.id) throw new Error(result.error || "Upload failed");
 
         await db.collection("participations").doc(partId).update({
@@ -1747,11 +1690,7 @@ function openJoinFormModal(projectId, project, user, profile, btn) {
           var input = body.querySelector('[data-jf="' + i + '"]');
           if (input && input.files.length > 0) {
             var file = input.files[0];
-            var formData = new FormData();
-            formData.append("file", file);
-            var headers = typeof authHeader === "function" ? await authHeader() : {};
-            var res = await fetch("/api/drive/upload", { method: "POST", body: formData, headers: headers });
-            var data = await res.json();
+            var data = await uploadPortalFile(file, "application-files");
             if (data.url) answers[f.label] = data.url;
           } else if (f.required) {
             throw new Error("File for '" + f.label + "' is required.");
