@@ -207,18 +207,45 @@ body.enterprise-home-v2 {
 .ts-hero-title {
     margin: 0;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(3.8rem, 7.5vw, 7.6rem);
+    font-size: clamp(3.2rem, 5.8vw, 6.2rem);
     font-weight: 500;
-    line-height: 0.96;
-    letter-spacing: -0.035em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     text-wrap: balance;
     overflow: visible;
 }
 
 .ts-hero-title .line {
     display: block;
-    overflow: visible;
+    overflow: hidden;
     padding-left: 2px;
+    padding-bottom: 2px;
+}
+
+.ts-hero-title .line-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(105%);
+    transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 720ms ease;
+    will-change: transform, opacity;
+}
+
+.ts-hero-motion-run .ts-hero-title .line-inner,
+.ts-motion-complete .ts-hero-title .line-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ts-hero-title .line:nth-child(1) .line-inner {
+    transition-delay: 60ms;
+}
+
+.ts-hero-title .line:nth-child(2) .line-inner {
+    transition-delay: 180ms;
+}
+
+.ts-hero-title .line:nth-child(3) .line-inner {
+    transition-delay: 300ms;
 }
 
 .ts-hero-title__muted {
@@ -2217,6 +2244,7 @@ body.enterprise-home-v2 {
 
     .enterprise-home-v2 .ts-hero-kicker,
     .enterprise-home-v2 .ts-hero-title .line,
+    .enterprise-home-v2 .ts-hero-title .line-inner,
     .enterprise-home-v2 .ts-hero-lead,
     .enterprise-home-v2 .ts-hero-actions,
     .enterprise-home-v2 .ts-audit-card,

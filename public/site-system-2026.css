@@ -171,6 +171,57 @@ body.ts-page-v2::selection {
     white-space: nowrap;
 }
 
+.nav-center-dispatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-dispatch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(14, 29, 44, 0.72);
+    backdrop-filter: blur(8px);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #cfe2ee;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: border-color var(--ts-ui) ease, background var(--ts-ui) ease;
+}
+
+.nav-dispatch-badge:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(14, 29, 44, 0.9);
+}
+
+.nav-dispatch-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    display: inline-block;
+    animation: ts-dispatch-pulse 2.2s infinite ease-in-out;
+}
+
+@keyframes ts-dispatch-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 12px rgba(56, 189, 248, 1); }
+}
+
+@media (max-width: 1040px) {
+    .nav-center-dispatch {
+        display: none;
+    }
+}
+
 .ts-page-v2 .nav-menu {
     display: flex;
     align-items: center;
