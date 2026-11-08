@@ -229,6 +229,8 @@ app.use((req, res, next) => {
 });
 
 function getStaticCacheControl(filePath) {
+    if (process.env.NODE_ENV !== 'production') return 'no-store';
+
     const ext = path.extname(filePath).toLowerCase();
 
     if (ext === '.html') return 'public, max-age=1800, stale-while-revalidate=86400';
