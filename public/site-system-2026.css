@@ -349,9 +349,10 @@ body.ts-page-v2::selection {
     background-color: var(--ts-paper);
     background-image:
         linear-gradient(rgba(7, 16, 24, .02) 1px, transparent 1px),
+        linear-gradient(rgba(251, 250, 246, .78), rgba(251, 250, 246, .78)),
         url("assets/bg/tactile-paper-grain.webp");
-    background-size: 100% 64px, 512px 512px;
-    background-repeat: repeat, repeat;
+    background-size: 100% 64px, 100% 100%, 512px 512px;
+    background-repeat: repeat, no-repeat, repeat;
     color: var(--ts-text-light);
     color-scheme: light;
 }
