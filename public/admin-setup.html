@@ -158,16 +158,11 @@
         <p>Create a test admin account you can use to sign into the admin panel with email and password.</p>
 
         <div class="info">
-            Select an authorized admin email below and set a password to configure your credentials.
+            Enter your authorized admin email and set a password to configure your credentials.
         </div>
 
         <label for="email">Admin Email</label>
-        <select id="email" style="width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; color: #fff; font-size: 0.92rem; outline: none; margin-bottom: 1rem;">
-            <option value="official@teanbrisstudio.in" style="background:#111; color:#fff;">official@teanbrisstudio.in</option>
-            <option value="arfatansari039@gmail.com" style="background:#111; color:#fff;">arfatansari039@gmail.com</option>
-            <option value="teanbrisstudio@gmail.com" style="background:#111; color:#fff;">teanbrisstudio@gmail.com</option>
-            <option value="contact@teanbrisstudio.in" style="background:#111; color:#fff;">contact@teanbrisstudio.in</option>
-        </select>
+        <input type="email" id="email" placeholder="Enter admin email" autocomplete="username" required>
 
         <label>Set Password (min 6 characters)</label>
         <input type="password" id="password" placeholder="Enter a password" minlength="6">
@@ -215,6 +210,12 @@
                 return;
             }
 
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                msgEl.textContent = 'Enter a valid email address.';
+                msgEl.className = 'msg error';
+                return;
+            }
+
             if (password !== confirm) {
                 msgEl.textContent = 'Passwords do not match.';
                 msgEl.className = 'msg error';
@@ -229,7 +230,7 @@
                 await createUserWithEmailAndPassword(auth, email, password);
                 msgEl.textContent = 'Test admin account created successfully!';
                 msgEl.className = 'msg success';
-                credsEl.textContent = 'Account created. Sign in at admin.html with the email and password you just set. Do not share these credentials.';
+                credsEl.textContent = 'Account created. Sign in at /admin with the email and password you just set. Do not share these credentials.';
                 credsEl.style.display = 'block';
             } catch (error) {
                 if (error.code === 'auth/email-already-in-use') {
@@ -238,7 +239,7 @@
                         await signInWithEmailAndPassword(auth, email, password);
                         msgEl.textContent = 'Account already exists and your password works!';
                         msgEl.className = 'msg success';
-                        credsEl.textContent = 'Account exists and this password works. Sign in at admin.html.';
+                        credsEl.textContent = 'Account exists and this password works. Sign in at /admin.';
                         credsEl.style.display = 'block';
                     } catch (signInErr) {
                         msgEl.textContent = 'Account already exists but password does not match. Try a different password or use the one you set before.';

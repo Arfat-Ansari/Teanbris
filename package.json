@@ -10,6 +10,7 @@
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "build:optimized-assets": "node scripts/build-optimized-assets.js",
     "audit:website": "node scripts/website-audit.js",
+    "test:contact": "node --test tests/contact-delivery.test.js",
     "predeploy:check": "node scripts/predeploy-check.js"
   },
   "keywords": [

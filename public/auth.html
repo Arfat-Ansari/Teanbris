@@ -391,11 +391,11 @@
 
                 <button type="submit" class="vendor-login-btn" id="modal-submit-btn" style="width: 100%; border-radius: 8px; padding: 0.8rem; font-weight: 600; margin-top: 1rem; border: none; cursor: pointer; font-size: 1rem;">Complete Setup</button>
             </form>
-            <a class="profile-modal-skip" id="profile-modal-skip" href="/portal.html">Skip for now — go to portal</a>
+            <a class="profile-modal-skip" id="profile-modal-skip" href="/portal">Skip for now — go to portal</a>
         </div>
     </div>
     <!-- REAL LINK close — works even if JS fails -->
-    <a class="profile-modal-close" id="profile-modal-close" href="/portal.html" aria-label="Close and open portal">&times;</a>
+    <a class="profile-modal-close" id="profile-modal-close" href="/portal" aria-label="Close and open portal">&times;</a>
 
     <div class="vendor-login-wrapper">
         <section class="auth-story-panel" aria-labelledby="auth-story-title">
@@ -566,13 +566,13 @@
                     overlay.style.pointerEvents = 'none';
                 }
                 if (closeBtn) closeBtn.classList.remove('is-open');
-                window.location.href = '/portal.html';
+                window.location.href = '/portal';
             }
 
             window.openProfileSetupModal = function () {
                 try {
                     if (sessionStorage.getItem('teanbris_profile_modal_dismissed') === '1') {
-                        window.location.replace('/portal.html');
+                        window.location.replace('/portal');
                         return;
                     }
                 } catch (e) {}
@@ -585,7 +585,7 @@
                 var t = e.target;
                 if (!t || !t.closest) return;
                 if (t.closest('#profile-modal-close') || t.closest('#profile-modal-skip')) {
-                    // Let the native <a href="/portal.html"> work.
+                    // Let the native clean portal link work.
                     // Only mark dismissed + hide overlay (no preventDefault).
                     try { sessionStorage.setItem('teanbris_profile_modal_dismissed', '1'); } catch (err) {}
                     var overlay = qs('profile-modal-overlay');
@@ -626,12 +626,12 @@
             // New -> show modal
             // ============================================
             function getDestination(user, profile) {
-                const adminEmails = ["official@teanbrisstudio.in", "arfatansari039@gmail.com", "teanbrisstudio@gmail.com", "contact@teanbrisstudio.in"];
+                const adminEmails = ["official@teanbrisstudio.in"];
                 const email = (user && user.email) ? user.email.toLowerCase() : '';
-                if (adminEmails.includes(email) || (profile && (profile.role === 'admin' || profile.role === 'superadmin'))) {
-                    return '/admin.html';
+                if (adminEmails.includes(email)) {
+                    return '/admin';
                 }
-                return '/portal.html';
+                return '/portal';
             }
 
             async function ensureProfileAndRedirect(user) {
@@ -668,7 +668,7 @@
                 }
             }
 
-            // Close/Skip are real <a href="/portal.html"> links — no preventDefault here.
+            // Close/Skip use clean portal links — no preventDefault here.
 
             // ============================================
             // Post-Auth Modal Form Handle
@@ -985,7 +985,7 @@
     </script>
     <script id="profile-close-fallback">
         document.addEventListener('DOMContentLoaded', function () {
-            // Native links already go to /portal.html.
+            // Native links already go to /portal.
             // Just remember dismissal so the modal does not immediately re-open.
             document.addEventListener('click', function (e) {
                 var t = e.target && e.target.closest ? e.target.closest('#profile-modal-close, #profile-modal-skip') : null;

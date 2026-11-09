@@ -75,7 +75,7 @@ filesToSync.forEach(file => {
     }
 });
 
-const directoriesToSync = ['account', 'assets'];
+const directoriesToSync = ['account', 'assets', 'driver-images'];
 directoriesToSync.forEach((directory) => {
     const sourceDirectory = path.join(srcDir, directory);
     const destinationDirectory = path.join(destDir, directory);

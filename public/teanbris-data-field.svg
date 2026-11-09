@@ -1,57 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Teanbris data field</title>
-  <desc id="desc">An abstract map of connected data routes, review points, and approved outputs.</desc>
+  <desc id="desc">An abstract representation of connected data workflows and verification paths.</desc>
   <defs>
     <linearGradient id="route" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#76d9f7" stop-opacity=".06"/>
-      <stop offset=".52" stop-color="#76d9f7" stop-opacity=".82"/>
-      <stop offset="1" stop-color="#99e8c2" stop-opacity=".12"/>
+      <stop offset="0" stop-color="#76d9f7" stop-opacity=".04"/>
+      <stop offset=".5" stop-color="#76d9f7" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#99e8c2" stop-opacity=".06"/>
     </linearGradient>
-    <radialGradient id="node" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#b7eeff" stop-opacity=".92"/>
-      <stop offset=".28" stop-color="#76d9f7" stop-opacity=".52"/>
-      <stop offset="1" stop-color="#76d9f7" stop-opacity="0"/>
+    <radialGradient id="ambient-glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#143647" stop-opacity=".32"/>
+      <stop offset="55%" stop-color="#0a1824" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#071018" stop-opacity="0"/>
     </radialGradient>
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="20"/>
-    </filter>
-    <pattern id="micro" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#c8e9f4" stroke-opacity=".055"/>
-      <circle cx="0" cy="0" r="1.3" fill="#c8e9f4" fill-opacity=".16"/>
-    </pattern>
   </defs>
   <rect width="1600" height="1000" fill="#071018"/>
-  <rect width="1600" height="1000" fill="url(#micro)"/>
-  <g fill="none" stroke="#76d9f7" stroke-opacity=".11">
+  <rect width="1600" height="1000" fill="url(#ambient-glow)"/>
+  <!-- Smooth organic wavy lines with soft opacity (no square grids, no wireframe lines) -->
+  <g fill="none" stroke="#76d9f7" stroke-opacity=".09" stroke-width="1.2">
     <path d="M-120 870C220 670 220 180 610 280s280 510 760 350 460-550 650-480"/>
     <path d="M-80 940C270 760 310 280 650 360s310 460 720 330 500-490 670-400"/>
     <path d="M-20 1000C320 850 420 390 720 440s350 390 700 300 520-410 700-300"/>
     <path d="M210-120C330 120 390 190 620 220s440-170 700 10 260 450 540 470"/>
   </g>
-  <g fill="none" stroke="url(#route)" stroke-width="2">
+  <g fill="none" stroke="url(#route)" stroke-width="1.6" stroke-opacity=".45">
     <path d="M170 700C380 700 380 470 580 470S760 610 940 610s210-320 430-320"/>
     <path d="M580 470C700 470 710 320 870 320s190 90 320 90"/>
     <path d="M940 610C1070 610 1090 760 1270 760h230"/>
-  </g>
-  <g fill="#071018" stroke="#76d9f7" stroke-width="2">
-    <circle cx="170" cy="700" r="8"/>
-    <circle cx="580" cy="470" r="10"/>
-    <circle cx="870" cy="320" r="8"/>
-    <circle cx="940" cy="610" r="10"/>
-    <circle cx="1190" cy="410" r="8"/>
-    <circle cx="1270" cy="760" r="8"/>
-    <circle cx="1370" cy="290" r="10"/>
-    <circle cx="1500" cy="760" r="10"/>
-  </g>
-  <g filter="url(#soft)">
-    <circle cx="580" cy="470" r="70" fill="url(#node)"/>
-    <circle cx="940" cy="610" r="82" fill="url(#node)"/>
-    <circle cx="1370" cy="290" r="92" fill="url(#node)"/>
-  </g>
-  <g fill="#99e8c2">
-    <circle cx="580" cy="470" r="4"/>
-    <circle cx="940" cy="610" r="4"/>
-    <circle cx="1370" cy="290" r="4"/>
-    <circle cx="1500" cy="760" r="4"/>
   </g>
 </svg>

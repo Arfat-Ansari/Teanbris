@@ -17,6 +17,15 @@ function cleanText(value, maxLength) {
     return String(value || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLength);
 }
 
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function isRateLimited(ip) {
     const now = Date.now();
     const current = (attemptsByIp.get(ip) || []).filter((time) => now - time < RATE_WINDOW_MS);
@@ -36,14 +45,13 @@ async function storeSubmission(record) {
     if (!getApps().length) {
         initializeApp({ credential: cert(JSON.parse(serviceAccountJson)) });
     }
-    await getFirestore().collection('contact-submissions').add({
+    return getFirestore().collection('contact-submissions').add({
         ...record,
         submittedAt: FieldValue.serverTimestamp(),
         source: 'website-contact-form',
         status: 'new',
         deliveryStatus: 'stored-netlify'
     });
-    return true;
 }
 
 exports.handler = async (event, context) => {
@@ -114,11 +122,11 @@ exports.handler = async (event, context) => {
             return {
                 statusCode: 400,
                 headers,
-                body: JSON.stringify({ success: false, message: 'Please fill in all required fields.' })
+                body: JSON.stringify({ success: false, message: 'Please fill in your name, a valid email, and your project details.' })
             };
         }
 
-        // Prevent header injection logic (though nodemailer is safe from this natively)
+        // Prevent header injection logic
         if (/[\r\n]/.test(name) || /[\r\n]/.test(email)) {
             return {
                 statusCode: 400,
@@ -128,73 +136,130 @@ exports.handler = async (event, context) => {
         }
 
         let stored = false;
+        let storedRef = null;
         try {
-            stored = await storeSubmission({ name, email, phone, service, message });
+            storedRef = await storeSubmission({ name, email, phone, service, message });
+            stored = Boolean(storedRef);
         } catch (storeError) {
-            console.error('Failed to store contact submission:', storeError.message);
+            console.warn('Failed to store contact submission:', storeError.message);
         }
 
-        const ip_address = event.headers['client-ip'] || 'Unknown';
+        const ip_address = event.headers['client-ip'] || event.headers['x-forwarded-for'] || 'Unknown';
         const timestamp = new Date().toISOString();
 
-        // 6. Hostinger SMTP Configuration
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.hostinger.com',
-            port: 465,
-            secure: true, // true for port 465, false for other ports
-            auth: {
-                user: process.env.SMTP_USER || 'official@teanbrisstudio.in', 
-                pass: process.env.SMTP_PASS // Need to set this in Netlify Environment Variables
+        // 6. Resend & SMTP Dispatch
+        let emailSent = false;
+        let emailProvider = null;
+
+        // Try Resend first (https://resend.com)
+        const resendApiKey = process.env.RESEND_API_KEY;
+        if (resendApiKey) {
+            try {
+                const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+                const toEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
+                const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
+
+                const resendResponse = await fetch('https://api.resend.com/emails', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${resendApiKey.trim()}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        from: `Teanbris Studio <${fromEmail}>`,
+                        to: [toEmail],
+                        reply_to: email,
+                        subject: `New Contact: ${name} — ${service}`,
+                        html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;padding:28px;color:#111">
+                            <h2 style="font-size:20px;margin-bottom:16px;">New website inquiry</h2>
+                            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+                            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                            <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
+                            <p><strong>Service:</strong> ${escapeHtml(service)}</p>
+                            <p><strong>IP:</strong> ${escapeHtml(ip_address)}</p>
+                            <p><strong>Timestamp:</strong> ${timestamp}</p>
+                            <hr style="margin:20px 0;border:0;border-top:1px solid #eee;">
+                            <div style="line-height:1.6;font-size:15px;">${safeMessage}</div>
+                        </div>`
+                    })
+                });
+
+                if (resendResponse.ok) {
+                    const resendData = await resendResponse.json().catch(() => ({}));
+                    emailSent = true;
+                    emailProvider = 'resend';
+                    console.log('[contact] Email delivered via Resend:', resendData.id);
+                } else {
+                    const errBody = await resendResponse.text().catch(() => '');
+                    console.warn('[contact] Resend API rejected email:', resendResponse.status, errBody);
+                }
+            } catch (resendError) {
+                console.warn('[contact] Resend request exception:', resendError.message);
             }
-        });
+        }
 
-        const subject = `New Contact Form Submission - ${service}`;
-        const text = `You have received a new contact form submission.
+        // Fallback to Hostinger SMTP if Resend didn't send and SMTP_PASS is configured
+        if (!emailSent && process.env.SMTP_PASS) {
+            try {
+                const transporter = nodemailer.createTransport({
+                    host: 'smtp.hostinger.com',
+                    port: 465,
+                    secure: true,
+                    auth: {
+                        user: process.env.SMTP_USER || 'official@teanbrisstudio.in',
+                        pass: process.env.SMTP_PASS
+                    }
+                });
 
-=======================================
-Name       : ${name}
-Email      : ${email}
-Phone      : ${phone || 'N/A'}
-Capability : ${service}
-=======================================
+                const mailOptions = {
+                    from: 'official@teanbrisstudio.in',
+                    to: process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in',
+                    replyTo: email,
+                    subject: `New Contact Form Submission - ${service}`,
+                    text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nService: ${service}\nMessage:\n${message}\n\nIP: ${ip_address}\nTime: ${timestamp}`
+                };
 
-Message:
-${message}
+                const info = await transporter.sendMail(mailOptions);
+                emailSent = true;
+                emailProvider = 'smtp';
+                console.log('[contact] Email delivered via SMTP:', info.messageId);
+            } catch (smtpError) {
+                console.warn('[contact] SMTP fallback error:', smtpError.message);
+            }
+        }
 
-=======================================
-Technical Details:
-IP Address : ${ip_address}
-Timestamp  : ${timestamp}
-`;
+        if (storedRef && emailSent) {
+            await storedRef.update({
+                deliveryStatus: 'emailed',
+                emailedAt: FieldValue.serverTimestamp()
+            }).catch((error) => console.warn('[contact] Email sent but delivery status update failed:', error.message));
+        }
 
-        const mailOptions = {
-            from: 'official@teanbrisstudio.in',
-            to: 'official@teanbrisstudio.in',
-            replyTo: email,
-            subject: subject,
-            text: text
-        };
-
-        // 7. Verify SMTP password exists
-        if (!process.env.SMTP_PASS) {
-            console.error("Missing SMTP_PASS environment variable in Netlify!");
+        if (!stored && !emailSent) {
             return {
-                statusCode: 500,
+                statusCode: 503,
                 headers,
                 body: JSON.stringify({
                     success: false,
-                    message: 'Server configuration error. Contact administrator.'
+                    stored: false,
+                    emailed: false,
+                    message: 'We could not save or email your message. Please try again or email official@teanbrisstudio.in.'
                 })
             };
         }
 
-        // 8. Send Email
-        await transporter.sendMail(mailOptions);
-
         return {
             statusCode: 200,
             headers,
-            body: JSON.stringify({ success: true, stored, message: 'Message sent successfully. We will get back to you soon.' })
+            body: JSON.stringify({
+                success: true,
+                stored,
+                emailed: emailSent,
+                provider: emailProvider,
+                message: stored
+                    ? 'Your message has been received. Our team will review it shortly.'
+                    : 'Your message was emailed to our team. We will review it shortly.'
+            })
         };
     } catch (error) {
         console.error('Error processing contact form:', error);
@@ -203,7 +268,7 @@ Timestamp  : ${timestamp}
             headers,
             body: JSON.stringify({
                 success: false,
-                message: 'Failed to send message. Please try again or email us directly at official@teanbrisstudio.in'
+                message: 'Failed to process request. Please email us directly at official@teanbrisstudio.in'
             })
         };
     }

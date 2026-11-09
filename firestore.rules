@@ -10,10 +10,7 @@ service cloud.firestore {
         && request.auth.token != null
         && 'email' in request.auth.token
         && request.auth.token.email.lower() in [
-          'official@teanbrisstudio.in',
-          'arfatansari039@gmail.com',
-          'teanbrisstudio@gmail.com',
-          'contact@teanbrisstudio.in'
+          'official@teanbrisstudio.in'
         ];
     }
 
@@ -25,9 +22,17 @@ service cloud.firestore {
       return signedIn() && resource.data.userId == request.auth.uid;
     }
 
+    function hasSafeContributorRole() {
+      return !('role' in request.resource.data)
+        || request.resource.data.role in [
+          'individual', 'vendor', 'company', 'contributor'
+        ];
+    }
+
     match /contact-submissions/{docId} {
       allow create: if request.resource.data.keys().hasOnly([
-          'name', 'email', 'phone', 'service', 'message', 'submittedAt',
+          'name', 'email', 'phone', 'service', 'company', 'message',
+          'submittedAt', 'timestamp', 'clientTimestamp', 'userAgent',
           'source', 'status', 'deliveryStatus'
         ])
         && request.resource.data.name is string
@@ -36,13 +41,35 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 180
         && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
-        && request.resource.data.phone is string
-        && request.resource.data.phone.size() <= 40
-        && request.resource.data['service'] is string
-        && request.resource.data['service'].size() <= 120
+        && (!('phone' in request.resource.data)
+          || request.resource.data.phone == null
+          || (request.resource.data.phone is string && request.resource.data.phone.size() <= 40))
+        && (!('service' in request.resource.data)
+          || request.resource.data['service'] == null
+          || (request.resource.data['service'] is string && request.resource.data['service'].size() <= 120))
+        && (!('company' in request.resource.data)
+          || request.resource.data.company == null
+          || (request.resource.data.company is string && request.resource.data.company.size() <= 120))
+        && (!('userAgent' in request.resource.data)
+          || request.resource.data.userAgent == null
+          || (request.resource.data.userAgent is string && request.resource.data.userAgent.size() <= 300))
+        && (!('timestamp' in request.resource.data)
+          || request.resource.data.timestamp == null
+          || request.resource.data.timestamp is timestamp
+          || (request.resource.data.timestamp is string && request.resource.data.timestamp.size() <= 60)
+          || request.resource.data.timestamp is number)
+        && (!('clientTimestamp' in request.resource.data)
+          || request.resource.data.clientTimestamp == null
+          || (request.resource.data.clientTimestamp is string && request.resource.data.clientTimestamp.size() <= 60)
+          || request.resource.data.clientTimestamp is timestamp
+          || request.resource.data.clientTimestamp is number)
+        && (!('submittedAt' in request.resource.data)
+          || request.resource.data.submittedAt == null
+          || request.resource.data.submittedAt is timestamp
+          || (request.resource.data.submittedAt is string && request.resource.data.submittedAt.size() <= 60))
         && request.resource.data.message is string
         && request.resource.data.message.size() >= 20
-        && request.resource.data.message.size() <= 2000
+        && request.resource.data.message.size() <= 4000
         && request.resource.data.source == 'website-contact-form'
         && request.resource.data.status == 'new'
         && request.resource.data.deliveryStatus == 'stored-client-fallback';
@@ -50,7 +77,8 @@ service cloud.firestore {
     }
 
     match /registrations/{userId} {
-      allow create, update: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin()
+        || (isOwner(userId) && hasSafeContributorRole());
       allow read: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
     }
@@ -71,7 +99,9 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow create, read, update: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin()
+        || (isOwner(userId) && hasSafeContributorRole());
+      allow read: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
     }
 

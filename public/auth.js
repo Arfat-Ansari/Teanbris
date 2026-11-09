@@ -26,10 +26,7 @@ function getStorageModule() { return window._storageModule; }
 function getStorage() { return window._storage; }
 
 const SUPER_ADMIN_EMAILS = [
-  "official@teanbrisstudio.in",
-  "arfatansari039@gmail.com",
-  "teanbrisstudio@gmail.com",
-  "contact@teanbrisstudio.in"
+  "official@teanbrisstudio.in"
 ];
 
 function isSuperAdminEmail(email) {
@@ -71,7 +68,7 @@ async function guardPage(requiredRole, onAllowed) {
   
   authMod.onAuthStateChanged(getAuth(), async function (user) {
     if (!user) {
-      window.location.href = "/auth.html?redirect=" + encodeURIComponent(window.location.pathname);
+      window.location.href = "/auth?redirect=" + encodeURIComponent(window.location.pathname);
       return;
     }
 
@@ -95,8 +92,8 @@ async function guardPage(requiredRole, onAllowed) {
         profile.role = "superadmin";
       }
 
-      if (requiredRole === "admin" && profile.role !== "admin" && profile.role !== "superadmin") {
-        window.location.href = "/portal.html";
+      if (requiredRole === "admin" && !isSuper) {
+        window.location.href = "/portal";
         return;
       }
 
@@ -107,7 +104,7 @@ async function guardPage(requiredRole, onAllowed) {
       console.error("[auth] Guard check error:", err);
       // Fail closed for admin pages — never grant elevated access on error.
       if (requiredRole === "admin") {
-        window.location.href = "/portal.html";
+        window.location.href = "/portal";
         return;
       }
       if (typeof onAllowed === "function") {
@@ -122,7 +119,7 @@ async function signOutUser() {
   await waitForFirebase();
   const authMod = getAuthModule();
   await authMod.signOut(getAuth());
-  window.location.href = "/auth.html";
+  window.location.href = "/auth";
 }
 
 window.guardPage = guardPage;

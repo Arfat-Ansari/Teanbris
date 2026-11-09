@@ -233,7 +233,7 @@ function getStaticCacheControl(filePath) {
 
     const ext = path.extname(filePath).toLowerCase();
 
-    if (ext === '.html') return 'public, max-age=1800, stale-while-revalidate=86400';
+    if (ext === '.html') return 'public, max-age=0, must-revalidate';
     if (ext === '.css' || ext === '.js') return 'public, max-age=2592000, stale-while-revalidate=86400';
     if (['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.ico'].includes(ext)) {
         return 'public, max-age=31536000, immutable';
@@ -243,6 +243,18 @@ function getStaticCacheControl(filePath) {
     if (ext === '.xml' || ext === '.txt' || ext === '.json') return 'public, max-age=86400';
     return 'public, max-age=3600, stale-while-revalidate=86400';
 }
+
+// Keep user-facing URLs canonical even when an old bookmark contains .html.
+app.use((req, res, next) => {
+    if (!['GET', 'HEAD'].includes(req.method) || !/\.html$/i.test(req.path)) return next();
+    if (/^\/google[a-z0-9]+\.html$/i.test(req.path) || req.path === '/404.html') return next();
+
+    let cleanPath = req.path.replace(/\/index\.html$/i, '').replace(/\.html$/i, '');
+    if (!cleanPath) cleanPath = '/';
+    const queryIndex = req.originalUrl.indexOf('?');
+    const queryString = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+    return res.redirect(301, `${cleanPath}${queryString}`);
+});
 
 app.use(express.static(staticRoot, {
     etag: true,
@@ -316,13 +328,28 @@ function escapeHtml(value) {
 
 function saveMessage(data) {
     const messages = readJsonArray(files.messages);
+    const submittedAt = new Date().toISOString();
     const record = {
-        id: Date.now().toString(),
-        receivedAt: new Date().toISOString(),
+        id: crypto.randomUUID(),
+        receivedAt: submittedAt,
+        submittedAt,
+        status: 'new',
+        source: 'local-contact-api',
+        deliveryStatus: 'stored-local',
         ...data
     };
     messages.unshift(record);
     writeJsonArray(files.messages, messages.slice(0, 100));
+    return record;
+}
+
+function markMessageEmailed(id) {
+    const messages = readJsonArray(files.messages);
+    const record = messages.find((message) => message.id === id);
+    if (!record) return;
+    record.deliveryStatus = 'emailed';
+    record.emailedAt = new Date().toISOString();
+    writeJsonArray(files.messages, messages);
 }
 
 const rateLimitStore = new Map();
@@ -398,34 +425,20 @@ async function sendResendEmail(options) {
 // ============================================
 // API Routes
 // ============================================
-app.post('/api/login', rateLimit({ windowMs: 10 * 60 * 1000, max: 25, label: 'login' }), (req, res) => {
-    const username = String(req.body?.username || '');
-    const password = String(req.body?.password || '');
+// Local-only contact inbox used by the admin panel during development.
+// Production submissions are stored in Firestore and read directly by admins.
+function isLocalDevelopmentRequest(req) {
+    const host = String(req.hostname || '').toLowerCase();
+    const remoteAddress = String(req.socket.remoteAddress || '').toLowerCase();
+    return process.env.NODE_ENV !== 'production'
+        && (host === 'localhost' || host === '127.0.0.1' || host === '::1')
+        && (remoteAddress === '127.0.0.1' || remoteAddress === '::1' || remoteAddress === '::ffff:127.0.0.1');
+}
 
-    const validUser = process.env.ADMIN_USER || 'admin';
-    const validPass = process.env.ADMIN_PASS || 'admin123';
-
-    if (username === validUser && password === validPass) {
-        return res.json({
-            success: true,
-            token: 'teanbris-access-granted',
-            message: 'Authentication Successful'
-        });
+app.get('/api/dev/contact-submissions', (req, res) => {
+    if (!isLocalDevelopmentRequest(req)) {
+        return res.status(404).json({ success: false });
     }
-
-    return res.status(401).json({
-        success: false,
-        message: 'Access Denied: Invalid Credentials'
-    });
-});
-
-app.get('/api/messages', (req, res) => {
-    const token = req.headers['x-access-token'];
-    const validTokens = ['teanbris-access-granted', 'supabase-authenticated'];
-    if (!validTokens.includes(token)) {
-        return res.status(401).json({ success: false });
-    }
-
     const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 500);
     const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
     const allMessages = readJsonArray(files.messages);
@@ -437,6 +450,35 @@ app.get('/api/messages', (req, res) => {
         offset,
         messages: allMessages.slice(offset, offset + limit)
     });
+});
+
+app.patch('/api/dev/contact-submissions/:id', (req, res) => {
+    if (!isLocalDevelopmentRequest(req)) {
+        return res.status(404).json({ success: false });
+    }
+
+    const status = sanitizeText(req.body?.status, 20).toLowerCase();
+    if (!['new', 'reviewed'].includes(status)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Status must be new or reviewed.'
+        });
+    }
+
+    const messages = readJsonArray(files.messages);
+    const index = messages.findIndex((message) => String(message.id) === String(req.params.id));
+    if (index < 0) {
+        return res.status(404).json({ success: false, message: 'Contact submission not found.' });
+    }
+
+    messages[index] = {
+        ...messages[index],
+        status,
+        reviewedAt: status === 'reviewed' ? new Date().toISOString() : null
+    };
+    writeJsonArray(files.messages, messages);
+
+    return res.json({ success: true, submission: messages[index] });
 });
 
 app.get('/api/health', (req, res) => {
@@ -465,6 +507,7 @@ app.get('/api/metrics', (req, res) => {
 });
 
 app.post('/api/contact', rateLimit({ windowMs: 15 * 60 * 1000, max: 10, label: 'contact' }), async (req, res) => {
+    let storedRecord = null;
     try {
         const honeypot = sanitizeText(req.body?.website, 120);
         const formStartedAt = Number(req.body?.formStartedAt || 0);
@@ -517,13 +560,16 @@ app.post('/api/contact', rateLimit({ windowMs: 15 * 60 * 1000, max: 10, label: '
             });
         }
 
-        saveMessage({ name, email, phone, service, message });
+        storedRecord = saveMessage({ name, email, phone, service, message });
 
         if (!process.env.RESEND_API_KEY) {
             console.warn('[contact] RESEND_API_KEY missing. Stored message without outbound email.');
             return res.json({
                 success: true,
+                stored: true,
+                emailed: false,
                 queued: true,
+                submissionId: storedRecord.id,
                 message: 'Thank you. Your message has been saved and our team will review it shortly.'
             });
         }
@@ -594,7 +640,7 @@ ${submittedAt}
         `;
 
         // Setup From Email properly - Resend requires verified domain or official@teanbrisstudio.in
-        const fromEmail = process.env.EMAIL_USER || 'official@teanbrisstudio.in';
+        const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
         const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
         
         await sendResendEmail({
@@ -607,45 +653,33 @@ ${submittedAt}
         });
 
         console.log(`[contact] Email sent via Resend to ${toAdminEmail}`);
-
         try {
-            await sendResendEmail({
-                from: `Teanbris Studio <${fromEmail}>`,
-                to: [email],
-                subject: 'Thank you for contacting Teanbris Studio',
-                html: `
-                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #0a0a0a; color: #f5f5f5;">
-                        <div style="text-align: center; margin-bottom: 30px;">
-                            <h1 style="color: #f5f5f5; margin: 0; font-size: 24px;">Thank You, ${safeName}!</h1>
-                        </div>
-                        <div style="background: #111; padding: 25px; border-radius: 8px;">
-                            <p style="color: #ccc; line-height: 1.8; margin: 0 0 15px 0;">
-                                We've received your message and will get back to you within 24-48 hours.
-                            </p>
-                            <p style="color: #888; line-height: 1.6; margin: 0;">
-                                In the meantime, feel free to explore our services or connect with us on LinkedIn.
-                            </p>
-                        </div>
-                        <div style="text-align: center; padding-top: 25px;">
-                            <p style="color: #666; font-size: 13px; margin: 0;">From Darkness to Clarity</p>
-                            <p style="color: #555; font-size: 12px; margin-top: 10px;">Teanbris Studio - Delhi, India</p>
-                        </div>
-                    </div>
-                `
-            });
-        } catch (confirmationErr) {
-            console.warn('[contact] Confirmation email failed (non-critical):', confirmationErr.message);
+            markMessageEmailed(storedRecord.id);
+        } catch (recordError) {
+            console.warn('[contact] Email sent but local delivery status could not be updated:', recordError.message);
         }
 
         return res.json({
             success: true,
+            stored: true,
+            emailed: true,
+            submissionId: storedRecord.id,
             message: 'Thank you! Your message has been sent successfully.'
         });
     } catch (error) {
         console.error('[contact] Error sending email:', error.message);
+        if (storedRecord) {
+            return res.json({
+                success: true,
+                stored: true,
+                emailed: false,
+                submissionId: storedRecord.id,
+                message: 'Your message was saved. Email notification is temporarily unavailable, but the inquiry is visible in the admin panel.'
+            });
+        }
         return res.status(500).json({
             success: false,
-            message: 'Email Error: ' + error.message
+            message: 'We could not save your message. Please try again.'
         });
     }
 });

@@ -14,9 +14,20 @@
         document.body.classList.add('ts-motion-complete');
     }
 
+    function prepareHeroTitle() {
+        document.querySelectorAll('.ts-hero-title .line').forEach((line) => {
+            if (line.querySelector('.line-inner')) return;
+            const inner = document.createElement('span');
+            inner.className = 'line-inner';
+            while (line.firstChild) inner.appendChild(line.firstChild);
+            line.appendChild(inner);
+        });
+    }
+
     function startHero() {
         if (started) return;
         started = true;
+        prepareHeroTitle();
         if (reducedMotion.matches) {
             finishHero();
             return;
@@ -28,6 +39,39 @@
                 document.body.classList.add('ts-hero-motion-run');
                 settleTimer = window.setTimeout(finishHero, 900);
             });
+        });
+    }
+
+    function initWordReveal() {
+        const heading = document.querySelector('[data-word-reveal]');
+        if (!heading) return;
+        const phrase = heading.textContent.trim();
+        heading.textContent = '';
+        heading.setAttribute('aria-label', phrase);
+        phrase.split(/\s+/).forEach((word, index, words) => {
+            const span = document.createElement('span');
+            span.className = 'ts-word';
+            span.textContent = word;
+            span.setAttribute('aria-hidden', 'true');
+            span.style.setProperty('--word-index', index);
+            heading.appendChild(span);
+            if (index < words.length - 1) heading.appendChild(document.createTextNode(' '));
+        });
+        heading.classList.add('ts-word-ready');
+
+        if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+            heading.classList.add('is-visible');
+            return;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            heading.classList.add('is-visible');
+            observer.disconnect();
+        }, { rootMargin: '0px 0px -18% 0px', threshold: .2 });
+        observer.observe(heading);
+        reducedMotion.addEventListener?.('change', (event) => {
+            if (event.matches) heading.classList.add('is-visible');
         });
     }
 
@@ -210,6 +254,7 @@
     });
 
     function init() {
+        initWordReveal();
         startHero();
         initDataObject();
     }

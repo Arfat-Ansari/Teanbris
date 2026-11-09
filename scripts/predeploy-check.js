@@ -14,6 +14,11 @@ const founder = read('public/arfat-ansari.html');
 const shell = read('public/site-shell-2026.js');
 const chatbot = read('public/chatbot.js');
 const portal = read('public/portal.js');
+const projects = read('public/projects.html');
+const admin = read('public/admin.html');
+const adminSetup = read('public/admin-setup.html');
+const firestoreRules = read('firestore.rules');
+const storageRules = read('storage.rules');
 const sitemap = read('public/sitemap.xml');
 const robots = read('public/robots.txt');
 const firebase = JSON.parse(read('firebase.json'));
@@ -25,6 +30,25 @@ check(robots.includes('Sitemap: https://teanbrisstudio.in/sitemap.xml'), 'Robots
 check(!chatbot.includes('nvapi-'), 'No NVIDIA credential is present in browser code');
 check(chatbot.includes('escapeHtml(text)'), 'Chatbot output is HTML-escaped');
 check(!portal.includes('/api/drive/upload') && portal.includes('uploadPortalFile'), 'Portal uses Firebase Storage rather than dead Express upload route');
+check(!/id="admin-email"[^>]*placeholder="official@teanbrisstudio\.in"/i.test(admin) &&
+  !admin.includes('admin-allowed-email') &&
+  !adminSetup.includes('official@teanbrisstudio.in'),
+  'Admin address is not displayed in sign-in or setup UI');
+check([firestoreRules, storageRules].every(rules =>
+  rules.includes("'official@teanbrisstudio.in'") &&
+  !/arfat[a-z0-9._-]*@|contact@teanbrisstudio\.in|teanbrisstudio@gmail\.com/i.test(rules)),
+  'Firebase admin rules allow only the official account');
+check(firestoreRules.includes('function hasSafeContributorRole()') &&
+  (firestoreRules.match(/isOwner\(userId\) && hasSafeContributorRole\(\)/g) || []).length === 2,
+  'Contributor profile writes cannot grant an admin role');
+const projectImageDir = path.join(root, 'public', 'driver-images', 'web');
+check(!projects.includes('02-indic-speech-studio-recording') &&
+  !fs.existsSync(path.join(projectImageDir, '02-indic-speech-studio-recording.webp')) &&
+  !fs.existsSync(path.join(projectImageDir, '02-indic-speech-studio-recording-mobile.webp')),
+  'Removed speech image is absent from project cards and public assets');
+check(['05-voice-agent-conversational-eval.webp', '05-voice-agent-conversational-eval-mobile.webp']
+  .every(file => fs.existsSync(path.join(projectImageDir, file))),
+  'Replacement project image has desktop and mobile variants');
 check(firebase.hosting.cleanUrls === true, 'Firebase clean URLs are enabled');
 check(!firebase.hosting.rewrites.some(item => item.source === '**'), 'No soft-404 catch-all rewrite exists');
 const globalHeaders = firebase.hosting.headers.find(item => item.source === '**')?.headers || [];

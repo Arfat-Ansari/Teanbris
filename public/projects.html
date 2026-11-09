@@ -45,7 +45,7 @@
 
     <!-- Studio Global Stylesheet (Restores full site footer & design tokens) -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="site-system-2026.css?v=3">
+    <link rel="stylesheet" href="site-system-2026.css?v=5">
 
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -505,6 +505,40 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            overflow: hidden;
+        }
+
+        .project-card-media {
+            position: relative;
+            display: block;
+            width: auto;
+            height: 190px;
+            margin: -1.5rem -1.5rem 1.35rem;
+            overflow: hidden;
+            background: #0c151e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .project-card-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 45%, rgba(6, 10, 16, .56) 100%);
+            pointer-events: none;
+        }
+
+        .project-card-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            filter: saturate(.82) contrast(1.03) brightness(.86);
+            transition: transform 420ms cubic-bezier(.23, 1, .32, 1), filter 220ms ease;
+        }
+
+        .project-card:hover .project-card-media img {
+            transform: scale(1.025);
+            filter: saturate(.9) contrast(1.04) brightness(.91);
         }
 
         .project-card:hover {
@@ -902,7 +936,7 @@
                     <a href="/auth" class="nav-link-btn nav-link-primary">Register</a>
                 </div>
                 <!-- Dashboard link — shown to logged-in users -->
-                <a href="/portal.html" class="nav-dashboard-link" id="dashboard-link" style="display:none;">Dashboard &rarr;</a>
+                <a href="/portal" class="nav-dashboard-link" id="dashboard-link" style="display:none;">Dashboard &rarr;</a>
             </div>
         </div>
     </nav>
@@ -1043,7 +1077,7 @@
             </div>
 
             <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-                <a href="/portal.html" class="apply-form-submit" style="display: inline-block; text-decoration: none; padding: 0.7rem 1.4rem; font-size: 0.88rem; width: auto; margin: 0;">Open Contributor Portal &rarr;</a>
+                <a href="/portal" class="apply-form-submit" style="display: inline-block; text-decoration: none; padding: 0.7rem 1.4rem; font-size: 0.88rem; width: auto; margin: 0;">Open Contributor Portal &rarr;</a>
                 <button type="button" id="app-success-close-btn" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 500; cursor: pointer;">Close</button>
             </div>
         </div>
@@ -1187,7 +1221,7 @@
                 userInfo.style.display = 'flex';
                 dashboardLink.style.display = 'inline-block';
 
-                const isAdmin = user.email === 'official@teanbrisstudio.in' || user.email === 'arfatansari039@gmail.com';
+                const isAdmin = user.email === 'official@teanbrisstudio.in';
 
                 try {
                     const snap = await getDoc(doc(db, 'users', user.uid));
@@ -1202,26 +1236,26 @@
                             badge.textContent = typeLabels[userData.type] || userData.type;
                             badge.classList.add('badge-type-' + userData.type);
                         }
-                        if (isAdmin || userData.role === 'admin') {
-                            dashboardLink.href = '/admin.html';
+                        if (isAdmin) {
+                            dashboardLink.href = '/admin';
                             dashboardLink.textContent = 'Admin Cockpit →';
                         } else {
-                            dashboardLink.href = '/portal.html';
+                            dashboardLink.href = '/portal';
                             dashboardLink.textContent = 'Dashboard →';
                         }
                     } else {
                         document.getElementById('user-name-display').textContent = user.displayName || user.email.split('@')[0];
                         if (isAdmin) {
-                            dashboardLink.href = '/admin.html';
+                            dashboardLink.href = '/admin';
                             dashboardLink.textContent = 'Admin Cockpit →';
                         } else {
-                            dashboardLink.href = '/portal.html';
+                            dashboardLink.href = '/portal';
                             dashboardLink.textContent = 'Dashboard →';
                         }
                     }
                 } catch (e) {
                     console.error('User data error:', e);
-                    dashboardLink.href = isAdmin ? '/admin.html' : '/portal.html';
+                    dashboardLink.href = isAdmin ? '/admin' : '/portal';
                     dashboardLink.textContent = isAdmin ? 'Admin Cockpit →' : 'Dashboard →';
                 }
             } else {
@@ -1384,9 +1418,36 @@
                 }).join('');
 
                 const date = formatTimestamp(project.createdAt);
+                const category = String(project.category || project.workType || '').toLowerCase();
+                const isSpeechProject = category.includes('speech') || category.includes('voice') || category.includes('recording');
+                const isVisionProject = category.includes('vision') || category.includes('image') || category.includes('bounding');
+                const isTextProject = category.includes('rlhf') || category.includes('evaluation') || category.includes('nlp');
+                const isTranscriptionProject = category.includes('transcription') || category.includes('ocr');
+                const imageBase = isSpeechProject
+                    ? '05-voice-agent-conversational-eval'
+                    : isVisionProject
+                        ? '07-retail-shelf-object-detection'
+                        : isTextProject
+                            ? '09-rlhf-side-by-side-prompt-ranking'
+                            : isTranscriptionProject
+                                ? '18-indic-language-handwritten-digitization'
+                                : '13-consensus-review-dispute-adjudication';
+                const imageAlt = isSpeechProject
+                    ? 'People working with audio and laptops in a collaborative session'
+                    : isVisionProject
+                        ? 'Retail product imagery prepared for object detection review'
+                        : isTextProject
+                            ? 'Reviewer comparing model responses for a preference-ranking task'
+                            : isTranscriptionProject
+                                ? 'Handwritten Indic language material prepared for digitization'
+                                : 'Reviewers resolving a data quality decision together';
 
                 return `
                     <div class="project-card" data-project-id="${escapeHtml(project.id)}">
+                        <picture class="project-card-media">
+                            <source media="(max-width: 760px)" srcset="driver-images/web/${imageBase}-mobile.webp">
+                            <img src="driver-images/web/${imageBase}.webp" alt="${imageAlt}" width="1376" height="768" loading="lazy" decoding="async">
+                        </picture>
                         <div class="project-card-header">
                             <h3 class="project-card-title">${escapeHtml(project.name || project.title || 'Data Task')}</h3>
                             <span class="project-status-badge ${statusClass}">${statusLabel}</span>

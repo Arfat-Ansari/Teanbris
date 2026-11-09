@@ -35,6 +35,10 @@ async function optimizeFile(srcFile) {
     const destFile = path.join(outputDir, rel);
     const ext = path.extname(srcFile).toLowerCase();
 
+    // The high-resolution driver photos are local sources for the committed
+    // WebP variants and should not be shipped in the deployable bundle.
+    if (path.dirname(rel) === 'driver-images' && ['.jpg', '.jpeg', '.png'].includes(ext)) return;
+
     if (ext === '.html') {
         const html = fs.readFileSync(srcFile, 'utf8');
         const output = await minifyHtml(html, {
@@ -68,6 +72,8 @@ async function optimizeFile(srcFile) {
     if (ext === '.js') {
         const js = fs.readFileSync(srcFile, 'utf8');
         const minified = await minifyJs(js, {
+            module: rel === 'firebase-config.js',
+            ecma: 2022,
             compress: true,
             mangle: false,
             format: { comments: false }
@@ -95,7 +101,11 @@ async function run() {
 
     const files = walk(sourceDir);
     for (const file of files) {
-        await optimizeFile(file);
+        try {
+            await optimizeFile(file);
+        } catch (error) {
+            throw new Error(`Failed processing ${path.relative(sourceDir, file)}: ${error.message}`, { cause: error });
+        }
     }
 
     console.log(`Optimized static bundle created at ${outputDir}`);

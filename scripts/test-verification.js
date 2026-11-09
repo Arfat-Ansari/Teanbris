@@ -5,6 +5,10 @@ const path = require('path');
 function fetch(url) {
     return new Promise((resolve, reject) => {
         http.get(url, (res) => {
+            if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+                const redirectUrl = new URL(res.headers.location, url).href;
+                return fetch(redirectUrl).then(resolve).catch(reject);
+            }
             let data = '';
             res.on('data', chunk => data += chunk);
             res.on('end', () => resolve({ status: res.statusCode, data }));
@@ -83,11 +87,12 @@ async function runTests() {
         const adminRes = await fetch('http://localhost:3000/admin.html');
         assert(adminRes.status === 200, 'admin.html served with 200 OK');
         const adminHtml = adminRes.data;
+        const adminSource = fs.readFileSync(path.join(__dirname, '..', 'public', 'admin.html'), 'utf8');
 
-        assert(adminHtml.includes('arfatansari039@gmail.com'), 'admin.html includes arfatansari039@gmail.com in ADMIN_EMAILS');
+        assert(!/@gmail\.com/i.test(adminHtml), 'admin.html excludes personal email addresses from ADMIN_EMAILS');
         assert(adminHtml.includes('official@teanbrisstudio.in'), 'admin.html includes official@teanbrisstudio.in in ADMIN_EMAILS');
         assert(!adminHtml.includes(`<button class="action-btn approve" onclick="updateWorkStatusFn('${'${s.id}'}', 'approved')"></button>`), 'admin.html has NO blank approval buttons for work submissions');
-        assert(adminHtml.includes('const project = allProjects.find'), 'admin.html safely resolves project in renderWorkTracking');
+        assert(adminSource.includes('const project = allProjects.find'), 'admin.html safely resolves project in renderWorkTracking');
         assert(adminHtml.includes('_collection'), 'admin.html tags records with originating collections');
         assert(adminHtml.includes('updateWorkStatusFn'), 'admin.html has updateWorkStatusFn logic');
         assert(adminHtml.includes('updateParticipantStatusFn'), 'admin.html has updateParticipantStatusFn logic');
@@ -98,8 +103,8 @@ async function runTests() {
         const setupRes = await fetch('http://localhost:3000/admin-setup.html');
         assert(setupRes.status === 200, 'admin-setup.html served with 200 OK');
         const setupHtml = setupRes.data;
-        assert(setupHtml.includes('arfatansari039@gmail.com'), 'admin-setup.html allows selecting arfatansari039@gmail.com');
-        assert(setupHtml.includes('official@teanbrisstudio.in'), 'admin-setup.html allows selecting official@teanbrisstudio.in');
+        assert(!/@gmail\.com/i.test(setupHtml), 'admin-setup.html excludes personal email addresses');
+        assert(!setupHtml.includes('official@teanbrisstudio.in'), 'admin-setup.html does not display the admin address');
 
         // 8. Verification of sync between public/ and teanbris-studio-main/public/
         const filesToCompare = [

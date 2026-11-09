@@ -527,7 +527,7 @@ function getInitials(name) {
 }
 
 // Redirect if not authenticated
-function requireAuth(redirectTo = 'auth.html') {
+function requireAuth(redirectTo = '/auth') {
     return new Promise((resolve) => {
         let hasResolved = false;
         

@@ -139,7 +139,7 @@
     if (typeof global.signOutUser === "function") {
       return global.signOutUser();
     }
-    global.location.href = "/auth.html";
+    global.location.href = "/auth";
   }
 
   function initPush() {

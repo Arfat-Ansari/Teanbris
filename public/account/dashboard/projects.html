@@ -41,13 +41,13 @@
                 <span class="portal-badge" id="portal-badge">Vendor Portal</span>
             </div>
             <div class="vendor-nav-right">
-                <a href="index.html" class="vendor-nav-link">Dashboard</a>
-                <a href="projects.html" class="vendor-nav-link active">Projects</a>
-                <a href="my-projects.html" class="vendor-nav-link participant-only">My Projects</a>
-                <a href="submit-work.html" class="vendor-nav-link participant-only">Submit Work</a>
-                <a href="messages.html" class="vendor-nav-link participant-only">Messages</a>
-                <a href="profile.html" class="vendor-nav-link participant-only">Profile</a>
-                <a href="../../admin.html" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
+                <a href="/account/dashboard" class="vendor-nav-link">Dashboard</a>
+                <a href="/account/dashboard/projects" class="vendor-nav-link active">Projects</a>
+                <a href="/account/dashboard/my-projects" class="vendor-nav-link participant-only">My Projects</a>
+                <a href="/account/dashboard/submit-work" class="vendor-nav-link participant-only">Submit Work</a>
+                <a href="/account/dashboard/messages" class="vendor-nav-link participant-only">Messages</a>
+                <a href="/account/dashboard/profile" class="vendor-nav-link participant-only">Profile</a>
+                <a href="/admin" class="vendor-nav-link admin-only" style="display:none; color:#f472b6;">Admin Info</a>
                 <div class="vendor-nav-user">
                     <div class="vendor-nav-avatar" id="nav-avatar">?</div>
                 </div>
@@ -266,7 +266,7 @@
 
         (async function () {
             await initVendorFirebase();
-            const user = await requireAuth('../../auth.html');
+            const user = await requireAuth('/auth');
 
             const isAdmin = user.email === 'official@teanbrisstudio.in';
             if (isAdmin) {
@@ -278,7 +278,7 @@
             document.getElementById('nav-avatar').textContent = getInitials(user.displayName);
             document.getElementById('logout-btn').addEventListener('click', async () => {
                 await vendorSignOut();
-                window.location.href = '../../auth.html';
+                window.location.href = '/auth';
             });
 
             // Build language table

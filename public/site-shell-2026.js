@@ -30,21 +30,6 @@
         const menu = document.getElementById('nav-menu');
         if (!nav) return;
 
-        if (!nav.querySelector('.nav-center-dispatch')) {
-            const logo = nav.querySelector('.nav-logo');
-            if (logo) {
-                const dispatch = document.createElement('div');
-                dispatch.className = 'nav-center-dispatch';
-                dispatch.setAttribute('aria-label', 'Operating status');
-                dispatch.innerHTML = `
-                    <span class="nav-dispatch-badge">
-                        <span class="nav-dispatch-dot"></span>
-                        <span class="nav-dispatch-text">Human Data Operations · Production AI</span>
-                    </span>`;
-                logo.insertAdjacentElement('afterend', dispatch);
-            }
-        }
-
         if (menu && document.body.classList.contains('ts-page-v2')) {
             const links = [
                 ['/services', 'Capabilities'],

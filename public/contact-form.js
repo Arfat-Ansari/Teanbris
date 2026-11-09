@@ -1,6 +1,6 @@
 /* ============================================
    CONTACT FORM HANDLER - Teanbris Studio
-   Backend: Custom PHP Endpoint (Hostinger)
+   Backend: /api/contact with Netlify and Firestore fallbacks
    ============================================ */
 
 (function () {
@@ -19,22 +19,29 @@
     }
 
     async function postJson(url, payload) {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-        });
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
 
-        const raw = await response.text();
-        const data = safeJsonParse(raw);
-        if (!response.ok || data.success !== true) {
-            throw new Error(data.message || 'Request failed');
+            const raw = await response.text();
+            const data = safeJsonParse(raw);
+            if (!response.ok || data.success !== true) {
+                throw new Error(data.message || 'Request failed');
+            }
+
+            return data;
+        } finally {
+            clearTimeout(timeout);
         }
-
-        return data;
     }
 
     function sanitizeText(value) {
@@ -268,12 +275,14 @@
                     }
                 }
 
-                if (!response && !mirrored) {
+                if (!mirrored && !response?.emailed) {
                     throw transportError || new Error('The message could not be saved.');
                 }
 
                 showStatus(
-                    response?.message || 'Your message has been saved. Our team will review it shortly.',
+                    (response?.stored || response?.emailed) && response?.message
+                        ? response.message
+                        : 'Your message has been saved. Our team will review it shortly.',
                     'success'
                 );
                 form.reset();

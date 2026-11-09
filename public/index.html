@@ -36,8 +36,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=4">
-    <link rel="stylesheet" href="site-system-2026.css?v=3">
-    <link rel="stylesheet" href="homepage-2026.css?v=6">
+    <link rel="stylesheet" href="site-system-2026.css?v=6">
+    <link rel="stylesheet" href="homepage-2026.css?v=13">
     <script src="site-config.js" defer></script>
     <script src="site-monitor.js" defer></script>
     <script src="ai-watchdog.js" defer></script>
@@ -92,12 +92,6 @@
                 <img src="logo-icon-transparent.png" alt="" class="logo-img" width="36" height="36" fetchpriority="high">
                 <span class="logo-text">Teanbris Studio</span>
             </a>
-            <div class="nav-center-dispatch" aria-label="Operating status">
-                <span class="nav-dispatch-badge">
-                    <span class="nav-dispatch-dot"></span>
-                    <span class="nav-dispatch-text">Human Data Operations · Production AI</span>
-                </span>
-            </div>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="/services" class="nav-link">Capabilities</a></li>
                 <li><a href="https://services.teanbrisstudio.in" class="nav-link">Creative Studio</a></li>
@@ -115,14 +109,19 @@
 
     <main id="main-content">
         <section class="ts-hero" id="hero">
-            <div class="ts-hero__grid" aria-hidden="true"></div>
+            <div class="ts-hero-media" aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 760px)" srcset="driver-images/web/21-hero-executive-data-operations-center-mobile.webp">
+                    <img src="driver-images/web/21-hero-executive-data-operations-center.webp" width="2200" height="1469" alt="" fetchpriority="high" decoding="async">
+                </picture>
+            </div>
             <div class="ts-shell ts-hero__layout">
                 <div class="ts-hero__copy">
                     <p class="ts-hero-kicker">One partner across the AI data lifecycle</p>
                     <h1 class="ts-hero-title">
-                        <span class="line"><span class="line-inner">Every data</span></span>
-                        <span class="line"><span class="line-inner">operation.</span></span>
-                        <span class="line ts-hero-title__muted"><span class="line-inner">One owner.</span></span>
+                        <span class="line">Every data</span>
+                        <span class="line">operation.</span>
+                        <span class="line ts-hero-title__muted">One owner.</span>
                     </h1>
                     <p class="ts-hero-lead">We run sourcing, collection, annotation, evaluation, workflow tooling, quality control, and delivery as one accountable program across voice, vision, text, and multimodal work.</p>
                     <div class="ts-hero-actions">
@@ -134,39 +133,6 @@
                         <strong>Campaign, product, and synthetic media production, connected to the same delivery team.</strong>
                         <b aria-hidden="true">Explore ↗</b>
                     </a>
-                </div>
-
-                <div class="ts-audit-card" aria-label="Teanbris managed data workflow">
-                    <div class="ts-audit-card__top">
-                        <div>
-                            <span class="ts-audit-card__overline">Complete data operations</span>
-                            <h2>The whole lifecycle, connected.</h2>
-                        </div>
-                        <span class="ts-status"><span></span> Active</span>
-                    </div>
-                    <ol class="audit-thread">
-                        <li class="audit-thread__stage">
-                            <span class="audit-thread__dot"></span>
-                            <div><strong>Brief</strong><small>Scope, acceptance criteria, data handling</small></div>
-                        </li>
-                        <li class="audit-thread__stage">
-                            <span class="audit-thread__dot"></span>
-                            <div><strong>Source</strong><small>Contributor fit, instructions, collection</small></div>
-                        </li>
-                        <li class="audit-thread__stage">
-                            <span class="audit-thread__dot"></span>
-                            <div><strong>Review</strong><small>Validation, edge cases, escalation</small></div>
-                        </li>
-                        <li class="audit-thread__stage">
-                            <span class="audit-thread__dot"></span>
-                            <div><strong>Deliver</strong><small>Approved batches and clear records</small></div>
-                        </li>
-                        <span class="audit-thread__track" aria-hidden="true"><span class="audit-thread__progress"></span></span>
-                    </ol>
-                    <div class="ts-audit-card__footer">
-                        <span>Inputs <b>Voice · Vision · Text</b></span>
-                        <span>Control <b>Guidelines · Review · Audit</b></span>
-                    </div>
                 </div>
             </div>
             <div class="ts-shell ts-focus-strip" aria-label="Current operating focus">
@@ -213,6 +179,40 @@
                         <a href="/process">Read our process <span aria-hidden="true">↗</span></a>
                     </article>
                 </div>
+                <div class="ts-evidence-rail ts-reveal" aria-label="A data program from capture hardware to reviewed delivery">
+                    <div class="ts-evidence-rail__intro">
+                        <p>One connected operating line</p>
+                        <h3>Physical signals become reviewable, traceable data.</h3>
+                    </div>
+                    <figure class="ts-evidence-frame ts-evidence-frame--wide">
+                        <picture>
+                            <source media="(max-width: 760px)" srcset="driver-images/web/08-field-imagery-camera-rig-capture-mobile.webp">
+                            <img src="driver-images/web/08-field-imagery-camera-rig-capture.webp" width="1264" height="848" alt="A field camera rig capturing source imagery" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><span>01 / Capture</span><strong>Field systems</strong></figcaption>
+                    </figure>
+                    <figure class="ts-evidence-frame">
+                        <picture>
+                            <source media="(max-width: 760px)" srcset="driver-images/web/17-hardware-chassis-sensor-array-mobile.webp">
+                            <img src="driver-images/web/17-hardware-chassis-sensor-array.webp" width="1600" height="1067" alt="Close view of sensor and processor hardware on a circuit board" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><span>02 / Signal</span><strong>Sensor hardware</strong></figcaption>
+                    </figure>
+                    <figure class="ts-evidence-frame ts-evidence-frame--tall">
+                        <picture>
+                            <source media="(max-width: 760px)" srcset="driver-images/web/13-consensus-review-dispute-adjudication-mobile.webp">
+                            <img src="driver-images/web/13-consensus-review-dispute-adjudication.webp" width="1376" height="768" alt="Two reviewers examining an annotation quality dashboard together" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><span>03 / Review</span><strong>Human verification</strong></figcaption>
+                    </figure>
+                    <figure class="ts-evidence-frame">
+                        <picture>
+                            <source media="(max-width: 760px)" srcset="driver-images/web/16-data-provenance-tamper-evident-export-mobile.webp">
+                            <img src="driver-images/web/16-data-provenance-tamper-evident-export.webp" width="1600" height="1067" alt="A controlled data export with provenance records" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption><span>04 / Deliver</span><strong>Recorded handover</strong></figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -242,6 +242,23 @@
                     </article>
                 </div>
                 <p class="ts-coverage-note ts-reveal">Need a regulated, regional, expert, or unusual dataset? We start with the acceptance criteria and build the operating model around it.</p>
+            </div>
+        </section>
+
+        <section class="ts-thesis" aria-labelledby="operations-thesis">
+            <picture class="ts-thesis__media" aria-hidden="true">
+                <source media="(max-width: 760px)" srcset="driver-images/web/17-hardware-chassis-sensor-array-mobile.webp">
+                <img src="driver-images/web/17-hardware-chassis-sensor-array.webp" alt="" loading="eager" fetchpriority="low" decoding="async" width="1440" height="960">
+            </picture>
+            <div class="ts-shell ts-thesis__layout">
+                <p class="ts-thesis__label">One accountable path</p>
+                <h2 class="ts-thesis__copy" id="operations-thesis" data-word-reveal>From first signal to accepted dataset, every decision keeps an owner.</h2>
+                <ol class="ts-thesis__route" aria-label="Data operations route">
+                    <li><span>01</span>Source</li>
+                    <li><span>02</span>Route</li>
+                    <li><span>03</span>Review</li>
+                    <li><span>04</span>Release</li>
+                </ol>
             </div>
         </section>
 
@@ -276,10 +293,16 @@
                     <li class="ts-process__stage ts-reveal"><span>03</span><h3>Review</h3><p>Validate batches, compare disagreement, and route exceptions to the right reviewer.</p><small>Output: reviewed batch</small></li>
                     <li class="ts-process__stage ts-reveal"><span>04</span><h3>Deliver</h3><p>Package approved data with a clear record of checks, changes, and known limits.</p><small>Output: data ready for delivery</small></li>
                 </ol>
-                <div class="ts-quality-note ts-reveal">
-                    <p>Why the audit thread matters</p>
-                    <h3>When a result is questioned, the path back to the brief should be clear.</h3>
-                    <a href="/process">See the full quality process <span aria-hidden="true">↗</span></a>
+                <div class="ts-quality-note ts-quality-note--media ts-reveal">
+                    <picture class="ts-quality-note__image">
+                        <source media="(max-width: 760px)" srcset="driver-images/web/14-batch-qa-audit-inspection-mobile.webp">
+                        <img src="driver-images/web/14-batch-qa-audit-inspection.webp" width="1800" height="1060" alt="A reviewer inspecting batch documentation during a quality audit" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="ts-quality-note__copy">
+                        <p>Why the audit thread matters</p>
+                        <h3>When a result is questioned, the path back to the brief should be clear.</h3>
+                        <a href="/process">See the full quality process <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -396,6 +419,6 @@
 
     <script src="site-shell-2026.js?v=5" defer></script>
     <script src="home-projects.js?v=20261106" defer></script>
-    <script src="homepage-2026.js?v=5" defer></script>
+    <script src="homepage-2026.js?v=7" defer></script>
 </body>
 </html>

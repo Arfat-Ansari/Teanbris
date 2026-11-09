@@ -116,19 +116,6 @@
             border-color: rgba(255, 255, 255, 0.2);
         }
 
-        .admin-access-note {
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.3);
-            text-align: center;
-            margin-top: 1.25rem;
-            line-height: 1.5;
-        }
-
-        .admin-access-note .admin-allowed-email {
-            color: rgba(255, 255, 255, 0.55);
-            font-weight: 500;
-        }
-
         /* Create project form */
         .create-project-form {
             max-width: 640px;
@@ -637,25 +624,16 @@
             <form id="admin-login-form">
                 <div class="form-group">
                     <label for="admin-email">Email</label>
-                    <input type="email" id="admin-email" placeholder="official@teanbrisstudio.in" required>
+                    <input type="email" id="admin-email" placeholder="Enter your email" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="admin-password">Password</label>
-                    <input type="password" id="admin-password" placeholder="Your password" required>
+                    <input type="password" id="admin-password" placeholder="Your password" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="admin-login-btn" id="admin-login-btn">Sign In</button>
             </form>
 
             <p class="admin-login-error" id="admin-login-error"></p>
-
-            <p class="admin-access-note">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    style="vertical-align:middle;margin-right:4px;">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg> Access restricted to authorized admins:<br>
-                <span class="admin-allowed-email">official@teanbrisstudio.in &bull; arfatansari039@gmail.com</span>
-            </p>
 
         </div>
     </div>
@@ -680,13 +658,14 @@
                 <div class="admin-nav-right" style="display:flex; align-items:center; gap:0.85rem;">
                     <div class="admin-bell-button" style="position:relative; cursor:pointer; padding:6px;" onclick="document.querySelector('.admin-tab[data-panel=\'messages\']')?.click()">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:rgba(255,255,255,0.7); display:block;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        <span style="position:absolute; top:0px; right:0px; background:#ef4444; color:#fff; font-size:0.6rem; font-weight:700; padding:1px 5px; border-radius:99px; line-height:1;">9+</span>
+                        <span id="admin-bell-count" style="display:none;position:absolute;top:0;right:0;background:#ef4444;color:#fff;font-size:0.6rem;font-weight:700;padding:1px 5px;border-radius:99px;line-height:1;">0</span>
                     </div>
+                    <div id="admin-data-status" role="status" aria-live="polite" style="font-size:0.72rem;color:rgba(255,255,255,0.48);white-space:nowrap;">Waiting for sign-in</div>
                     <button id="admin-logout-btn" style="background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.25); padding:0.45rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:500; cursor:pointer;">Logout</button>
                     <div class="admin-user-chip" style="display:flex; align-items:center; gap:0.55rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:4px 10px 4px 6px; border-radius:999px;">
                         <div style="width:28px; height:28px; border-radius:50%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">AA</div>
                         <div style="text-align:left;">
-                            <div id="admin-user-name" style="font-size:0.8rem; font-weight:600; color:#fff; line-height:1.1;">Arfat Ansari</div>
+                            <div id="admin-user-email" style="font-size:0.8rem; font-weight:600; color:#fff; line-height:1.1;">Administrator</div>
                             <div style="font-size:0.68rem; color:rgba(255,255,255,0.4);">Administrator</div>
                         </div>
                     </div>
@@ -731,8 +710,8 @@
                 <button class="admin-tab" data-panel="participants">Participation</button>
                 <button class="admin-tab" data-panel="work-tracking">Work Tracking</button>
                 <button class="admin-tab" data-panel="registrations">Registrations</button>
-                <button class="admin-tab" data-panel="messages">Messages <span style="background:#ef4444; color:#fff; font-size:0.65rem; font-weight:700; padding:1px 6px; border-radius:99px; margin-left:4px;">10</span></button>
-                <button class="admin-tab" data-panel="contacts">Contacts</button>
+                <button class="admin-tab" data-panel="messages">Messages <span id="admin-message-badge" style="display:none;background:#ef4444;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">0</span></button>
+                <button class="admin-tab" data-panel="contacts">Contacts <span id="admin-contact-badge" style="display:none;background:#ef4444;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">0</span></button>
                 <button class="admin-tab" data-panel="signins">Sign-in Logs</button>
                 <button class="admin-tab" data-panel="announcements">Announcements</button>
                 <button class="admin-tab" data-panel="payments">Payments &amp; Invoicing</button>
@@ -1413,6 +1392,9 @@
         </div>
     </div>
 
+    <div id="teanbris-admin-toast-container" role="status" aria-live="polite" aria-atomic="true"
+        style="position:fixed;bottom:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none;"></div>
+
     <script type="module">
         // ============================================
         // Admin Panel — Firebase Integration
@@ -1431,12 +1413,7 @@
         // ============================================
         // Config
         // ============================================
-        const ADMIN_EMAILS = [
-            'official@teanbrisstudio.in',
-            'arfatansari039@gmail.com',
-            'teanbrisstudio@gmail.com',
-            'contact@teanbrisstudio.in'
-        ];
+        const ADMIN_EMAILS = ['official@teanbrisstudio.in'];
 
         const firebaseConfig = {
             apiKey: "AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4",
@@ -1504,6 +1481,63 @@
         let allNotificationReads = [];
         let allValidations = [];
         let allAiHealthReports = [];
+        let dataLoadInProgress = false;
+        let failedCollectionLoads = new Set();
+
+        function setAdminDataStatus(message, tone = 'muted') {
+            const status = document.getElementById('admin-data-status');
+            if (!status) return;
+            status.textContent = message;
+            status.style.color = tone === 'error'
+                ? '#fca5a5'
+                : tone === 'success'
+                    ? '#86efac'
+                    : 'rgba(255,255,255,0.48)';
+        }
+
+        async function fetchLocalContactSubmissions() {
+            const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+            if (!isLocalhost) return [];
+
+            const response = await fetch('/api/dev/contact-submissions?limit=500', {
+                cache: 'no-store',
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!response.ok) throw new Error(`Local contact inbox returned ${response.status}`);
+            const data = await response.json();
+            return (data.messages || []).map((entry) => ({
+                ...entry,
+                submittedAt: entry.submittedAt || entry.receivedAt,
+                status: entry.status || 'new',
+                source: entry.source || 'local-contact-api',
+                deliveryStatus: entry.deliveryStatus || 'stored-local'
+            }));
+        }
+
+        function mergeContactRecords(firestoreContacts, localContacts) {
+            const records = [];
+            const toMillis = (value) => value?.toMillis ? value.toMillis() : new Date(value || 0).getTime();
+            const submittedAt = (contact) => toMillis(contact.submittedAt || contact.createdAt || contact.receivedAt);
+            const fingerprint = (contact) => [contact.email, contact.name, contact.message]
+                .map((value) => String(value || '').trim().toLowerCase())
+                .join('|');
+            [...(localContacts || []), ...(firestoreContacts || [])].forEach((contact) => {
+                const sentAt = submittedAt(contact);
+                const matchingIndex = records.findIndex((existing) =>
+                    (contact.id && existing.id === contact.id) ||
+                    (existing.source !== contact.source &&
+                        Number.isFinite(sentAt) && sentAt > 0 &&
+                        Math.abs(submittedAt(existing) - sentAt) <= 30000 &&
+                        fingerprint(existing) === fingerprint(contact))
+                );
+                if (matchingIndex >= 0) records[matchingIndex] = contact;
+                else records.push(contact);
+            });
+
+            return records.sort((a, b) => {
+                return toMillis(b.submittedAt || b.createdAt || b.receivedAt) - toMillis(a.submittedAt || a.createdAt || a.receivedAt);
+            });
+        }
 
         // ============================================
         // In-App Notification / Toast System (Eliminates Chrome alert)
@@ -1576,10 +1610,10 @@
             if (user && isAllowedAdmin(user.email)) {
                 loginView.style.display = 'none';
                 dashboard.style.display = 'block';
-                userEmailEl.textContent = user.email || 'Admin';
+                userEmailEl.textContent = user.email || 'Administrator';
                 updateStats();
                 renderAllPanels();
-                loadAllData();
+                void loadAllData();
             } else if (user) {
                 // Not admin but logged in, sign out
                 await signOut(auth);
@@ -1607,28 +1641,11 @@
                     showError(`Access denied. Only authorized admin emails can access this panel.`);
                     await signOut(auth);
                 } else {
-                    loginView.style.display = 'none';
-                    dashboard.style.display = 'block';
-                    userEmailEl.textContent = result.user.email;
-                    logSignIn(result.user.email, 'email-password', '/admin');
-                    updateStats();
-                    renderAllPanels();
-                    loadAllData();
+                    void logSignIn(result.user.email, 'email-password', '/admin');
+                    // onAuthStateChanged owns dashboard initialization so data is loaded once.
                 }
             } catch (error) {
-                // Local dev convenience fallback
-                if ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && 
-                    isAllowedAdmin(email) && 
-                    (password === 'admin123' || password === 'teanbris2026' || password === 'admin' || error.code === 'auth/network-request-failed' || error.code === 'auth/invalid-credential')) {
-                    loginView.style.display = 'none';
-                    dashboard.style.display = 'block';
-                    userEmailEl.textContent = email + ' (Local Dev)';
-                    updateStats();
-                    renderAllPanels();
-                    loadAllData();
-                } else {
-                    showError(getErrorMsg(error.code));
-                }
+                showError(getErrorMsg(error.code));
             } finally {
                 btn.textContent = 'Sign In';
                 btn.disabled = false;
@@ -1674,8 +1691,13 @@
         // Load All Data
         // ============================================
         async function loadAllData() {
+            if (dataLoadInProgress) return;
+            dataLoadInProgress = true;
+            failedCollectionLoads = new Set();
+            dashboard.setAttribute('aria-busy', 'true');
+            setAdminDataStatus('Loading data…');
             try {
-                const [regs, users, signins, contacts, projects, legacyParticipants, portalParticipations, legacySubmissions, portalSubmissions, legacyMessages, healthLogs, payoutsData, invoicesData, notificationsData, notificationReadsData, validationsData, aiHealthReportsData, announcementsData] = await Promise.all([
+                const [regs, users, signins, contacts, projects, legacyParticipants, portalParticipations, legacySubmissions, portalSubmissions, legacyMessages, healthLogs, payoutsData, invoicesData, notificationsData, notificationReadsData, validationsData, aiHealthReportsData, announcementsData, localContactsData] = await Promise.all([
                     fetchCollection('registrations', 'registeredAt').catch(() => []),
                     fetchCollection('users', 'createdAt').catch(() => []),
                     fetchCollection('signin-logs', 'timestamp').catch(() => []),
@@ -1693,7 +1715,12 @@
                     fetchCollection('notification-reads', 'readAt').catch(() => []),
                     fetchCollection('validations', 'createdAt').catch(() => []),
                     fetchCollection('ai-health-reports', 'timestamp').catch(() => []),
-                    fetchCollection('announcements', 'createdAt').catch(() => [])
+                    fetchCollection('announcements', 'createdAt').catch(() => []),
+                    fetchLocalContactSubmissions().catch((error) => {
+                        console.warn('Local contact inbox unavailable:', error.message);
+                        failedCollectionLoads.add('local contacts');
+                        return [];
+                    })
                 ]);
 
                 allRegistrationRecords = regs || [];
@@ -1788,7 +1815,7 @@
                 });
 
                 allSignins = signins || [];
-                allContacts = contacts || [];
+                allContacts = mergeContactRecords(contacts || [], localContactsData || []);
 
                 // Merge loaded projects with verified curated projects
                 const projectMap = new Map();
@@ -1815,22 +1842,45 @@
                 renderAllPanels();
                 loadAnnouncements();
                 populateProjectFilter();
+                if (failedCollectionLoads.size) {
+                    setAdminDataStatus(`${failedCollectionLoads.size} data source(s) unavailable. Try Refresh.`, 'error');
+                } else {
+                    setAdminDataStatus(`Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`, 'success');
+                }
             } catch (err) {
                 console.error('Load all data error:', err);
                 updateStats();
                 renderAllPanels();
+                setAdminDataStatus('Some data could not be loaded. Try Refresh.', 'error');
+            } finally {
+                dataLoadInProgress = false;
+                dashboard.removeAttribute('aria-busy');
+            }
+        }
+
+        async function getDocsWithTimeout(reference, label) {
+            let timer;
+            try {
+                return await Promise.race([
+                    getDocs(reference),
+                    new Promise((_, reject) => {
+                        timer = setTimeout(() => reject(new Error(`${label} timed out`)), 8000);
+                    })
+                ]);
+            } finally {
+                clearTimeout(timer);
             }
         }
 
         async function fetchCollection(name, orderField) {
             try {
                 const q = query(collection(db, name), orderBy(orderField, 'desc'), limit(500));
-                const snap = await getDocs(q);
+                const snap = await getDocsWithTimeout(q, name);
                 return snap.docs.map(d => ({ id: d.id, ...d.data() }));
             } catch (err) {
                 console.warn(`Ordered query failed for ${name}, falling back to unordered.`, err.message);
                 try {
-                    const snap = await getDocs(collection(db, name));
+                    const snap = await getDocsWithTimeout(collection(db, name), `${name} fallback`);
                     const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     docs.sort((a, b) => {
                         const tA = (a[orderField]?.toMillis ? a[orderField].toMillis() : new Date(a[orderField] || 0).getTime());
@@ -1840,6 +1890,7 @@
                     return docs;
                 } catch (fallbackErr) {
                     console.error(`Fallback failed for ${name}:`, fallbackErr);
+                    failedCollectionLoads.add(name);
                     return [];
                 }
             }
@@ -1899,6 +1950,18 @@
                 allProjects.filter(p => (p.status || '').toLowerCase() === 'active').length;
             document.getElementById('stat-participants').textContent = allParticipants.length;
             document.getElementById('stat-contacts').textContent = allContacts.length;
+
+            const unreadMessages = allMessages.filter(message => !['replied', 'read', 'closed'].includes(String(message.status || 'unread').toLowerCase())).length;
+            const newContacts = allContacts.filter(contact => String(contact.status || 'new').toLowerCase() === 'new').length;
+            const setCountBadge = (id, count) => {
+                const badge = document.getElementById(id);
+                if (!badge) return;
+                badge.textContent = count > 99 ? '99+' : String(count);
+                badge.style.display = count > 0 ? 'inline-flex' : 'none';
+            };
+            setCountBadge('admin-message-badge', unreadMessages);
+            setCountBadge('admin-contact-badge', newContacts);
+            setCountBadge('admin-bell-count', unreadMessages + newContacts);
 
             // Total speakers
             let totalSpeakers = 0;
@@ -2546,8 +2609,12 @@
             }
 
             container.innerHTML = filtered.map(c => {
-                const statusClass = (c.status || 'new') === 'new' ? 'pending' : (c.status || 'new').toLowerCase();
-                const statusBadge = c.status === 'replied' ? 'approved' : statusClass;
+                const contactStatus = String(c.status || 'new').toLowerCase();
+                const statusBadge = contactStatus === 'reviewed' || contactStatus === 'replied' ? 'approved' : 'pending';
+                const deliveryStatus = String(c.deliveryStatus || '').toLowerCase();
+                const deliveryLabel = deliveryStatus === 'emailed' || deliveryStatus === 'email-sent'
+                    ? 'Email notification sent'
+                    : 'Saved in admin inbox';
                 return `
                 <div class="admin-reg-card" style="border-left:3px solid #f472b6;">
                     <div class="card-header">
@@ -2558,27 +2625,45 @@
                         <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value"><a href="mailto:${escapeHtml(c.email || '')}" style="color:#60a5fa;text-decoration:none;">${escapeHtml(c.email || '—')}</a></span></div>
                         ${c.phone ? `<div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value"><a href="tel:${escapeHtml(c.phone)}" style="color:#60a5fa;text-decoration:none;">${escapeHtml(c.phone)}</a></span></div>` : ''}
                         <div class="detail-item"><span class="detail-label">Service</span><span class="detail-value">${escapeHtml(c.service || 'General')}</span></div>
+                        <div class="detail-item"><span class="detail-label">Delivery</span><span class="detail-value">${escapeHtml(deliveryLabel)}</span></div>
                         <div class="detail-item" style="grid-column:1/-1;"><span class="detail-label">Message</span><span class="detail-value" style="white-space:pre-wrap;">${escapeHtml(c.message || '—')}</span></div>
                     </div>
                     <div class="card-footer">
                         <span class="card-time">${formatTimestamp(c.submittedAt || c.createdAt)}</span>
-                        ${c.status !== 'reviewed' ? `<button class="action-btn approve" style="padding:0.25rem 0.6rem;font-size:0.72rem;" onclick="markContactReviewed('${c.id}')">Mark Reviewed</button>` : ''}
+                        ${contactStatus !== 'reviewed' ? `<button class="action-btn approve" style="padding:0.25rem 0.6rem;font-size:0.72rem;" data-contact-id="${escapeHtml(c.id)}">Mark Reviewed</button>` : ''}
                     </div>
                 </div>
             `;
             }).join('');
+            container.querySelectorAll('[data-contact-id]').forEach((button) => {
+                button.addEventListener('click', () => window.markContactReviewed(button.dataset.contactId));
+            });
         }
 
         window.markContactReviewed = async function(docId) {
             try {
-                await updateDoc(doc(db, 'contact-submissions', docId), {
-                    status: 'reviewed',
-                    reviewedAt: serverTimestamp()
-                });
                 const idx = allContacts.findIndex(c => c.id === docId);
+                const contact = idx >= 0 ? allContacts[idx] : null;
+                if (contact?.source === 'local-contact-api') {
+                    const response = await fetch(`/api/dev/contact-submissions/${encodeURIComponent(docId)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: 'reviewed' })
+                    });
+                    if (!response.ok) {
+                        const payload = await response.json().catch(() => ({}));
+                        throw new Error(payload.message || 'Could not update the local contact inbox.');
+                    }
+                } else {
+                    await updateDoc(doc(db, 'contact-submissions', docId), {
+                        status: 'reviewed',
+                        reviewedAt: serverTimestamp()
+                    });
+                }
                 if (idx >= 0) allContacts[idx].status = 'reviewed';
                 renderContacts();
                 updateStats();
+                showAdminToast('Contact marked as reviewed.');
             } catch (err) {
                 console.error('Mark contact reviewed error:', err);
                 showAdminToast('Error: ' + err.message);

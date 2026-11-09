@@ -517,10 +517,10 @@ suite.test('F14.2: ARFAT.png exists in public/ directory with valid size (> 1 MB
   assert(stat.size > 500 * 1024, 'ARFAT.png must be high-resolution photo (> 500 KB)');
 }, { milestone: 'Baseline', tier: 1 });
 
-suite.test('F14.3: about.html integrates executive lead bar inside .ts-founder-card showcase', async () => {
+suite.test('F14.3: about.html integrates executive governance panels in white scheme', async () => {
   const html = readPublicFile('about.html').toString('utf8');
-  assert(html.includes('ts-founder-card') && (html.includes('ts-founder-card__leadbar') || html.includes('ts-leadbar-status')),
-    '.ts-founder-card must include executive lead bar');
+  assert(html.includes('ts-grid-v2') && html.includes('Operating Governance'),
+    'about.html must include executive governance panels in white scheme');
 }, { milestone: 'M3', tier: 1 });
 
 suite.test('F14.4: Founder showcase integrates direct verified LinkedIn badge and profile link', async () => {

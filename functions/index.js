@@ -98,31 +98,43 @@ exports.contactHttp = onRequest({ region: 'us-central1', cors: WEB_ORIGINS, maxI
         });
     }
 
+    const record = {
+        name,
+        email,
+        phone,
+        service,
+        message,
+        submittedAt: FieldValue.serverTimestamp(),
+        status: 'new',
+        source: 'website-contact-form',
+        deliveryStatus: 'stored'
+    };
+
+    let docRef;
     try {
-        const record = {
-            name,
-            email,
-            phone,
-            service,
-            message,
-            submittedAt: FieldValue.serverTimestamp(),
-            status: 'new',
-            source: 'website-contact-form',
-            deliveryStatus: 'stored'
-        };
-        const docRef = await db.collection('contact-submissions').add(record);
+        docRef = await db.collection('contact-submissions').add(record);
+    } catch (error) {
+        console.error('contactHttp storage error:', error);
+        return res.status(500).json({
+            success: false,
+            stored: false,
+            message: 'We could not save your message. Please email official@teanbrisstudio.in.'
+        });
+    }
 
-        const resend = getResendClient();
-        if (!resend) {
-            return res.json({
-                success: true,
-                stored: true,
-                submissionId: docRef.id,
-                message: 'Your message has been saved. Our team will review it shortly.'
-            });
-        }
+    const resend = getResendClient();
+    if (!resend) {
+        return res.json({
+            success: true,
+            stored: true,
+            emailed: false,
+            submissionId: docRef.id,
+            message: 'Your message has been saved. Our team will review it shortly.'
+        });
+    }
 
-        const fromEmail = process.env.EMAIL_USER || 'official@teanbrisstudio.in';
+    try {
+        const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
         const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
         const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
         const { error } = await resend.emails.send({
@@ -147,8 +159,15 @@ exports.contactHttp = onRequest({ region: 'us-central1', cors: WEB_ORIGINS, maxI
             message: 'Your message has been sent. We will get back to you shortly.'
         });
     } catch (error) {
-        console.error('contactHttp error:', error);
-        return res.status(500).json({ success: false, message: 'We could not save your message. Please email official@teanbrisstudio.in.' });
+        console.warn('contactHttp email delivery error after storage:', error);
+        await docRef.update({ deliveryStatus: 'email-pending' }).catch(() => {});
+        return res.json({
+            success: true,
+            stored: true,
+            emailed: false,
+            submissionId: docRef.id,
+            message: 'Your message has been saved. Our team will review it shortly.'
+        });
     }
 });
 
@@ -199,7 +218,7 @@ exports.sendContactEmail = onCall({
         );
     }
 
-    const fromEmail = process.env.EMAIL_USER || 'official@teanbrisstudio.in';
+    const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
     const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
 
     // Email to Teanbris Studio
@@ -342,7 +361,7 @@ exports.sendWelcomeEmail = require('firebase-functions/v1').auth.user().onCreate
     const resend = getResendClient();
     if (!resend) return;
 
-    const fromEmail = process.env.EMAIL_USER || 'official@teanbrisstudio.in';
+    const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
 
     const safeDisplayName = escapeHtml(user.displayName || 'there');
     const welcomeMail = {

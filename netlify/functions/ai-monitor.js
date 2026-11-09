@@ -12,10 +12,7 @@ const { getFirestore } = require('firebase-admin/firestore');
 const crypto = require('crypto');
 
 const ADMIN_EMAILS = new Set([
-    'official@teanbrisstudio.in',
-    'arfatansari039@gmail.com',
-    'teanbrisstudio@gmail.com',
-    'contact@teanbrisstudio.in'
+    'official@teanbrisstudio.in'
 ]);
 const ALLOWED_ORIGINS = new Set([
     'https://teanbrisstudio.in',

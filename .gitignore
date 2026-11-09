@@ -20,9 +20,13 @@ firebase-debug.log*
 data/
 scratch/
 reports/
+public-build/
 /messages.json
 /uploads/
 public/uploads/
+
+# Keep high-resolution source photography locally; deploy optimized WebP derivatives.
+public/driver-images/*.jpg
 
 # Local assistant state and unreferenced source duplicate
 .gemini/

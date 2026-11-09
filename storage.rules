@@ -6,10 +6,7 @@ service firebase.storage {
         && request.auth.token != null
         && request.auth.token.email != null
         && request.auth.token.email.lower() in [
-          'official@teanbrisstudio.in',
-          'arfatansari039@gmail.com',
-          'teanbrisstudio@gmail.com',
-          'contact@teanbrisstudio.in'
+          'official@teanbrisstudio.in'
         ];
     }
 
