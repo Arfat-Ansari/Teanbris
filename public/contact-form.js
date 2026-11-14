@@ -78,8 +78,6 @@
             phone: sanitizeText(document.getElementById('phone')?.value),
             service: sanitizeText(document.getElementById('service')?.value),
             message: sanitizeText(document.getElementById('message')?.value),
-            _honey: sanitizeText(document.getElementById('honey-field')?.value),
-            website: sanitizeText(document.querySelector('input[name=\"website\"]')?.value),
             formStartedAt: Number(document.querySelector('input[name=\"formStartedAt\"]')?.value || 0)
         };
     }
@@ -221,17 +219,6 @@
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
-
-            const honeyField = document.getElementById('honey-field');
-            if (honeyField && honeyField.value) {
-                showStatus('Thanks. We will be in touch soon.', 'success');
-                form.reset();
-                localStorage.removeItem(DRAFT_KEY);
-                setCounter(messageInput, counter);
-                refreshFormStartedAt();
-                trackEvent('contact_spam_blocked', { event_category: 'form' });
-                return;
-            }
 
             const payload = getPayload();
             const validationError = validatePayload(payload);
