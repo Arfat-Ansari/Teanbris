@@ -25,7 +25,7 @@
         organizationProfiles: [],
         themeColor: '#0a0a0a',
         gscVerification: 'googlea7b0a652115ca939',
-        gaId: window.TEANBRIS_GA_ID || 'G-6FG6VE0F42'
+        gaId: window.TEANBRIS_GA_ID || 'G-5S6PQSMFE0'
     };
 
     const PAGE_CONFIG = {
@@ -52,7 +52,7 @@
             includeSchema: true
         },
         services: {
-            title: 'Data Collection, Annotation & Evaluation Services | Teanbris Studio',
+            title: 'AI Data Services & Human Evaluation | Teanbris Studio',
             description: 'One operating partner for AI data program design, collection, annotation, evaluation, workflow infrastructure, quality control, and delivery.',
             path: '/services',
             type: 'WebPage',
@@ -65,9 +65,37 @@
             type: 'WebPage',
             includeSchema: true
         },
+        'speech-data-collection': {
+            title: 'Speech Data Collection Services | Teanbris Studio',
+            description: 'Managed speech and audio data collection with contributor coordination, recording protocols, transcription, validation, and delivery for production AI.',
+            path: '/speech-data-collection',
+            type: 'WebPage',
+            includeSchema: true
+        },
+        'image-video-annotation': {
+            title: 'Image & Video Annotation Services | Teanbris Studio',
+            description: 'Managed image and video annotation for computer vision, with task design, bounding boxes, segmentation, classification, review, and structured delivery.',
+            path: '/image-video-annotation',
+            type: 'WebPage',
+            includeSchema: true
+        },
+        'human-evaluation-rlhf': {
+            title: 'RLHF & Human Evaluation Services | Teanbris Studio',
+            description: 'Human evaluation and RLHF data operations for model response scoring, preference ranking, rubric design, expert review, adjudication, and delivery.',
+            path: '/human-evaluation-rlhf',
+            type: 'WebPage',
+            includeSchema: true
+        },
+        'ai-data-quality-assurance': {
+            title: 'AI Data Quality Assurance Services | Teanbris Studio',
+            description: 'AI data quality assurance with validation, sampling, human review, disagreement analysis, adjudication, acceptance records, and delivery controls.',
+            path: '/ai-data-quality-assurance',
+            type: 'WebPage',
+            includeSchema: true
+        },
         process: {
             title: 'Project Delivery & Quality Process | Teanbris Studio',
-            description: 'A clear delivery process for human data programs: scope, pilot, production, validation, review, and handover.',
+            description: 'A clear delivery process for human data programs: scope, pilot, production, validation, human review, adjudication, and documented handover.',
             path: '/process',
             type: 'WebPage',
             includeSchema: true
@@ -102,7 +130,7 @@
         },
         terms: {
             title: 'Terms of Service | Teanbris Studio',
-            description: 'Master terms of service and vendor agreement for Teanbris Studio platforms, projects, and AI data services.',
+            description: 'Master terms of service and vendor agreement for Teanbris Studio platforms, contributor projects, managed programs, and AI data services.',
             path: '/terms',
             type: 'WebPage',
             includeSchema: true
@@ -206,12 +234,12 @@
     };
 
     const SERVICE_NAMES = [
-        'Vendor Network Coordination',
-        'Voice Recording Projects',
-        'Image Collection Programs',
-        'Text Data Workflows',
-        'Annotation & Labelling',
-        'Quality Review & Delivery'
+        'Speech Data Collection',
+        'Image and Video Annotation',
+        'Human Evaluation and RLHF',
+        'AI Data Quality Assurance',
+        'Text and Multimodal Data Operations',
+        'Workflow Design and Delivery'
     ];
 
     function normalizePath(pathname) {
@@ -396,6 +424,16 @@
             logo: absoluteAssetUrl(SITE_CONFIG.logo),
             founder: { '@id': `${SITE_CONFIG.url}/arfat-ansari#person` },
             description: SITE_CONFIG.description,
+            areaServed: 'Worldwide',
+            knowsAbout: [
+                'AI data collection',
+                'Data annotation',
+                'Speech data',
+                'Computer vision data',
+                'Human evaluation',
+                'Reinforcement learning from human feedback',
+                'AI data quality assurance'
+            ],
             contactPoint: [{
                 '@type': 'ContactPoint',
                 email: SITE_CONFIG.email,
@@ -435,7 +473,10 @@
                 '@id': `${SITE_CONFIG.url}/#website`,
                 url: SITE_CONFIG.url,
                 name: SITE_CONFIG.name,
-                description: SITE_CONFIG.description
+                alternateName: [SITE_CONFIG.alternateName, 'Teanbris Studio AI Data Operations'],
+                description: SITE_CONFIG.description,
+                publisher: { '@id': `${SITE_CONFIG.url}/#organization` },
+                inLanguage: 'en-IN'
             });
 
             schemaEntries.push({

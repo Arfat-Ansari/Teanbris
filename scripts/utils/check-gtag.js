@@ -2,13 +2,13 @@ const fs = require('fs');
 const path = require('path');
 
 const GOOGLE_TAG = `<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5S6PQSMFE0"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-6FG6VE0F42');
+  gtag('config', 'G-5S6PQSMFE0');
 </script>`;
 
 function checkDir(dir) {
@@ -19,7 +19,7 @@ function checkDir(dir) {
       checkDir(fullPath);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const content = fs.readFileSync(fullPath, 'utf8');
-      if (!content.includes('G-6FG6VE0F42')) {
+      if (!content.includes('G-5S6PQSMFE0')) {
         console.log('MISSING Google Tag:', path.relative(process.cwd(), fullPath));
       }
     }

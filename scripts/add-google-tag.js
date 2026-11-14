@@ -1,14 +1,16 @@
 const fs = require('fs');
 const path = require('path');
 
+const GOOGLE_TAG_ID = 'G-5S6PQSMFE0';
+
 const gTagSnippet = `    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FG6VE0F42"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-6FG6VE0F42');
+      gtag('config', '${GOOGLE_TAG_ID}');
     </script>
 `;
 
@@ -31,10 +33,7 @@ function getHtmlFiles(dir) {
     return results;
 }
 
-const targetDirs = [
-    path.join(__dirname, '..', 'public'),
-    path.join(__dirname, '..', 'teanbris-studio-main', 'public')
-];
+const targetDirs = [path.join(__dirname, '..', 'public')];
 
 let targetFiles = [];
 for (const dir of targetDirs) {
@@ -50,7 +49,7 @@ for (const filePath of targetFiles) {
     const content = fs.readFileSync(filePath, 'utf8');
     
     // Check if tag is already present
-    if (content.includes('G-6FG6VE0F42') || content.includes('gtag/js?id=')) {
+    if (content.includes(GOOGLE_TAG_ID) || content.includes('gtag/js?id=')) {
         console.log(`[SKIP - Already present] ${path.relative(path.join(__dirname, '..'), filePath)}`);
         alreadyHasTagCount++;
         continue;

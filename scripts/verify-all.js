@@ -41,8 +41,8 @@ for (const h of htmlFiles) {
   const fullPath = path.join(__dirname, '..', h);
   const content = fs.readFileSync(fullPath, 'utf8');
   
-  const hasGtag = content.includes('G-6FG6VE0F42');
-  console.log(' [' + (hasGtag ? 'PASS' : 'FAIL') + '] Google Tag (G-6FG6VE0F42) in ' + h);
+  const hasGtag = content.includes('G-5S6PQSMFE0');
+  console.log(' [' + (hasGtag ? 'PASS' : 'FAIL') + '] Google Tag (G-5S6PQSMFE0) in ' + h);
   if (!hasGtag) htmlPass = false;
 
   // Check asset references

@@ -42,6 +42,26 @@ status = 200
   status = 200
 
 [[redirects]]
+  from = "/speech-data-collection"
+  to = "/speech-data-collection.html"
+  status = 200
+
+[[redirects]]
+  from = "/image-video-annotation"
+  to = "/image-video-annotation.html"
+  status = 200
+
+[[redirects]]
+  from = "/human-evaluation-rlhf"
+  to = "/human-evaluation-rlhf.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-data-quality-assurance"
+  to = "/ai-data-quality-assurance.html"
+  status = 200
+
+[[redirects]]
   from = "/process"
   to = "/process.html"
   status = 200

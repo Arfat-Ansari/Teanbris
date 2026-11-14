@@ -41,7 +41,7 @@ async function runTests() {
         assert(indexRes.status === 200, 'index.html served with 200 OK');
         const indexHtml = indexRes.data;
 
-        assert(indexHtml.includes('G-6FG6VE0F42'), 'index.html contains Google Tag G-6FG6VE0F42');
+        assert(indexHtml.includes('G-5S6PQSMFE0'), 'index.html contains Google Tag G-5S6PQSMFE0');
         assert(!indexHtml.includes('grok-video-6be8b873-d70c-4414-b491-e857a0477de9.mp4'), 'index.html has NO grok-video embed');
         assert(!indexHtml.includes('id="brand-reel"'), 'index.html has NO brand-reel section');
         assert(!indexHtml.includes('id="portfolio-section"'), 'index.html has NO commercial portfolio section');
@@ -59,7 +59,7 @@ async function runTests() {
         assert(projectsRes.status === 200, 'projects.html served with 200 OK');
         const projectsHtml = projectsRes.data;
 
-        assert(projectsHtml.includes('G-6FG6VE0F42'), 'projects.html contains Google Tag G-6FG6VE0F42');
+        assert(projectsHtml.includes('G-5S6PQSMFE0'), 'projects.html contains Google Tag G-5S6PQSMFE0');
         assert(projectsHtml.includes('Indian Language Speaker Registration Form'), 'projects.html contains real project 1');
         assert(projectsHtml.includes('Object Image Collection Project'), 'projects.html contains real project 2');
         assert(!projectsHtml.includes('curated-voice-indic-01'), 'projects.html has NO fake project curated-voice-indic-01');
@@ -79,7 +79,7 @@ async function runTests() {
         assert(servRes.status === 200, 'services.html served with 200 OK');
         const servHtml = servRes.data;
 
-        assert(servHtml.includes('G-6FG6VE0F42'), 'services.html contains Google Tag G-6FG6VE0F42');
+        assert(servHtml.includes('G-5S6PQSMFE0'), 'services.html contains Google Tag G-5S6PQSMFE0');
         assert(!servHtml.includes('Creative & Media Prompt.mp4'), 'services.html has NO commercial video prompt embed');
         assert(servHtml.toLowerCase().includes('human evaluation'), 'services.html features human model evaluation');
 

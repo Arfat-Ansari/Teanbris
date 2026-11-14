@@ -50,6 +50,22 @@
         "destination": "/ai-data-services.html"
       },
       {
+        "source": "/speech-data-collection",
+        "destination": "/speech-data-collection.html"
+      },
+      {
+        "source": "/image-video-annotation",
+        "destination": "/image-video-annotation.html"
+      },
+      {
+        "source": "/human-evaluation-rlhf",
+        "destination": "/human-evaluation-rlhf.html"
+      },
+      {
+        "source": "/ai-data-quality-assurance",
+        "destination": "/ai-data-quality-assurance.html"
+      },
+      {
         "source": "/process",
         "destination": "/process.html"
       },

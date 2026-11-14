@@ -639,8 +639,8 @@ Sent from Teanbris Studio Website
 ${submittedAt}
         `;
 
-        // Setup From Email properly - Resend requires verified domain or official@teanbrisstudio.in
-        const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+        // Resend accepts any sender local-part on the verified services subdomain.
+        const fromEmail = process.env.EMAIL_USER || 'contact@services.teanbrisstudio.in';
         const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
         
         await sendResendEmail({
@@ -737,6 +737,10 @@ const seoPages = {
     '/arfat-ansari': 'arfat-ansari.html',
     '/services': 'services.html',
     '/ai-data-services': 'ai-data-services.html',
+    '/speech-data-collection': 'speech-data-collection.html',
+    '/image-video-annotation': 'image-video-annotation.html',
+    '/human-evaluation-rlhf': 'human-evaluation-rlhf.html',
+    '/ai-data-quality-assurance': 'ai-data-quality-assurance.html',
     '/process': 'process.html',
     '/philosophy': 'philosophy.html',
     '/contact': 'contact.html',

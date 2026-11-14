@@ -41,17 +41,51 @@ function isRateLimited(ip) {
 
 async function storeSubmission(record) {
     const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT;
-    if (!serviceAccountJson) return false;
-    if (!getApps().length) {
-        initializeApp({ credential: cert(JSON.parse(serviceAccountJson)) });
+    if (serviceAccountJson) {
+        try {
+            if (!getApps().length) {
+                initializeApp({ credential: cert(JSON.parse(serviceAccountJson)) });
+            }
+            const ref = await getFirestore().collection('contact-submissions').add({
+                ...record,
+                submittedAt: FieldValue.serverTimestamp(),
+                source: 'website-contact-form',
+                status: 'new',
+                deliveryStatus: 'stored-netlify'
+            });
+            return { id: ref.id, update: (fields) => ref.update(fields) };
+        } catch (error) {
+            console.warn('Firebase Admin storage failed; trying the Firestore web fallback:', error.message);
+        }
     }
-    return getFirestore().collection('contact-submissions').add({
-        ...record,
-        submittedAt: FieldValue.serverTimestamp(),
-        source: 'website-contact-form',
-        status: 'new',
-        deliveryStatus: 'stored-netlify'
+
+    // The Firebase Admin credential is optional. The web fallback is protected by
+    // the strict create-only rules for contact-submissions and works on Spark.
+    const projectId = process.env.FIREBASE_PROJECT_ID || 'teanbris-studio';
+    const apiKey = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyA2GOIRMMAl47GGax13SY-nt4s3SeqZ8Q4';
+    const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/contact-submissions?key=${encodeURIComponent(apiKey)}`;
+    const fields = {
+        name: { stringValue: record.name },
+        email: { stringValue: record.email },
+        phone: { stringValue: record.phone || '' },
+        service: { stringValue: record.service || 'General Inquiry' },
+        message: { stringValue: record.message },
+        submittedAt: { timestampValue: new Date().toISOString() },
+        source: { stringValue: 'website-contact-form' },
+        status: { stringValue: 'new' },
+        deliveryStatus: { stringValue: 'stored-client-fallback' }
+    };
+    const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields })
     });
+    if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        throw new Error(`Firestore fallback returned ${response.status}${detail ? `: ${detail.slice(0, 180)}` : ''}`);
+    }
+    const document = await response.json();
+    return { id: String(document.name || '').split('/').pop(), update: null };
 }
 
 exports.handler = async (event, context) => {
@@ -155,7 +189,7 @@ exports.handler = async (event, context) => {
         const resendApiKey = process.env.RESEND_API_KEY;
         if (resendApiKey) {
             try {
-                const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+                const fromEmail = 'contact@services.teanbrisstudio.in';
                 const toEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
                 const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
 
@@ -228,7 +262,7 @@ exports.handler = async (event, context) => {
             }
         }
 
-        if (storedRef && emailSent) {
+        if (storedRef?.update && emailSent) {
             await storedRef.update({
                 deliveryStatus: 'emailed',
                 emailedAt: FieldValue.serverTimestamp()

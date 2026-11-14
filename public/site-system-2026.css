@@ -253,6 +253,69 @@
     }
 }
 
+/* Search landing pages: quiet navigation context and readable long-form detail. */
+.ts-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: var(--ts-shell);
+    margin: 0 auto;
+    padding-top: 112px;
+    color: rgba(223, 232, 237, .62);
+    font-size: .78rem;
+    letter-spacing: .04em;
+}
+
+.ts-breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ts-breadcrumbs a:hover,
+.ts-breadcrumbs a:focus-visible {
+    color: var(--ts-cyan);
+}
+
+.ts-service-page .ts-page-hero {
+    min-height: 640px;
+    padding-top: 72px;
+}
+
+.ts-service-page .ts-page-hero__aside > p {
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+.ts-service-note {
+    max-width: 860px;
+    margin-top: 40px;
+    padding: 24px 28px;
+    border-left: 2px solid var(--ts-cyan);
+    background: rgba(12, 30, 41, .06);
+}
+
+.ts-service-note strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ts-ink);
+}
+
+.ts-service-note p {
+    margin: 0;
+    color: var(--ts-muted);
+    line-height: 1.75;
+}
+
+@media (max-width: 640px) {
+    .ts-breadcrumbs {
+        padding-top: 92px;
+    }
+
+    .ts-service-page .ts-page-hero {
+        min-height: auto;
+        padding-top: 52px;
+    }
+}
+
 * {
     box-sizing: border-box;
 }

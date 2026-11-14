@@ -15,6 +15,8 @@ const shell = read('public/site-shell-2026.js');
 const chatbot = read('public/chatbot.js');
 const portal = read('public/portal.js');
 const projects = read('public/projects.html');
+const contact = read('public/contact.html');
+const contactForm = read('public/contact-form.js');
 const admin = read('public/admin.html');
 const adminSetup = read('public/admin-setup.html');
 const firestoreRules = read('firestore.rules');
@@ -22,14 +24,40 @@ const storageRules = read('storage.rules');
 const sitemap = read('public/sitemap.xml');
 const robots = read('public/robots.txt');
 const firebase = JSON.parse(read('firebase.json'));
+const googleTagId = 'G-5S6PQSMFE0';
+const retiredGoogleTagId = 'G-6FG6VE0F42';
+
+function publicHtmlDocuments(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) publicHtmlDocuments(fullPath, files);
+    else if (entry.isFile() && entry.name.endsWith('.html') && !entry.name.startsWith('google')) {
+      const content = fs.readFileSync(fullPath, 'utf8');
+      if (/<head(?:\s[^>]*)?>/i.test(content)) files.push({ fullPath, content });
+    }
+  }
+  return files;
+}
 
 check(!/nav-center-dispatch|nav-dispatch-label/i.test(index + shell), 'Removed header dispatch line is absent');
 check(founder.includes('"@type": "ProfilePage"') && founder.includes('Arfat Ansari'), 'Founder ProfilePage schema exists');
 check(sitemap.includes('https://teanbrisstudio.in/arfat-ansari'), 'Founder URL is in sitemap');
 check(robots.includes('Sitemap: https://teanbrisstudio.in/sitemap.xml'), 'Robots file advertises sitemap');
+const htmlDocuments = publicHtmlDocuments(path.join(root, 'public'));
+check(htmlDocuments.every(({ content }) =>
+  content.includes(`gtag/js?id=${googleTagId}`) &&
+  content.includes(googleTagId) &&
+  !content.includes(retiredGoogleTagId)),
+  `Every HTML document uses Google tag ${googleTagId}`);
+check(htmlDocuments.every(({ content }) =>
+  (content.match(/googletagmanager\.com\/gtag\/js\?id=/g) || []).length === 1),
+  'Every HTML document loads Google tag once');
 check(!chatbot.includes('nvapi-'), 'No NVIDIA credential is present in browser code');
 check(chatbot.includes('escapeHtml(text)'), 'Chatbot output is HTML-escaped');
 check(!portal.includes('/api/drive/upload') && portal.includes('uploadPortalFile'), 'Portal uses Firebase Storage rather than dead Express upload route');
+check(!/id=["']honey-field["']|name=["'](?:_honey|website)["']/i.test(contact) &&
+  !/Thanks\. We will be in touch soon\.|getElementById\(["']honey-field["']\)/.test(contactForm),
+  'Contact submissions cannot be silently discarded by browser autofill');
 check(!/id="admin-email"[^>]*placeholder="official@teanbrisstudio\.in"/i.test(admin) &&
   !admin.includes('admin-allowed-email') &&
   !adminSetup.includes('official@teanbrisstudio.in'),

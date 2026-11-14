@@ -134,7 +134,7 @@ exports.contactHttp = onRequest({ region: 'us-central1', cors: WEB_ORIGINS, maxI
     }
 
     try {
-        const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+        const fromEmail = process.env.EMAIL_USER || 'contact@services.teanbrisstudio.in';
         const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
         const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
         const { error } = await resend.emails.send({
@@ -218,7 +218,7 @@ exports.sendContactEmail = onCall({
         );
     }
 
-    const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+    const fromEmail = process.env.EMAIL_USER || 'contact@services.teanbrisstudio.in';
     const toAdminEmail = process.env.ADMIN_EMAIL || 'official@teanbrisstudio.in';
 
     // Email to Teanbris Studio
@@ -361,7 +361,7 @@ exports.sendWelcomeEmail = require('firebase-functions/v1').auth.user().onCreate
     const resend = getResendClient();
     if (!resend) return;
 
-    const fromEmail = process.env.EMAIL_USER || 'website@services.teanbrisstudio.in';
+    const fromEmail = process.env.EMAIL_USER || 'contact@services.teanbrisstudio.in';
 
     const safeDisplayName = escapeHtml(user.displayName || 'there');
     const welcomeMail = {

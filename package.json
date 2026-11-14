@@ -10,8 +10,9 @@
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "build:optimized-assets": "node scripts/build-optimized-assets.js",
     "audit:website": "node scripts/website-audit.js",
-    "test:contact": "node --test tests/contact-delivery.test.js",
-    "predeploy:check": "node scripts/predeploy-check.js"
+    "audit:seo": "node scripts/seo-audit.js",
+    "test:contact": "node --test tests/contact-delivery.test.js tests/contact-form-autofill.test.js",
+    "predeploy:check": "node scripts/seo-audit.js && node scripts/predeploy-check.js"
   },
   "keywords": [
     "teanbris",
