@@ -492,9 +492,10 @@
         /* ========== PROJECT GRID ========== */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 1.35rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
             margin-bottom: 2.5rem;
+            align-items: stretch;
         }
 
         .project-card {
@@ -596,7 +597,7 @@
         }
 
         .project-card-desc {
-            color: #8896ab;
+            color: #939aa9;
             font-size: 0.88rem;
             line-height: 1.65;
             margin-bottom: 1.15rem;
@@ -604,6 +605,9 @@
             display: flex;
             flex-direction: column;
             gap: 0.65rem;
+            max-height: 230px;
+            overflow-y: auto;
+            padding-right: 8px;
         }
 
         .project-card-desc p { margin: 0; }

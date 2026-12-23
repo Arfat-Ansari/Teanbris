@@ -30,6 +30,25 @@ body.ts-page-v2 {
     color: var(--tf-ink);
 }
 
+/* Never leave any section stuck invisible on inner pages or fast/hash scrolling */
+html.js body.ts-page-v2 .ts-reveal-v2,
+html.js body.ts-page-v2 .ts-reveal-v2[data-reveal-ready="true"],
+html.js body.enterprise-home-v2 .ts-reveal,
+html.js body.enterprise-home-v2 .ts-reveal[data-reveal-ready="true"],
+body.ts-page-v2 .ts-reveal-v2,
+body.enterprise-home-v2 .ts-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+/* Fixed header scroll clearance for all anchor sections */
+body.enterprise-home-v2 section[id],
+body.ts-page-v2 section[id],
+#tf-artifact-bench {
+    scroll-margin-top: 96px;
+}
+
 body.enterprise-home-v2 .ts-section--paper,
 body.ts-page-v2 .ts-section-v2--paper {
     background: var(--tf-surface-1);
@@ -1101,9 +1120,11 @@ body.ts-page-v2 .ts-form-v2 textarea:focus {
     }
 
     .tf-schema-pane {
-        white-space: pre-wrap;
-        word-break: break-word;
-        font-size: 0.74rem;
+        white-space: pre;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        word-break: normal;
+        font-size: 0.72rem;
     }
 
     .tf-bench__tabs {

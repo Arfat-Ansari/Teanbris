@@ -33,6 +33,19 @@ body.enterprise-home-v2 {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Render hero headline instantaneously — zero invisible stagger lag */
+body.enterprise-home-v2 .ts-hero-title .line-inner,
+body.enterprise-home-v2 .ts-hero-title .line {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Prevent fixed glass navbar from overlapping any scrolled section heading */
+body.enterprise-home-v2 section[id],
+body.enterprise-home-v2 #tf-artifact-bench {
+    scroll-margin-top: 96px;
+}
+
 /* ---------- 1. Floating Glass Command Navbar ---------- */
 body.enterprise-home-v2 .ts-nav {
     background: transparent;
@@ -766,10 +779,13 @@ body.enterprise-home-v2 .ts-shell {
     margin-inline: auto;
 }
 
-/* Keep every section immediately live & crisp — never stuck at opacity: 0 on fast scroll */
+/* Keep every section immediately live & crisp — never stuck at opacity: 0 on fast/hash scroll */
+html.js body.enterprise-home-v2 .ts-reveal,
+html.js body.enterprise-home-v2 .ts-reveal[data-reveal-ready="true"],
 body.enterprise-home-v2 .ts-reveal {
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
 }
 
 body.enterprise-home-v2 .ts-section {
@@ -1114,8 +1130,10 @@ body.enterprise-home-v2 .project-card--stack .project-signal span {
 
 body.enterprise-home-v2 .project-card--stack .project-signal__frame {
     position: relative;
-    width: 58px;
+    width: 62px;
     height: 44px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
 body.enterprise-home-v2 .project-card--stack .card-info-col {
