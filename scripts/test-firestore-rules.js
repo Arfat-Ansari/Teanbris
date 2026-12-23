@@ -97,6 +97,82 @@ async function main() {
       summary: 'Admin write succeeds'
     }));
 
+    // --- Vendor Operations OS Rules Verification ---
+    const vendor = testEnv.authenticatedContext('vendor-1', { email: 'partner@example.com' }).firestore();
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), 'users', 'vendor-1'), {
+        uid: 'vendor-1', email: 'partner@example.com', role: 'vendor',
+        vendorStatus: 'approved', suspended: false, publicId: 'VEN-TNB-0001'
+      });
+      await setDoc(doc(context.firestore(), 'users', 'unapproved-1'), {
+        uid: 'unapproved-1', email: 'pending@example.com', role: 'vendor',
+        vendorStatus: 'pending', suspended: false
+      });
+      await setDoc(doc(context.firestore(), 'assignments', 'assign-1'), {
+        userId: 'user-1', vendorUid: 'vendor-1', projectId: 'lBpzydH2qehXGKxg8FlM',
+        participantCode: 'PR-SP-001', status: 'assigned', archived: false
+      });
+      await setDoc(doc(context.firestore(), 'projectReports', 'lBpzydH2qehXGKxg8FlM'), {
+        rows: [{ email: 'private@example.com' }]
+      });
+      await setDoc(doc(context.firestore(), 'walletAccounts', 'user-1_INR'), {
+        userId: 'user-1', currency: 'INR', available: 500, pending: 0
+      });
+      await setDoc(doc(context.firestore(), 'walletLedger', 'inv_1'), {
+        userId: 'user-1', currency: 'INR', amount: 500, type: 'invoice_approved'
+      });
+    });
+
+    // Contributor cannot self-elevate vendorStatus or isAdmin
+    await assertFails(updateDoc(doc(owner, 'users', 'user-1'), { vendorStatus: 'approved' }));
+    await assertFails(updateDoc(doc(owner, 'users', 'user-1'), { isAdmin: true }));
+    await assertSucceeds(setDoc(doc(owner, 'users', 'user-1'), {
+      name: 'Safe User', email: 'user@example.com', role: 'contributor'
+    }, { merge: true }));
+
+    // Payout profiles: strict owner/admin read & exact 10-key allowlist
+    await assertSucceeds(setDoc(doc(owner, 'payoutProfiles', 'user-1'), {
+      accountHolderName: 'Test User',
+      accountNumber: '123456789012',
+      accountLast4: '9012',
+      ifscOrSwift: 'HDFC0001234',
+      branchName: 'Delhi',
+      payoutMethod: 'Bank Transfer',
+      taxId: '',
+      mobileNumber: '+919999999999',
+      currency: 'INR',
+      updatedAt: new Date()
+    }));
+    await assertFails(getDoc(doc(stranger, 'payoutProfiles', 'user-1')));
+    await assertFails(getDoc(doc(vendor, 'payoutProfiles', 'user-1')));
+    await assertSucceeds(getDoc(doc(admin, 'payoutProfiles', 'user-1')));
+
+    // Assignments: participant + approved vendor read, unapproved vendor & stranger denied
+    await assertSucceeds(getDoc(doc(owner, 'assignments', 'assign-1')));
+    await assertSucceeds(getDoc(doc(vendor, 'assignments', 'assign-1')));
+    await assertFails(getDoc(doc(stranger, 'assignments', 'assign-1')));
+    const unapprovedVendor = testEnv.authenticatedContext('unapproved-1', { email: 'pending@example.com' }).firestore();
+    await assertFails(getDoc(doc(unapprovedVendor, 'assignments', 'assign-1')));
+
+    // Project reports: admin only (fixes Yugmai PII leak)
+    await assertFails(getDoc(doc(owner, 'projectReports', 'lBpzydH2qehXGKxg8FlM')));
+    await assertFails(getDoc(doc(vendor, 'projectReports', 'lBpzydH2qehXGKxg8FlM')));
+    await assertSucceeds(getDoc(doc(admin, 'projectReports', 'lBpzydH2qehXGKxg8FlM')));
+
+    // Wallets & immutable ledger
+    await assertSucceeds(getDoc(doc(owner, 'walletAccounts', 'user-1_INR')));
+    await assertFails(getDoc(doc(stranger, 'walletAccounts', 'user-1_INR')));
+    await assertFails(setDoc(doc(owner, 'walletAccounts', 'user-1_INR'), { available: 999999 }, { merge: true }));
+    await assertFails(updateDoc(doc(admin, 'walletLedger', 'inv_1'), { amount: 999999 }));
+
+    // Audit logs & system counters: admin only
+    await assertFails(setDoc(doc(owner, 'system', 'counters'), { lastVenSeq: 999 }));
+    await assertFails(getDoc(doc(owner, 'auditLogs', 'log-1')));
+    await assertSucceeds(setDoc(doc(admin, 'auditLogs', 'log-1'), {
+      actorUid: 'admin-1', action: 'TEST_ACTION', entityType: 'test', entityId: '1', createdAt: new Date()
+    }));
+    await assertFails(updateDoc(doc(admin, 'auditLogs', 'log-1'), { action: 'TAMPERED' }));
+
     console.log('Firestore rules workflow checks passed.');
   } finally {
     await testEnv.cleanup();

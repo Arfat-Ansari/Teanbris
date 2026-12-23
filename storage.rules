@@ -21,6 +21,29 @@ service firebase.storage {
             || request.resource.contentType == 'application/pdf');
     }
 
+    // Private vendor KYC / registration proofs (strictly owner + admin, zero public access).
+    match /vendor-proofs/{userId}/{allPaths=**} {
+      allow read: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size > 0
+        && request.resource.size < 15 * 1024 * 1024
+        && (request.resource.contentType == 'application/pdf'
+            || request.resource.contentType.matches('image/(jpeg|png|webp)'));
+    }
+
+    // Private payout / transfer proofs (strictly recipient + admin, zero public access).
+    match /payout-proofs/{userId}/{allPaths=**} {
+      allow read: if request.auth != null
+        && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin()
+        && request.resource.size > 0
+        && request.resource.size < 15 * 1024 * 1024
+        && (request.resource.contentType == 'application/pdf'
+            || request.resource.contentType.matches('image/(jpeg|png|webp)'));
+    }
+
     // Contributor CVs, work submissions, invoices, and application files.
     match /user-uploads/{userId}/{allPaths=**} {
       allow read: if request.auth != null

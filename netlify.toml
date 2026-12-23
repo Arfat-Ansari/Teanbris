@@ -127,6 +127,16 @@ status = 200
   status = 200
 
 [[redirects]]
+  from = "/vendor-ops"
+  to = "/vendor-ops.html"
+  status = 200
+
+[[redirects]]
+  from = "/partner-intake"
+  to = "/partner-intake.html"
+  status = 200
+
+[[redirects]]
   from = "/dashboard"
   to = "/portal.html"
   status = 200

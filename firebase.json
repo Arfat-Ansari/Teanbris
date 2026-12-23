@@ -30,6 +30,13 @@
         }
       },
       {
+        "source": "/api/vendor-ops/**",
+        "function": {
+          "functionId": "vendorOpsHttp",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/",
         "destination": "/index.html"
       },
@@ -116,6 +123,14 @@
       {
         "source": "/portal",
         "destination": "/portal.html"
+      },
+      {
+        "source": "/vendor-ops",
+        "destination": "/vendor-ops.html"
+      },
+      {
+        "source": "/partner-intake",
+        "destination": "/partner-intake.html"
       },
       {
         "source": "/dashboard",

@@ -1856,3 +1856,209 @@ body.ts-page-v2::selection {
     }
 }
 
+
+/* Structured AEO specs, capability link strips, and accessible FAQs */
+.ts-capability-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.ts-capability-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--ts-line-light);
+    border-radius: 999px;
+    color: var(--ts-text-light);
+    background: var(--ts-paper-raised);
+    font-size: .82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color var(--ts-ui-fast) ease, background-color var(--ts-ui-fast) ease, color var(--ts-ui-fast) ease;
+}
+
+.ts-capability-links a:hover {
+    border-color: #0d6078;
+    color: #0d6078;
+    background: #fff;
+}
+
+.ts-spec-table-wrap {
+    margin-top: 32px;
+    overflow-x: auto;
+    border: 1px solid var(--ts-line-dark);
+    border-radius: 14px;
+    background: var(--ts-ink-raised);
+}
+
+.ts-section-v2--paper .ts-spec-table-wrap {
+    border-color: var(--ts-line-light);
+    background: var(--ts-paper-raised);
+}
+
+.ts-spec-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.ts-spec-table th,
+.ts-spec-table td {
+    padding: 16px 20px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--ts-line-dark);
+}
+
+.ts-section-v2--paper .ts-spec-table th,
+.ts-section-v2--paper .ts-spec-table td {
+    border-bottom-color: var(--ts-line-light);
+}
+
+.ts-spec-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ts-spec-table th {
+    color: var(--ts-signal);
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ts-section-v2--paper .ts-spec-table th {
+    color: #0d6078;
+}
+
+.ts-spec-table td {
+    color: var(--ts-muted-dark);
+}
+
+.ts-spec-table td strong {
+    color: var(--ts-text-dark);
+    font-weight: 600;
+}
+
+.ts-section-v2--paper .ts-spec-table td {
+    color: var(--ts-muted-light);
+}
+
+.ts-section-v2--paper .ts-spec-table td strong {
+    color: var(--ts-text-light);
+}
+
+.ts-spec-table a {
+    color: var(--ts-signal);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ts-section-v2--paper .ts-spec-table a {
+    color: #0d6078;
+}
+
+.ts-spec-table a:hover {
+    text-decoration: underline;
+}
+
+.ts-faq-list {
+    display: grid;
+    gap: 0;
+    margin-top: 28px;
+    border-top: 1px solid var(--ts-line-dark);
+}
+
+.ts-section-v2--paper .ts-faq-list {
+    border-top-color: var(--ts-line-light);
+}
+
+.ts-faq-item {
+    border-bottom: 1px solid var(--ts-line-dark);
+}
+
+.ts-section-v2--paper .ts-faq-item {
+    border-bottom-color: var(--ts-line-light);
+}
+
+.ts-faq-item summary {
+    position: relative;
+    padding: 22px 44px 22px 0;
+    color: var(--ts-text-dark);
+    font-family: Outfit, Inter, sans-serif;
+    font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ts-section-v2--paper .ts-faq-item summary {
+    color: var(--ts-text-light);
+}
+
+.ts-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.ts-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    color: var(--ts-signal);
+    font-family: Inter, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.ts-section-v2--paper .ts-faq-item summary::after {
+    color: #0d6078;
+}
+
+.ts-faq-item[open] summary::after {
+    content: '−';
+}
+
+.ts-faq-item p {
+    max-width: 78ch;
+    margin: 0 0 22px;
+    color: var(--ts-muted-dark);
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+.ts-section-v2--paper .ts-faq-item p {
+    color: var(--ts-muted-light);
+}
+
+.ts-faq-item a {
+    color: var(--ts-signal);
+    text-decoration: underline;
+}
+
+.ts-section-v2--paper .ts-faq-item a {
+    color: #0d6078;
+}
+
+.ts-direct-answer {
+    max-width: 74ch;
+    margin: 0 0 28px;
+    padding-left: 18px;
+    border-left: 2px solid var(--ts-signal);
+    color: var(--ts-muted-dark);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.ts-section-v2--paper .ts-direct-answer {
+    border-left-color: #0d6078;
+    color: #394650;
+}

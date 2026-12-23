@@ -3,10 +3,14 @@ const { onDocumentCreated } = require('firebase-functions/v2/firestore');
 const { beforeUserCreated } = require('firebase-functions/v2/identity');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, FieldValue } = require('firebase-admin/firestore');
+const { getAuth } = require('firebase-admin/auth');
 const { Resend } = require('resend');
+const { createVendorOpsService, isProtectedAdmin, filterReportRowsForCaller } = require('./vendor-ops');
 
 initializeApp();
 const db = getFirestore();
+const adminAuth = getAuth();
+const vendorOps = createVendorOpsService({ db, auth: adminAuth, FieldValue });
 
 const WEB_ORIGINS = [
     /^https:\/\/([a-z0-9-]+\.)?teanbrisstudio\.in$/i,
@@ -400,3 +404,245 @@ exports.sendWelcomeEmail = require('firebase-functions/v1').auth.user().onCreate
         console.error('Failed to send welcome email:', error);
     }
 });
+
+// ============================================
+// VENDOR OPERATIONS OS HTTP API
+// Authenticated via Firebase ID Token (never trusts client-supplied role/uid)
+// ============================================
+
+function getVendorOpsRoutePath(req) {
+    const rawPath = String(req.path || req.url || '/').split('?')[0];
+    return rawPath.replace(/^\/api\/vendor-ops(?=\/|$)/, '') || '/';
+}
+
+async function verifyBearerUser(req) {
+    const header = String(req.headers.authorization || '');
+    const match = header.match(/^Bearer\s+(.+)$/i);
+    if (!match || !match[1]) {
+        const err = new Error('Authentication required.');
+        err.status = 401;
+        throw err;
+    }
+    try {
+        return await adminAuth.verifyIdToken(match[1].trim(), true);
+    } catch (_) {
+        const err = new Error('Invalid or expired session token.');
+        err.status = 401;
+        throw err;
+    }
+}
+
+async function assertAdminCaller(decoded) {
+    const email = String(decoded.email || '').trim().toLowerCase();
+    if (email === 'official@teanbrisstudio.in') return true;
+    const roleClaim = String(decoded.role || '').toLowerCase();
+    if (roleClaim === 'admin' || roleClaim === 'super_admin') return true;
+    const snap = await db.collection('users').doc(decoded.uid).get();
+    if (snap.exists && isProtectedAdmin(snap.data(), email)) return true;
+    const err = new Error('Administrator access required.');
+    err.status = 403;
+    throw err;
+}
+
+exports.vendorOpsHttp = onRequest(
+    { region: 'us-central1', cors: WEB_ORIGINS, maxInstances: 10, timeoutSeconds: 30 },
+    async (req, res) => {
+        res.set('Cache-Control', 'no-store');
+        const route = getVendorOpsRoutePath(req);
+        const method = String(req.method || 'GET').toUpperCase();
+
+        if (!['GET', 'POST'].includes(method)) {
+            res.set('Allow', 'GET, POST');
+            return res.status(405).json({ ok: false, error: 'Method not allowed.' });
+        }
+
+        let caller;
+        try {
+            caller = await verifyBearerUser(req);
+        } catch (err) {
+            return res.status(err.status || 401).json({ ok: false, error: err.message });
+        }
+
+        try {
+            if (method === 'GET' && route === '/me') {
+                const ensured = await vendorOps.ensureUserProfile(caller, {});
+                const [payoutSnap, walletsSnap] = await Promise.all([
+                    db.collection('payoutProfiles').doc(caller.uid).get(),
+                    db.collection('walletAccounts').where('userId', '==', caller.uid).get()
+                ]);
+                const payoutRaw = payoutSnap.exists ? payoutSnap.data() : null;
+                const payoutSummary = payoutRaw ? {
+                    accountHolderName: payoutRaw.accountHolderName || '',
+                    maskedAccount: payoutRaw.maskedAccount || '',
+                    accountLast4: payoutRaw.accountLast4 || '',
+                    ifscOrSwift: payoutRaw.ifscOrSwift || '',
+                    branchName: payoutRaw.branchName || '',
+                    currency: payoutRaw.currency || 'INR'
+                } : null;
+                const wallets = walletsSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+                return res.json({ ok: true, profile: ensured.profile, payoutProfile: payoutSummary, wallets });
+            }
+
+            if (method === 'POST' && route === '/profile/ensure') {
+                const result = await vendorOps.ensureUserProfile(caller, req.body || {});
+                return res.json({ ok: true, ...result });
+            }
+
+            if (method === 'POST' && route === '/payout-profile') {
+                const saved = await vendorOps.savePayoutProfile(caller, req.body || {});
+                return res.json({ ok: true, payoutProfile: saved });
+            }
+
+            if (method === 'POST' && route === '/partner-intake/enroll') {
+                const enrolled = await vendorOps.enrollViaPartnerLink(caller, {
+                    vendorCode: req.body?.vendorCode,
+                    projectId: req.body?.projectId,
+                    name: req.body?.name,
+                    locale: req.body?.locale
+                });
+                return res.json({ ok: true, ...enrolled });
+            }
+
+            if (method === 'POST' && route === '/vendor/apply') {
+                const applied = await vendorOps.applyVendor(caller, req.body || {});
+                return res.json(applied);
+            }
+
+            if (method === 'POST' && route === '/consents') {
+                const consent = await vendorOps.recordConsent(caller, req.body || {});
+                return res.json(consent);
+            }
+
+            if (method === 'POST' && route === '/invoices') {
+                const created = await vendorOps.submitInvoice(caller, req.body || {});
+                return res.json(created);
+            }
+
+            if (method === 'POST' && route === '/wallet/withdraw') {
+                const wd = await vendorOps.requestWithdrawal(caller, req.body || {});
+                return res.json({ ok: true, ...wd });
+            }
+
+            const myReportMatch = method === 'GET' && route.match(/^\/my-report\/([^/]+)$/);
+            if (myReportMatch) {
+                const projectId = decodeURIComponent(myReportMatch[1]);
+                const [repSnap, assignSnap] = await Promise.all([
+                    db.collection('projectReports').doc(projectId).get(),
+                    db.collection('assignments').where('userId', '==', caller.uid).limit(50).get()
+                ]);
+                const rows = repSnap.exists ? (repSnap.data().rows || []) : [];
+                const participantCodes = assignSnap.docs.map((d) => d.data().participantCode).filter(Boolean);
+                const isAdmin = caller.email?.toLowerCase() === 'official@teanbrisstudio.in';
+                return res.json({ ok: true, projectId, rows: filterReportRowsForCaller(rows, { uid: caller.uid, participantCodes, isAdmin }) });
+            }
+
+            const vendorDecisionMatch = method === 'POST' && route.match(/^\/admin\/vendors\/([^/]+)\/decision$/);
+            if (vendorDecisionMatch) {
+                await assertAdminCaller(caller);
+                const targetUid = decodeURIComponent(vendorDecisionMatch[1]);
+                const outcome = await vendorOps.decideVendor(
+                    caller,
+                    targetUid,
+                    String(req.body?.decision || '').trim().toLowerCase(),
+                    req.body?.reason || ''
+                );
+                return res.json({ ok: true, ...outcome });
+            }
+
+            if (method === 'POST' && route === '/admin/vendors/bulk-decision') {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.bulkDecideVendors(
+                    caller,
+                    req.body?.uids || [],
+                    String(req.body?.decision || '').trim().toLowerCase(),
+                    req.body?.reason || ''
+                );
+                return res.json({ ok: true, ...outcome });
+            }
+
+            const vendorTierMatch = method === 'POST' && route.match(/^\/admin\/vendors\/([^/]+)\/priority$/);
+            if (vendorTierMatch) {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.setVendorPriority(caller, decodeURIComponent(vendorTierMatch[1]), req.body?.tier);
+                return res.json({ ok: true, ...outcome });
+            }
+
+            const invoiceSettleMatch = method === 'POST' && route.match(/^\/admin\/invoices\/([^/]+)\/settle$/);
+            if (invoiceSettleMatch) {
+                await assertAdminCaller(caller);
+                const invoiceId = decodeURIComponent(invoiceSettleMatch[1]);
+                const outcome = await vendorOps.settleInvoice(caller, invoiceId, {
+                    decision: String(req.body?.decision || '').trim().toLowerCase(),
+                    approvedAmount: req.body?.approvedAmount,
+                    adminNote: req.body?.adminNote || ''
+                });
+                return res.json({ ok: true, ...outcome });
+            }
+
+            const payoutDecideMatch = method === 'POST' && route.match(/^\/admin\/payout-requests\/([^/]+)\/decision$/);
+            if (payoutDecideMatch) {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.decidePayoutRequest(
+                    caller,
+                    decodeURIComponent(payoutDecideMatch[1]),
+                    String(req.body?.decision || '').trim().toLowerCase(),
+                    req.body?.reference || ''
+                );
+                return res.json({ ok: true, ...outcome });
+            }
+
+            if (method === 'POST' && route === '/admin/payouts/release-pending') {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.releasePendingBalance(
+                    caller,
+                    String(req.body?.userId || '').trim(),
+                    req.body?.currency,
+                    req.body?.amount,
+                    req.body?.note || ''
+                );
+                return res.json({ ok: true, ...outcome });
+            }
+
+            const qcVerdictMatch = method === 'POST' && route.match(/^\/admin\/qc\/([^/]+)\/verdict$/);
+            if (qcVerdictMatch) {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.recordQcVerdict(caller, decodeURIComponent(qcVerdictMatch[1]), req.body || {});
+                return res.json(outcome);
+            }
+
+            const assignUpdateMatch = method === 'POST' && route.match(/^\/admin\/assignments\/([^/]+)\/delivery$/);
+            if (assignUpdateMatch) {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.setAssignmentDelivery(caller, decodeURIComponent(assignUpdateMatch[1]), req.body || {});
+                return res.json(outcome);
+            }
+
+            const reportImportMatch = method === 'POST' && route.match(/^\/admin\/reports\/([^/]+)\/import$/);
+            if (reportImportMatch) {
+                await assertAdminCaller(caller);
+                const outcome = await vendorOps.importProjectReportRows(caller, decodeURIComponent(reportImportMatch[1]), req.body?.rows || []);
+                return res.json(outcome);
+            }
+
+            if (method === 'GET' && route === '/admin/audit-logs') {
+                await assertAdminCaller(caller);
+                const snap = await db.collection('auditLogs').orderBy('createdAt', 'desc').limit(50).get();
+                return res.json({ ok: true, logs: snap.docs.map((d) => ({ id: d.id, ...d.data() })) });
+            }
+
+            const archiveMatch = method === 'POST' && route.match(/^\/admin\/assignments\/([^/]+)\/archive$/);
+            if (archiveMatch) {
+                await assertAdminCaller(caller);
+                const assignId = decodeURIComponent(archiveMatch[1]);
+                const outcome = await vendorOps.archiveAssignment(caller, assignId, req.body?.reason || '');
+                return res.json(outcome);
+            }
+
+            return res.status(404).json({ ok: false, error: 'Route not found.' });
+        } catch (err) {
+            const status = Number(err.status) || 400;
+            if (status >= 500) console.error('vendorOpsHttp error:', err);
+            return res.status(status).json({ ok: false, error: err.message || 'Request failed.' });
+        }
+    }
+);

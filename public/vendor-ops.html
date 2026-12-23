@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S6PQSMFE0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5S6PQSMFE0');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Operations Console | Teanbris Studio</title>
+    <meta name="description" content="Unified vendor operations console for Teanbris Studio partners: public ID, verification status, partner links, masked payout profile, assignments, and wallets.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-os.css?v=2">
+    <link rel="stylesheet" href="vendor-ops.css?v=4">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="os-body vo-body">
+    <div class="os-shell">
+        <aside class="os-sidebar" aria-label="Workspace navigation">
+            <div class="os-brand">
+                <a href="/" class="os-brand__link">
+                    <img src="logo-icon-transparent.png" alt="Teanbris Studio" width="28" height="28">
+                    <span class="os-brand__name">Teanbris Studio</span>
+                </a>
+                <span class="os-brand__tag">OS</span>
+            </div>
+
+            <div class="os-nav-group">
+                <div class="os-nav-group__label">Vendor Operations</div>
+                <button type="button" class="os-nav-item is-active" role="tab" aria-selected="true" data-vo-tab="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+                <button type="button" class="os-nav-item" role="tab" aria-selected="false" data-vo-tab="apply"><i data-lucide="file-signature"></i><span>Apply &amp; MSA</span></button>
+                <button type="button" class="os-nav-item" role="tab" aria-selected="false" data-vo-tab="links"><i data-lucide="link-2"></i><span>Partner Links</span></button>
+                <button type="button" class="os-nav-item" role="tab" aria-selected="false" data-vo-tab="payout"><i data-lucide="landmark"></i><span>Payout Profile</span></button>
+                <button type="button" class="os-nav-item" role="tab" aria-selected="false" data-vo-tab="team"><i data-lucide="users"></i><span>Team &amp; Assignments</span></button>
+                <button type="button" class="os-nav-item" role="tab" aria-selected="false" data-vo-tab="invoices"><i data-lucide="wallet"></i><span>Invoices &amp; Wallets</span></button>
+            </div>
+
+            <div class="os-nav-group">
+                <div class="os-nav-group__label">Switch Workspace</div>
+                <a href="/portal" class="os-nav-item"><i data-lucide="briefcase"></i><span>Contributor Portal</span></a>
+                <a href="/partner-intake?v=VEN-TNB-0001&amp;p=lBpzydH2qehXGKxg8FlM" class="os-nav-item"><i data-lucide="user-plus"></i><span>Partner Intake Flow</span></a>
+                <a href="/projects" class="os-nav-item"><i data-lucide="folder-open"></i><span>Live Projects</span></a>
+                <a href="/contact" class="os-nav-item"><i data-lucide="life-buoy"></i><span>Support</span></a>
+            </div>
+
+            <div class="os-sidebar__footer">
+                <div class="os-account-box">
+                    <span class="os-avatar" id="vo-avatar">TS</span>
+                    <div class="os-account-box__meta">
+                        <strong id="vo-sidebar-name">Preview session</strong>
+                        <span id="vo-sidebar-email">Not signed in</span>
+                    </div>
+                </div>
+                <a class="os-btn os-btn--primary" href="/auth?next=/vendor-ops" id="vo-sidebar-signin" style="width:100%;">Sign in</a>
+                <button class="os-btn" type="button" id="vo-signout-btn" hidden style="width:100%;"><i data-lucide="log-out"></i><span>Sign out</span></button>
+            </div>
+        </aside>
+        <div class="os-sidebar-scrim" id="os-sidebar-scrim"></div>
+
+        <div class="os-main-col">
+            <header class="os-topbar">
+                <div class="os-topbar__left">
+                    <button type="button" class="os-menu-btn" id="os-menu-btn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+                    <div class="os-crumb">
+                        <span>Vendor Ops</span>
+                        <span>/</span>
+                        <strong id="vo-topbar-title">Overview</strong>
+                    </div>
+                </div>
+                <div class="os-topbar__right">
+                    <button type="button" class="os-cmd-trigger" id="os-cmd-trigger" aria-label="Open command palette">
+                        <i data-lucide="search"></i>
+                        <span>Jump to...</span>
+                        <span class="os-kbd">Ctrl K</span>
+                    </button>
+                    <span class="os-chip" id="vo-session-chip">Preview mode</span>
+                </div>
+            </header>
+
+            <main class="os-content" id="main-content">
+                <div class="os-banner" id="vo-preview-banner">
+                    <div class="os-banner__copy">
+                        <i data-lucide="shield-alert"></i>
+                        <div>
+                            <strong>Inspecting workspace structure (not signed in)</strong>
+                            <span>Explore every tab, partner link generator, and bank-masking validation below. Sign in to connect live Firebase records and save changes.</span>
+                        </div>
+                    </div>
+                    <div class="os-banner__actions">
+                        <a class="os-btn os-btn--primary" href="/auth?next=/vendor-ops">Sign in</a>
+                        <a class="os-btn" href="/auth?mode=register">Apply as partner</a>
+                    </div>
+                </div>
+
+                <header class="os-page-head">
+                    <div>
+                        <h1 id="vo-page-heading">Partner &amp; Vendor Console</h1>
+                        <p>Manage verified vendor IDs, partner intake links, server-masked bank payout profiles, linked contributor assignments, and currency-separated wallet ledgers.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <a class="os-btn" href="/portal"><i data-lucide="arrow-left-right"></i><span>Contributor Portal</span></a>
+                        <a class="os-btn" href="/projects"><i data-lucide="external-link"></i><span>Live Projects</span></a>
+                    </div>
+                </header>
+
+                <!-- 1. Overview -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="overview">
+                    <div class="os-metrics">
+                        <div class="os-metric">
+                            <div class="os-metric__top"><span>Public ID</span><i data-lucide="hash"></i></div>
+                            <strong id="vo-public-id">—</strong>
+                            <small id="vo-role-label">Sign in to load assigned serial ID</small>
+                        </div>
+                        <div class="os-metric">
+                            <div class="os-metric__top"><span>Verification</span><i data-lucide="shield-check"></i></div>
+                            <strong id="vo-vendor-status">Unverified</strong>
+                            <small>Approved vendors unlock intake links</small>
+                        </div>
+                        <div class="os-metric">
+                            <div class="os-metric__top"><span>Linked Assignments</span><i data-lucide="users"></i></div>
+                            <strong id="vo-assignment-count">0</strong>
+                            <small>Active records bound to your account</small>
+                        </div>
+                        <div class="os-metric">
+                            <div class="os-metric__top"><span>Payout Profile</span><i data-lucide="landmark"></i></div>
+                            <strong id="vo-payout-summary">Not configured</strong>
+                            <small id="vo-payout-currency">Server-masked bank summary</small>
+                        </div>
+                    </div>
+
+                    <div class="os-grid">
+                        <article class="os-card">
+                            <h2>Operating Controls</h2>
+                            <p>Every mutation runs inside least-privilege Firestore rules and server-side Cloud Functions with immutable audit logging.</p>
+                            <dl class="vo-dl">
+                                <div><dt>Account Email</dt><dd id="vo-email">—</dd></div>
+                                <div><dt>Display Name</dt><dd id="vo-name">—</dd></div>
+                                <div><dt>Wallet Isolation</dt><dd>Per-currency ledger accounts</dd></div>
+                                <div><dt>Invoice Settlement</dt><dd>Transactional idempotent key</dd></div>
+                                <div><dt>Archive Policy</dt><dd>Soft-archive (audit preserved)</dd></div>
+                            </dl>
+                        </article>
+                        <article class="os-card">
+                            <h2>Profile &amp; Verification</h2>
+                            <p>Keep your operating contact or agency name up to date. Role elevations and vendor approvals are issued server-side only.</p>
+                            <form class="vo-form" id="vo-profile-form">
+                                <div class="vo-field">
+                                    <label for="vo-profile-name">Contact or Organization Name</label>
+                                    <input id="vo-profile-name" type="text" maxlength="120" required placeholder="Full name or agency name">
+                                </div>
+                                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                                    <button class="os-btn os-btn--primary" type="submit">Save display name</button>
+                                    <span class="vo-status" id="vo-profile-status" role="status"></span>
+                                </div>
+                            </form>
+                        </article>
+                        <article class="os-card os-card--full">
+                            <h2>Verified Operational Programs</h2>
+                            <p>Only live operational programs registered in Teanbris Studio are eligible for partner link generation.</p>
+                            <div class="vo-table-wrap">
+                                <table class="vo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Program</th>
+                                            <th>Project ID</th>
+                                            <th>Modality</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Indian Language Speaker Registration Form</strong></td>
+                                            <td style="font-family:var(--os-mono);font-size:0.78rem;">lBpzydH2qehXGKxg8FlM</td>
+                                            <td>Speech &amp; Audio</td>
+                                            <td><span class="os-chip os-chip--ok">Live</span></td>
+                                            <td><button type="button" class="os-btn" data-quick-link="lBpzydH2qehXGKxg8FlM">Configure link</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Object Image Collection Project</strong></td>
+                                            <td style="font-family:var(--os-mono);font-size:0.78rem;">ljJmwNupnkkwFQw0EmAF</td>
+                                            <td>Computer Vision</td>
+                                            <td><span class="os-chip os-chip--ok">Live</span></td>
+                                            <td><button type="button" class="os-btn" data-quick-link="ljJmwNupnkkwFQw0EmAF">Configure link</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 1b. Vendor Onboarding & MSA -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="apply" hidden>
+                    <div class="os-grid">
+                        <article class="os-card vo-card--full">
+                            <h2>Structured Partner Application &amp; MSA</h2>
+                            <p>Submit your team profile, language coverage, capacity, and Master Service Agreement acknowledgement. Operations reviews applications server-side with audit logging and assigns a verified <code>VEN-TNB-XXXX</code> ID upon approval.</p>
+                            <form class="vo-form" id="vo-apply-form">
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-app-company">Organization or Team Name</label>
+                                        <input id="vo-app-company" type="text" maxlength="140" required placeholder="e.g. Delhi Speech Partners">
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-app-entity">Entity Type</label>
+                                        <select id="vo-app-entity">
+                                            <option value="vendor_team">Vendor / Managed Team</option>
+                                            <option value="company">Registered Company</option>
+                                            <option value="individual">Independent Specialist</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-app-teamsize">Team Size / Headcount</label>
+                                        <input id="vo-app-teamsize" type="number" min="1" max="10000" value="5" required>
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-app-languages">Languages Covered (comma-separated)</label>
+                                        <input id="vo-app-languages" type="text" placeholder="Hindi, Bengali, Tamil, Telugu, English">
+                                    </div>
+                                </div>
+                                <div class="vo-field">
+                                    <label for="vo-app-caps">Capabilities (comma-separated)</label>
+                                    <input id="vo-app-caps" type="text" placeholder="Speech Recording, Transcription, Image Annotation, RLHF QA">
+                                </div>
+                                <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:var(--os-ink-2);cursor:pointer;">
+                                    <input id="vo-app-msa" type="checkbox" required style="width:auto;margin-top:3px;">
+                                    <span>I accept the Teanbris Studio Master Service Agreement (v2026.1), confidentiality obligations, and zero-PII-exposure quality policy.</span>
+                                </label>
+                                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                                    <button class="os-btn os-btn--primary" type="submit">Submit Partner Application</button>
+                                    <span class="vo-status" id="vo-apply-status" role="status"></span>
+                                </div>
+                            </form>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 2. Partner Links -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="links" hidden>
+                    <div class="os-grid">
+                        <article class="os-card os-card--full">
+                            <h2>Partner Intake Link Generator</h2>
+                            <p>Share a project-specific enrollment URL with screened contributors. Live enrollment activates only for accounts verified with <strong>approved</strong> vendor status.</p>
+                            <div class="vo-note" id="vo-link-gate-note" style="margin-bottom:18px;">
+                                Preview mode: sample link format shown below. Sign in with an approved vendor account to generate your active code.
+                            </div>
+                            <div class="vo-form-row" style="margin-bottom:16px;">
+                                <div class="vo-field">
+                                    <label for="vo-project-select">Verified Operational Project</label>
+                                    <select id="vo-project-select">
+                                        <option value="lBpzydH2qehXGKxg8FlM">Indian Language Speaker Registration Form</option>
+                                        <option value="ljJmwNupnkkwFQw0EmAF">Object Image Collection Project</option>
+                                    </select>
+                                </div>
+                                <div class="vo-field">
+                                    <label for="vo-vendor-code-display">Vendor Code</label>
+                                    <input id="vo-vendor-code-display" type="text" readonly value="Pending verification">
+                                </div>
+                            </div>
+                            <div class="vo-link-box">
+                                <code id="vo-generated-link">Partner link activates after vendor approval.</code>
+                                <button class="os-btn os-btn--primary" type="button" id="vo-copy-link-btn" disabled><i data-lucide="copy"></i><span>Copy link</span></button>
+                                <a class="os-btn" id="vo-open-intake-btn" href="/partner-intake?v=VEN-TNB-0001&amp;p=lBpzydH2qehXGKxg8FlM"><i data-lucide="external-link"></i><span>Preview intake</span></a>
+                            </div>
+                            <p class="vo-status" id="vo-link-status" role="status" style="margin-top:10px;"></p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 3. Payout Profile -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="payout" hidden>
+                    <div class="os-grid">
+                        <article class="os-card">
+                            <h2>Bank Payout Profile</h2>
+                            <p>Account numbers and IFSC/SWIFT codes are validated and masked server-side. Test validation live below; signing in saves securely to Firestore.</p>
+                            <form class="vo-form" id="vo-payout-form">
+                                <div class="vo-field">
+                                    <label for="vo-bank-holder">Account Holder Name</label>
+                                    <input id="vo-bank-holder" type="text" maxlength="120" required placeholder="Exact legal name on bank account">
+                                </div>
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-bank-account">Account Number / IBAN</label>
+                                        <input id="vo-bank-account" type="text" maxlength="34" required autocomplete="off" placeholder="Digits or IBAN">
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-bank-code">IFSC / SWIFT / BIC</label>
+                                        <input id="vo-bank-code" type="text" maxlength="20" required placeholder="e.g. HDFC0001234">
+                                    </div>
+                                </div>
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-bank-branch">Branch Name</label>
+                                        <input id="vo-bank-branch" type="text" maxlength="120" placeholder="Optional branch location">
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-bank-currency">Settlement Currency</label>
+                                        <select id="vo-bank-currency">
+                                            <option value="INR">INR — Indian Rupee</option>
+                                            <option value="USD">USD — US Dollar</option>
+                                            <option value="EUR">EUR — Euro</option>
+                                            <option value="GBP">GBP — British Pound</option>
+                                            <option value="SGD">SGD — Singapore Dollar</option>
+                                            <option value="AED">AED — UAE Dirham</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="vo-field">
+                                    <label for="vo-bank-mobile">Contact Phone (Optional)</label>
+                                    <input id="vo-bank-mobile" type="tel" maxlength="24" placeholder="Phone for payout confirmation">
+                                </div>
+                                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                                    <button class="os-btn os-btn--primary" type="submit">Validate &amp; save profile</button>
+                                    <span class="vo-status" id="vo-payout-status" role="status"></span>
+                                </div>
+                            </form>
+                        </article>
+                        <article class="os-card">
+                            <h2>Masked Summary</h2>
+                            <p>For security, full account numbers are never re-displayed after submission. Submit the form again to rotate payout details.</p>
+                            <dl class="vo-dl" id="vo-payout-masked-list">
+                                <div><dt>Account Holder</dt><dd id="vo-masked-holder">Not set</dd></div>
+                                <div><dt>Account Number</dt><dd id="vo-masked-number" style="font-family:var(--os-mono);">Not set</dd></div>
+                                <div><dt>IFSC / SWIFT</dt><dd id="vo-masked-code" style="font-family:var(--os-mono);">Not set</dd></div>
+                                <div><dt>Branch</dt><dd id="vo-masked-branch">Not set</dd></div>
+                                <div><dt>Currency</dt><dd id="vo-masked-currency">—</dd></div>
+                            </dl>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4. Team & Assignments -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="team" hidden>
+                    <div class="os-grid">
+                        <article class="os-card os-card--full">
+                            <h2>Linked Assignments</h2>
+                            <p>Displays your own contributor assignments and, once approved as a vendor, participants enrolled via your partner intake links.</p>
+                            <div class="vo-table-wrap">
+                                <table class="vo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Participant Code</th>
+                                            <th>Project</th>
+                                            <th>Locale</th>
+                                            <th>Status</th>
+                                            <th>Vendor Code</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vo-assignments-body">
+                                        <tr><td colspan="5" class="vo-empty">Sign in to inspect linked contributor assignments.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                        <article class="os-card os-card--full">
+                            <h2>My Verified Report Counts</h2>
+                            <p>Look up your own verified passed/rejected units from uploaded project QA reports. Report rows are filtered server-side so other contributors’ data is never exposed.</p>
+                            <div class="vo-form-row" style="margin-bottom:14px;align-items:end;">
+                                <div class="vo-field">
+                                    <label for="vo-report-project">Project</label>
+                                    <select id="vo-report-project">
+                                        <option value="lBpzydH2qehXGKxg8FlM">Indian Language Speaker Registration Form</option>
+                                        <option value="ljJmwNupnkkwFQw0EmAF">Object Image Collection Project</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <button type="button" class="os-btn os-btn--primary" id="vo-load-report-btn">Fetch my verified counts</button>
+                                </div>
+                            </div>
+                            <p class="vo-status" id="vo-report-status" role="status"></p>
+                            <div class="vo-table-wrap" style="margin-top:10px;">
+                                <table class="vo-table">
+                                    <thead><tr><th>Participant Code</th><th>Passed Units</th><th>Rejected Units</th><th>Notes</th></tr></thead>
+                                    <tbody id="vo-report-body"><tr><td colspan="4" class="vo-empty">Click "Fetch my verified counts" after signing in.</td></tr></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. Invoices & Wallets -->
+                <section class="vo-panel" role="tabpanel" data-vo-panel="invoices" hidden>
+                    <div class="os-grid">
+                        <article class="os-card os-card--full">
+                            <h2>Currency-Separated Wallet Accounts</h2>
+                            <p>Each settlement currency maintains its own isolated balance and append-only ledger so INR, USD, and other currencies are never mixed.</p>
+                            <div class="vo-table-wrap">
+                                <table class="vo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Currency</th>
+                                            <th>Available</th>
+                                            <th>Pending Hold</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vo-wallets-body">
+                                        <tr><td colspan="3" class="vo-empty">Sign in to view live currency-separated wallet accounts.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                        <article class="os-card">
+                            <h2>Submit Invoice</h2>
+                            <p>Submit a batch invoice with an explicit settlement currency. Invoices settle atomically inside a single Firestore transaction with idempotency protection.</p>
+                            <form class="vo-form" id="vo-invoice-form">
+                                <div class="vo-field">
+                                    <label for="vo-inv-project">Verified Program</label>
+                                    <select id="vo-inv-project">
+                                        <option value="lBpzydH2qehXGKxg8FlM">Indian Language Speaker Registration Form</option>
+                                        <option value="ljJmwNupnkkwFQw0EmAF">Object Image Collection Project</option>
+                                    </select>
+                                </div>
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-inv-number">Invoice Reference</label>
+                                        <input id="vo-inv-number" type="text" maxlength="60" placeholder="e.g. TNB-INV-2026-01">
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-inv-currency">Currency</label>
+                                        <select id="vo-inv-currency">
+                                            <option value="INR">INR</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="SGD">SGD</option>
+                                            <option value="AED">AED</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-inv-amount">Claimed Amount</label>
+                                        <input id="vo-inv-amount" type="number" step="0.01" min="0.01" required placeholder="0.00">
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-inv-units">Units Completed</label>
+                                        <input id="vo-inv-units" type="number" step="1" min="0" placeholder="e.g. 50">
+                                    </div>
+                                </div>
+                                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                                    <button class="os-btn os-btn--primary" type="submit">Submit invoice</button>
+                                    <span class="vo-status" id="vo-inv-status" role="status"></span>
+                                </div>
+                            </form>
+                        </article>
+                        <article class="os-card">
+                            <h2>Request Withdrawal</h2>
+                            <p>Withdrawals hold balance atomically from the matching currency wallet only—preventing cross-currency mixing or double spends.</p>
+                            <form class="vo-form" id="vo-withdraw-form">
+                                <div class="vo-form-row">
+                                    <div class="vo-field">
+                                        <label for="vo-wd-currency">Wallet Currency</label>
+                                        <select id="vo-wd-currency">
+                                            <option value="INR">INR</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="SGD">SGD</option>
+                                            <option value="AED">AED</option>
+                                        </select>
+                                    </div>
+                                    <div class="vo-field">
+                                        <label for="vo-wd-amount">Withdrawal Amount</label>
+                                        <input id="vo-wd-amount" type="number" step="0.01" min="0.01" required placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="vo-field">
+                                    <label for="vo-wd-note">Note (Optional)</label>
+                                    <input id="vo-wd-note" type="text" maxlength="200" placeholder="Optional payout reference note">
+                                </div>
+                                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                                    <button class="os-btn os-btn--primary" type="submit">Request withdrawal</button>
+                                    <span class="vo-status" id="vo-wd-status" role="status"></span>
+                                </div>
+                            </form>
+                        </article>
+                        <article class="os-card os-card--full">
+                            <h2>Recent Invoices</h2>
+                            <p>Invoice records are read-only once settled and are never hard-deleted. Adjustments use explicit immutable ledger entries.</p>
+                            <div class="vo-table-wrap">
+                                <table class="vo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reference</th>
+                                            <th>Project</th>
+                                            <th>Claimed</th>
+                                            <th>Approved</th>
+                                            <th>Currency</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vo-invoices-body">
+                                        <tr><td colspan="6" class="vo-empty">Sign in to view your invoice history.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script src="app-os-shell.js?v=1" defer></script>
+    <script src="vendor-ops.js?v=3" defer></script>
+</body>
+</html>

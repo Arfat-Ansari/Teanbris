@@ -4,170 +4,170 @@
 
     <url>
         <loc>https://teanbrisstudio.in/</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/21-hero-executive-data-operations-center.webp</image:loc>
+            <image:title>Teanbris Studio AI Data Operations</image:title>
+            <image:caption>Operations center backing managed AI data collection, annotation, evaluation, and quality workflows by Teanbris Studio.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/about</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/15-founder-systems-architecture-session.webp</image:loc>
+            <image:title>About Teanbris Studio and Founder Arfat Ansari</image:title>
+            <image:caption>Systems leadership and operating governance session at Teanbris Studio, founded by Arfat Ansari in Delhi, India.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/arfat-ansari</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/23-handover-documentation-client-brief.webp</image:loc>
+            <image:title>Arfat Ansari — Founder and Systems Lead of Teanbris Studio</image:title>
+            <image:caption>Program architecture, governance, and documented dataset delivery directed by Arfat Ansari at Teanbris Studio.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/services</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/05-voice-agent-conversational-eval.webp</image:loc>
+            <image:title>AI Data Services and Human Evaluation</image:title>
+            <image:caption>Teanbris Studio end-to-end AI data lifecycle covering speech, vision, text, multimodal annotation, and RLHF evaluation.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/ai-data-services</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.95</priority>
+        <priority>0.9</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/17-hardware-chassis-sensor-array.webp</image:loc>
+            <image:title>AI Data Operations Technical Architecture</image:title>
+            <image:caption>Technical specifications and acceptance architecture for multimodal AI data operations at Teanbris Studio.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/speech-data-collection</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
+        <priority>0.95</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/04-audio-phoneme-waveform-annotation.webp</image:loc>
+            <image:title>Speech Data Collection Services</image:title>
+            <image:caption>Audio waveform inspection, regional and Indic language speaker collection, transcription, and acoustic QA workflows.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/image-video-annotation</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
+        <priority>0.95</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/06-lidar-3d-point-cloud-labeling.webp</image:loc>
+            <image:title>Image and Video Annotation Services</image:title>
+            <image:caption>Computer vision annotation workflows covering classification, bounding boxes, segmentation, and sequence tracking.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/human-evaluation-rlhf</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
+        <priority>0.95</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/09-rlhf-side-by-side-prompt-ranking.webp</image:loc>
+            <image:title>RLHF and Human Evaluation Services</image:title>
+            <image:caption>Rubric-led human evaluation, pairwise preference ranking, critique capture, and adjudication for AI models.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/ai-data-quality-assurance</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
+        <priority>0.95</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/14-batch-qa-audit-inspection.webp</image:loc>
+            <image:title>AI Data Quality Assurance Services</image:title>
+            <image:caption>Automated validation, blind batch inspection, disagreement resolution, and documented acceptance records.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/projects</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/07-retail-shelf-object-detection.webp</image:loc>
+            <image:title>Live Contributor and Partner Projects at Teanbris Studio</image:title>
+            <image:caption>Verified active Indian language speech recording and object image collection programs run by Teanbris Studio.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/process</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.75</priority>
+        <priority>0.8</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/01-computer-vision-workstation.webp</image:loc>
+            <image:title>Project Delivery and Quality Process</image:title>
+            <image:caption>Six-stage delivery path from scope and pilot through validation, human review, adjudication, and handover.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/philosophy</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/13-consensus-review-dispute-adjudication.webp</image:loc>
+            <image:title>Teanbris Studio Operating Standards</image:title>
+            <image:caption>Consensus review, proportional access, and escalation-over-guessing standards for human data programs.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/contact</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
         <image:image>
-            <image:loc>https://teanbrisstudio.in/og-image.png</image:loc>
-            <image:title>Teanbris Studio</image:title>
-            <image:caption>Teanbris Studio data collection and annotation platform by Arfat Ansari</image:caption>
+            <image:loc>https://teanbrisstudio.in/driver-images/web/18-indic-language-handwritten-digitization.webp</image:loc>
+            <image:title>Contact Teanbris Studio</image:title>
+            <image:caption>Scope an AI data collection, annotation, human evaluation, or quality assurance program with Teanbris Studio.</image:caption>
         </image:image>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/privacy</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
 
     <url>
         <loc>https://teanbrisstudio.in/terms</loc>
-        <lastmod>2026-11-10</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>

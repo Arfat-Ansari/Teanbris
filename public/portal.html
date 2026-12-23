@@ -7,196 +7,163 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-5S6PQSMFE0');
     </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Worker & Contributor Portal | Teanbris Studio</title>
+    <title>Contributor &amp; Operations Portal | Teanbris Studio</title>
     <meta name="description" content="Teanbris Studio contributor and worker portal — view projects, track progress, submit work, and manage payouts.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="site-system-2026.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-os.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
     <style>
-        .page-main { min-height: calc(100vh - 80px); background: #08080c; position: relative; z-index: 1; padding-top: 90px; }
-
-        .portal-tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 2rem; overflow-x: auto; scrollbar-width: none; }
-        .portal-tab { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); padding: 0.65rem 1.25rem; border-radius: 10px; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease; }
-        .portal-tab:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; }
-        .portal-tab.active { background: #ffffff; border-color: #ffffff; color: #08090d; box-shadow: 0 4px 15px rgba(255,255,255,0.15); font-weight: 600; }
-
-        .portal-lifecycle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 2rem; padding: 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; list-style: none; }
-        .portal-lifecycle li { position: relative; min-height: 76px; padding: 1rem 1rem 1rem 2.3rem; border-right: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.55); font-size: 0.75rem; line-height: 1.45; }
-        .portal-lifecycle li:last-child { border-right: 0; }
-        .portal-lifecycle li::before { content: ""; position: absolute; top: 1.25rem; left: 1rem; width: 8px; height: 8px; border-radius: 50%; background: #76d9f7; }
-        .portal-lifecycle strong { display: block; margin-bottom: 0.2rem; color: #fff; font-size: 0.82rem; }
-        .portal-safety-note { margin: 0 0 1.25rem; padding: 0.9rem 1rem; border: 1px solid rgba(255,191,120,0.28); border-radius: 10px; background: rgba(255,191,120,0.07); color: #d7c3ac; font-size: 0.8rem; line-height: 1.55; }
-        .portal-safety-note strong { color: #ffbf78; }
-
-        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
-        .stat-card { background: rgba(15,15,22,0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(12px); }
-        .stat-value, .stat-card-val { display: block; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; }
-        .stat-label, .stat-card-lbl { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.05em; }
-
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
-        .portal-project-card { background: rgba(15,15,22,0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.75rem; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms ease; backdrop-filter: blur(12px); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-        .portal-project-card:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
-        .project-card { background: rgba(15,15,22,0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem; }
-        .project-meta { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.7rem; }
-        .project-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #e2e8f0; }
-        .status-chip { font-size: 0.72rem; color: rgba(255,255,255,0.7); }
-        .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; margin-right: 5px; }
-        .project-desc { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.55; }
-        .read-more-link { color: #ffffff; font-size: 0.86rem; cursor: pointer; text-decoration: underline; }
-        .project-langs, .project-pay, .project-status-text { color: rgba(255,255,255,0.6); font-size: 0.86rem; margin-top: 0.55rem; }
-        .section-copy { color: rgba(255,255,255,0.55); }
-
-        .auth-form { background: rgba(15,15,22,0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.5rem); backdrop-filter: blur(14px); max-width: 720px; margin-bottom: 2.5rem; }
-        .auth-form h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: 1.5rem; }
-        .field { margin-bottom: 1.25rem; }
-        .field label { display: block; font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.7); margin-bottom: 0.45rem; }
-        .field input, .field select, .field textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 0.75rem 1rem; color: #fff; font-family: var(--font-sans); font-size: 0.92rem; outline: none; transition: border-color 0.25s ease; }
-        .field input:focus, .field select:focus, .field textarea:focus { border-color: #ffffff; box-shadow: 0 0 0 3px rgba(255,255,255,0.15); }
-        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        @media (max-width: 600px) { .field-grid { grid-template-columns: 1fr; } }
-
         .hidden { display: none !important; }
-        [hidden],
-        .full-screen-modal-overlay[hidden] {
-            display: none !important;
-        }
-        .auth-status { margin-top: 1rem; font-size: 0.88rem; font-weight: 500; }
-        .auth-status.success { color: #34d399; }
-        .auth-status.error { color: #f87171; }
-
-        .full-screen-modal-overlay {
-            position: fixed; inset: 0; z-index: 4000;
-            background: rgba(4, 4, 8, 0.78); backdrop-filter: blur(8px);
-            display: flex; align-items: center; justify-content: center; padding: 1.25rem;
-        }
-        .full-screen-modal-content, .portal-modal-content {
-            width: min(760px, 100%); max-height: min(86vh, 900px); overflow: auto;
-            background: #0f0f16; border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 18px; padding: clamp(1.25rem, 3vw, 2rem);
-            box-shadow: 0 24px 80px rgba(0,0,0,0.55);
-        }
-        .full-screen-modal-content h2, .portal-modal-content h2 {
-            font-family: var(--font-display); color: #fff; margin-top: 0;
-        }
-        .portal-modal-close {
-            float: right; margin: -0.25rem 0 0.75rem 0.75rem;
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-            color: #fff; border-radius: 10px; padding: 0.45rem 0.8rem; cursor: pointer;
-        }
-        .step-track { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 1.25rem; }
-        .step-item {
-            display: flex; align-items: center; gap: 0.45rem;
-            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 999px; padding: 0.4rem 0.75rem; font-size: 0.8rem; color: rgba(255,255,255,0.65);
-        }
-        .step-item.completed { border-color: rgba(52,211,153,0.45); color: #34d399; }
-        .step-item.current { border-color: rgba(255,255,255,0.4); color: #fff; background: rgba(255,255,255,0.1); }
-        .step-num {
-            width: 1.35rem; height: 1.35rem; border-radius: 999px; display: inline-flex;
-            align-items: center; justify-content: center; background: rgba(255,255,255,0.08); font-weight: 700;
-        }
-        .step-label { white-space: nowrap; }
-        .training-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+        [hidden], .full-screen-modal-overlay[hidden] { display: none !important; }
+        .portal-safety-note { margin: 0 0 18px; padding: 12px 14px; border: 1px solid rgba(244,188,109,0.28); border-radius: 10px; background: rgba(244,188,109,0.07); color: #e2c9a6; font-size: 0.82rem; line-height: 1.5; }
+        .portal-safety-note strong { color: #f4bc6d; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 0.8rem; font-weight: 500; color: #c6cbd6; margin-bottom: 6px; }
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
+        .auth-status { margin-top: 10px; font-size: 0.86rem; font-weight: 500; }
+        .auth-status.success { color: #58d69a; }
+        .auth-status.error { color: #f38b8b; }
+        .project-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+        .project-tag { font-family: var(--os-mono); font-size: 0.7rem; color: #5ce1e6; background: rgba(92,225,230,0.09); border: 1px solid rgba(92,225,230,0.28); padding: 2px 8px; border-radius: 5px; }
+        .status-chip { font-size: 0.72rem; color: #c6cbd6; }
+        .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #58d69a; margin-right: 5px; }
+        .project-desc { color: #8b93a5; font-size: 0.88rem; line-height: 1.55; }
+        .read-more-link { color: #5ce1e6; font-size: 0.84rem; cursor: pointer; text-decoration: underline; }
+        .project-langs, .project-pay, .project-status-text { color: #8b93a5; font-size: 0.82rem; margin-top: 8px; }
+        .section-copy { color: #8b93a5; }
+        .profile-completion-banner { display: none; margin-bottom: 20px; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(244,188,109,0.34); background: rgba(244,188,109,0.08); color: #f4d6a8; font-size: 0.85rem; }
+        .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+        .skill-grid label { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.84rem; color: #c6cbd6; margin: 0; }
+        .admin-table-wrap { overflow-x: auto; border: 1px solid var(--os-border); border-radius: 10px; }
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        .admin-table th, .admin-table td { border-bottom: 1px solid var(--os-border); padding: 11px 12px; text-align: left; color: #c6cbd6; }
+        .admin-table th { font-size: 0.72rem; color: #8b93a5; background: #0d1017; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; }
+        .badge-success { background: rgba(88,214,154,0.12); color: #58d69a; }
+        .badge-warning { background: rgba(244,188,109,0.12); color: #f4bc6d; }
+        .badge-danger { background: rgba(243,139,139,0.12); color: #f38b8b; }
+        .badge-neutral { background: rgba(255,255,255,0.08); color: #c6cbd6; }
+        .msg-item { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; background: #121620; border: 1px solid var(--os-border); }
+        .msg-item p { margin: 4px 0 0; color: #c6cbd6; font-size: 0.88rem; }
+        .msg-admin { border-left: 3px solid #5ce1e6; }
+        .msg-user { border-left: 3px solid #58d69a; }
+        .lang-resource-row { display: grid; grid-template-columns: 1fr 100px auto; gap: 8px; margin-bottom: 8px; }
+        .btn-remove-lang { background: transparent; border: 1px solid rgba(243,139,139,0.4); color: #f38b8b; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+        .full-screen-modal-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(0,0,0,0.74); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .full-screen-modal-content, .portal-modal-content { width: min(760px, 100%); max-height: min(88vh, 900px); overflow: auto; background: #0d1017; border: 1px solid var(--os-border-strong); border-radius: 14px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 28px 90px rgba(0,0,0,0.65); }
+        .portal-modal-close { float: right; margin: 0 0 12px 12px; background: var(--os-surface-2); border: 1px solid var(--os-border-strong); color: #f4f5f7; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+        .step-track { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+        .step-item { display: flex; align-items: center; gap: 7px; background: var(--os-surface-2); border: 1px solid var(--os-border); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; color: #8b93a5; }
+        .step-item.completed { border-color: rgba(88,214,154,0.4); color: #58d69a; }
+        .step-item.current { border-color: rgba(92,225,230,0.45); color: #f4f5f7; }
+        .step-num { width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); font-family: var(--os-mono); font-size: 0.7rem; }
+        .training-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
         .training-video iframe { width: 100%; height: 100%; border: 0; }
-        .nda-section { margin-top: 1rem; }
-        .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-        .badge-success { background: rgba(52,211,153,0.16); color: #34d399; }
-        .badge-warning { background: rgba(251,191,36,0.16); color: #fbbf24; }
-        .badge-danger { background: rgba(248,113,113,0.16); color: #f87171; }
-        .badge-neutral { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); }
-        .admin-table-wrap { overflow-x: auto; }
-        .admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        .admin-table th, .admin-table td { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0.7rem 0.55rem; text-align: left; color: rgba(255,255,255,0.8); }
-        .msg-item { padding: 0.75rem 0.9rem; border-radius: 12px; margin-bottom: 0.65rem; background: rgba(255,255,255,0.04); }
-        .msg-item p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.8); }
-        .msg-admin { border-left: 3px solid #ffffff; }
-        .msg-user { border-left: 3px solid #38bdf8; }
-        .lang-resource-row { display: grid; grid-template-columns: 1fr 100px auto; gap: 0.5rem; margin-bottom: 0.5rem; }
-        @media (max-width: 600px) { .lang-resource-row { grid-template-columns: 1fr; } }
-        .btn-remove-lang { background: transparent; border: 1px solid rgba(248,113,113,0.4); color: #f87171; border-radius: 8px; padding: 0.45rem 0.7rem; cursor: pointer; }
-        .profile-completion-banner {
-            display: none; margin-bottom: 1.5rem; padding: 1rem 1.15rem;
-            border-radius: 14px; border: 1px solid rgba(251,191,36,0.35);
-            background: rgba(251,191,36,0.08); color: #fde68a;
-        }
-        .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.55rem; }
-        .skill-grid label { display: flex; align-items: center; gap: 0.45rem; font-weight: 400; font-size: 0.88rem; color: rgba(255,255,255,0.75); margin: 0; }
-        @media (max-width: 768px) {
-            .portal-nav-actions { display: flex !important; margin-left: auto; }
-            .portal-nav-actions [data-user-name], .portal-nav-actions [data-logout-btn] { display: none !important; }
-            .portal-tabs { padding-bottom: 0.75rem; }
-            .portal-tab { padding: 0.55rem 0.9rem; font-size: 0.8rem; }
-            .stat-value, .stat-card-val { font-size: 1.7rem; }
-            .full-screen-modal-content, .portal-modal-content { max-height: 92vh; border-radius: 14px; }
-            .field-grid { grid-template-columns: 1fr; }
-            .portal-lifecycle { grid-template-columns: 1fr 1fr; }
-            .portal-lifecycle li:nth-child(2) { border-right: 0; }
-            .portal-lifecycle li:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.1); }
-        }
-        @media (max-width: 520px) {
-            .portal-lifecycle { grid-template-columns: 1fr; }
-            .portal-lifecycle li { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-            .portal-lifecycle li:last-child { border-bottom: 0; }
-        }
+        .portal-panel h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; color: #f4f5f7; margin: 0 0 14px; }
+        .portal-panel h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; color: #f4f5f7; margin: 0 0 6px; }
     </style>
 </head>
-<body class="ts-page-v2">
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-logo">
-                <img fetchpriority="high" loading="eager" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio" class="logo-img" width="40" height="40">
-                <span class="logo-text">Teanbris Studio</span>
-            </a>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="/ai-data-services" class="nav-link">AI Data Services</a></li>
-                <li><a href="/services" class="nav-link">Services</a></li>
-                <li><a href="https://services.teanbrisstudio.in" class="nav-link" target="_blank" rel="noopener noreferrer">Creative Services</a></li>
-                <li><a href="/portal" class="nav-link active">Worker Portal</a></li>
-                <li><a href="/contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="portal-nav-actions" style="display: flex; align-items: center; gap: 1rem;">
-                <span data-notif-bell-host></span>
-                <span class="portal-user-name" data-user-name style="font-size: 0.88rem; color: #e2e8f0; font-weight: 600;"></span>
-                <button class="btn btn-secondary" data-logout-btn type="button" style="padding: 0.45rem 1rem; font-size: 0.82rem;">Logout</button>
+<body class="os-body ts-page-v2">
+    <div class="os-shell">
+        <aside class="os-sidebar" aria-label="Portal navigation">
+            <div class="os-brand">
+                <a href="/" class="os-brand__link">
+                    <img fetchpriority="high" loading="eager" decoding="async" src="logo-icon-transparent.png" alt="Teanbris Studio" width="28" height="28">
+                    <span class="os-brand__name">Teanbris Studio</span>
+                </a>
+                <span class="os-brand__tag">OS</span>
             </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span>
-            </button>
-        </div>
-    </nav>
 
-    <main class="page-main">
-        <section class="section" style="padding-top: 2rem;">
-            <div class="container">
+            <div class="os-nav-group">
+                <div class="os-nav-group__label">Contributor Workspace</div>
+                <button type="button" class="os-nav-item is-active" data-os-portal-link="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+                <button type="button" class="os-nav-item" data-os-portal-link="projects"><i data-lucide="folder-open"></i><span>Available Projects</span></button>
+                <button type="button" class="os-nav-item" data-os-portal-link="mywork"><i data-lucide="git-branch"></i><span>My Applications &amp; Work</span></button>
+                <button type="button" class="os-nav-item" data-os-portal-link="submit"><i data-lucide="upload-cloud"></i><span>Submit Work</span></button>
+            </div>
+
+            <div class="os-nav-group">
+                <div class="os-nav-group__label">Finance &amp; Ops</div>
+                <button type="button" class="os-nav-item" data-os-portal-link="payments"><i data-lucide="wallet"></i><span>Payments &amp; Docs</span></button>
+                <a href="/vendor-ops" class="os-nav-item"><i data-lucide="building-2"></i><span>Vendor Operations</span></a>
+                <a href="/partner-intake?v=VEN-TNB-0001&amp;p=lBpzydH2qehXGKxg8FlM" class="os-nav-item"><i data-lucide="link-2"></i><span>Partner Intake</span></a>
+            </div>
+
+            <div class="os-nav-group">
+                <div class="os-nav-group__label">Account</div>
+                <button type="button" class="os-nav-item" data-os-portal-link="messages"><i data-lucide="message-square"></i><span>Messages</span></button>
+                <button type="button" class="os-nav-item" data-os-portal-link="profile"><i data-lucide="user-cog"></i><span>Profile &amp; Skills</span></button>
+                <a href="/contact" class="os-nav-item"><i data-lucide="life-buoy"></i><span>Support</span></a>
+            </div>
+
+            <div class="os-sidebar__footer">
+                <div class="os-account-box">
+                    <span class="os-avatar">TS</span>
+                    <div class="os-account-box__meta">
+                        <strong data-user-name>Teanbris Member</strong>
+                        <span>Contributor Portal</span>
+                    </div>
+                </div>
+                <button class="os-btn" data-logout-btn type="button" style="width:100%;"><i data-lucide="log-out"></i><span>Logout</span></button>
+            </div>
+        </aside>
+        <div class="os-sidebar-scrim" id="os-sidebar-scrim"></div>
+
+        <div class="os-main-col">
+            <header class="os-topbar">
+                <div class="os-topbar__left">
+                    <button type="button" class="os-menu-btn" id="os-menu-btn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+                    <div class="os-crumb">
+                        <span>Portal</span>
+                        <span>/</span>
+                        <strong id="portal-topbar-title">Overview</strong>
+                    </div>
+                </div>
+                <div class="os-topbar__right">
+                    <button type="button" class="os-cmd-trigger" id="os-cmd-trigger" aria-label="Open command palette">
+                        <i data-lucide="search"></i>
+                        <span>Jump to...</span>
+                        <span class="os-kbd">Ctrl K</span>
+                    </button>
+                    <span data-notif-bell-host></span>
+                </div>
+            </header>
+
+            <main class="os-content" id="main-content">
                 <div class="profile-completion-banner" id="profile-completion-banner">
-                    Complete your profile (languages &amp; skills) so admins can match you to the right projects.
+                    Complete your profile (languages &amp; skills) so operations can match you to active programs.
                     <a href="#profile" style="color:#fff; text-decoration: underline; margin-left: 0.35rem;">Open profile</a>
                 </div>
 
-                <div class="portal-welcome" style="margin-bottom: 2rem;">
-                    <span style="font-size: 0.78rem; font-family: monospace; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.08em;">Operations &amp; Contributor Command Center</span>
-                    <h1 class="section-title" data-welcome-title style="font-family: var(--font-display); font-size: 2.4rem; margin-top: 0.35rem;">Welcome to Teanbris Portal</h1>
-                    <p style="color: rgba(255,255,255,0.65); font-size: 0.98rem; max-width: 600px;">Manage your active data collection workflows, annotate audio & vision batches, submit work sessions, and track verified payouts.</p>
+                <div class="os-page-head">
+                    <div>
+                        <h1 data-welcome-title>Welcome to Teanbris Portal</h1>
+                        <p>Manage active data collection workflows, review briefs, submit verified batches, and track approved payments.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <a href="/vendor-ops" class="os-btn"><i data-lucide="building-2"></i><span>Vendor Console</span></a>
+                        <a href="/projects" class="os-btn"><i data-lucide="external-link"></i><span>Live Projects</span></a>
+                    </div>
                 </div>
 
                 <ol class="portal-lifecycle" aria-label="Contributor workflow">
-                    <li><strong>Discover</strong>Review verified briefs and eligibility.</li>
-                    <li><strong>Qualify</strong>Complete profile, consent, and project checks.</li>
-                    <li><strong>Deliver</strong>Submit only the authorized batch and evidence.</li>
-                    <li><strong>Resolve</strong>Track review, corrections, approval, and payment.</li>
+                    <li><strong>1. Discover</strong>Review verified briefs and eligibility.</li>
+                    <li><strong>2. Qualify</strong>Complete profile, consent, and checks.</li>
+                    <li><strong>3. Deliver</strong>Submit only authorized batches.</li>
+                    <li><strong>4. Resolve</strong>Track review, approval, and payout.</li>
                 </ol>
 
-                <div class="portal-tabs" data-portal-tabs>
+                <!-- Kept for portal.js tab state binding (hidden via CSS in favor of sidebar) -->
+                <div class="portal-tabs" data-portal-tabs aria-hidden="true">
                     <button class="portal-tab active" data-tab="overview">Overview</button>
                     <button class="portal-tab" data-tab="projects">Available Projects</button>
                     <button class="portal-tab" data-tab="mywork">My Applications &amp; Work</button>
@@ -209,27 +176,27 @@
                 <!-- 1. Overview -->
                 <div class="portal-panel" data-panel="overview">
                     <div class="stat-grid" data-portal-stats>
-                        <p style="color: rgba(255,255,255,0.5);">Loading operational metrics...</p>
+                        <p style="color:#8b93a5;">Loading operational metrics...</p>
                     </div>
-                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.25rem; color: #fff;">Active Project Workflows</h3>
+                    <h3>Active Project Workflows</h3>
                     <div class="card-grid" data-portal-recent>
-                        <p style="color: rgba(255,255,255,0.5);">Loading your enrolled projects...</p>
+                        <p style="color:#8b93a5;">Loading your enrolled projects...</p>
                     </div>
                 </div>
 
                 <!-- 2. Available Projects -->
                 <div class="portal-panel hidden" data-panel="projects">
-                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.25rem; color: #fff;">Open Data Collection &amp; Annotation Programs</h3>
+                    <h3>Open Data Collection &amp; Annotation Programs</h3>
                     <div class="card-grid" data-portal-projects>
-                        <p style="color: rgba(255,255,255,0.5);">Loading open programs...</p>
+                        <p style="color:#8b93a5;">Loading open programs...</p>
                     </div>
                 </div>
 
                 <!-- 3. My Applications & Work -->
                 <div class="portal-panel hidden" data-panel="mywork">
-                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.25rem; color: #fff;">5-Stage Pipeline Progress</h3>
+                    <h3>5-Stage Pipeline Progress</h3>
                     <div data-my-projects>
-                        <p style="color: rgba(255,255,255,0.5);">Loading your work lifecycle...</p>
+                        <p style="color:#8b93a5;">Loading your work lifecycle...</p>
                     </div>
                 </div>
 
@@ -276,36 +243,36 @@
                             <label for="sw-notes">Session Notes &amp; Verification Details</label>
                             <textarea id="sw-notes" rows="3" placeholder="Specify completed batch IDs, tool version, or any anomalies..."></textarea>
                         </div>
-                        <button class="btn btn-primary" type="submit" style="padding: 0.85rem 2rem; font-weight: 600;">Submit for QA Validation</button>
+                        <button class="btn btn-primary" type="submit">Submit for QA Validation</button>
                         <p class="auth-status" data-submitwork-status aria-live="polite"></p>
                     </form>
-                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 1rem; color: #fff;">Previous Work Submissions</h3>
-                    <div data-submitwork-history><p style="color: rgba(255,255,255,0.5);">Loading history...</p></div>
+                    <h3>Previous Work Submissions</h3>
+                    <div data-submitwork-history><p style="color:#8b93a5;">Loading history...</p></div>
                 </div>
 
                 <!-- 5. Payments & Docs -->
                 <div class="portal-panel hidden" data-panel="payments">
-                    <div style="margin-bottom: 2rem;">
-                        <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: #fff;">Invoicing &amp; Payment Records</h2>
-                        <p style="color: rgba(255,255,255,0.65); font-size: 0.95rem;">Track approved milestones, download invoices, and submit disbursement requests.</p>
+                    <div style="margin-bottom:20px;">
+                        <h2>Invoicing &amp; Payment Records</h2>
+                        <p style="color:#8b93a5;font-size:0.89rem;margin:0;">Track approved milestones, download invoices, and submit disbursement requests.</p>
                     </div>
                     <div data-portal-payments>
-                        <p style="color: rgba(255,255,255,0.5);">Loading payment information...</p>
+                        <p style="color:#8b93a5;">Loading payment information...</p>
                     </div>
                 </div>
 
                 <!-- 6. Messages -->
                 <div class="portal-panel hidden" data-panel="messages">
-                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem; color: #fff;">Operations Direct Messages</h3>
-                    <div class="message-thread" data-message-thread style="background: rgba(15,15,22,0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem; min-height: 240px; margin-bottom: 1.5rem;">
-                        <p style="color: rgba(255,255,255,0.5);">Loading communications...</p>
+                    <h3>Operations Direct Messages</h3>
+                    <div class="message-thread" data-message-thread style="background:#0d1017;border:1px solid var(--os-border);border-radius:12px;padding:18px;min-height:220px;margin-bottom:18px;">
+                        <p style="color:#8b93a5;">Loading communications...</p>
                     </div>
-                    <form class="auth-form" data-message-form style="max-width: 100%;">
+                    <form class="auth-form" data-message-form style="max-width:100%;">
                         <div class="field">
                             <label for="msg-input">Send message to Teanbris Operations Team</label>
                             <textarea id="msg-input" data-message-input placeholder="Describe your query or batch issue..." rows="3" required></textarea>
                         </div>
-                        <button class="btn btn-primary" type="submit" style="padding: 0.75rem 1.8rem;">Send Message</button>
+                        <button class="btn btn-primary" type="submit">Send Message</button>
                     </form>
                 </div>
 
@@ -353,22 +320,22 @@
                         </div>
                         <div class="field">
                             <label for="pf-cv">Upload Resume / Operational Credentials</label>
-                            <span id="pf-cv-link" style="display:block; margin-bottom:0.5rem; font-size:0.88rem;"></span>
+                            <span id="pf-cv-link" style="display:block;margin-bottom:8px;font-size:0.86rem;"></span>
                             <input id="pf-cv" type="file" accept=".pdf,.doc,.docx">
                         </div>
 
-                        <div id="lang-resources-section" style="display:none; margin-bottom: 1.25rem; padding: 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
-                            <h4 style="margin-top:0; color:#fff;">Language Resources</h4>
-                            <p style="color: rgba(255,255,255,0.6); font-size: 0.86rem;">List languages your team can staff and approximate headcount.</p>
+                        <div id="lang-resources-section" style="display:none;margin-bottom:18px;padding:16px;border:1px solid var(--os-border);border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#f4f5f7;">Language Resources</h4>
+                            <p style="color:#8b93a5;font-size:0.84rem;margin:0 0 10px;">List languages your team can staff and approximate headcount.</p>
                             <div id="lang-resources-list"></div>
-                            <button type="button" class="btn btn-outline" id="btn-add-lang-resource" style="margin-top:0.5rem;">+ Add Language</button>
+                            <button type="button" class="btn btn-outline" id="btn-add-lang-resource">+ Add Language</button>
                         </div>
 
-                        <button class="btn btn-primary" type="submit" style="padding: 0.85rem 2rem; font-weight: 600;">Save Profile Changes</button>
+                        <button class="btn btn-primary" type="submit">Save Profile Changes</button>
                         <p class="auth-status" data-profile-status aria-live="polite"></p>
                     </form>
 
-                    <form class="auth-form" data-password-form style="max-width: 720px;">
+                    <form class="auth-form" data-password-form style="max-width:780px;">
                         <h3>Change Password</h3>
                         <div class="field">
                             <label for="pf-pass">New Password</label>
@@ -378,9 +345,9 @@
                         <p class="auth-status" data-password-status aria-live="polite"></p>
                     </form>
                 </div>
-            </div>
-        </section>
-    </main>
+            </main>
+        </div>
+    </div>
 
     <!-- Project detail / join modal (required by portal.js) -->
     <div class="full-screen-modal-overlay" data-project-modal hidden>
@@ -390,56 +357,47 @@
         </div>
     </div>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="/" class="footer-logo">
-                        <img decoding="async" src="footer-logo.webp" alt="Teanbris Studio" class="footer-logo-img" width="48" height="48" loading="lazy">
-                    </a>
-                    <p class="tagline">Data Operations. Governance. Delivery.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="f-col">
-                        <h3>Studio</h3>
-                        <a href="/about">About</a>
-                        <a href="/services">Capabilities</a>
-                        <a href="/process">Process</a>
-                        <a href="/philosophy">Philosophy</a>
-                    </div>
-                    <div class="f-col">
-                        <h3>Services</h3>
-                        <a href="/ai-data-services">AI Data Services</a>
-                        <a href="/services#video-editing">Video Communication Support</a>
-                        <a href="/services#software">Software & Data Infrastructure</a>
-                        <a href="/services#strategy">Program Governance</a>
-                    </div>
-                    <div class="f-col">
-                        <h3>Legal</h3>
-                        <a href="/privacy">Privacy Policy</a>
-                        <a href="/terms">Terms of Service</a>
-                    </div>
-                    <div class="f-col">
-                        <h3>Connect</h3>
-                        <a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="mailto:official@teanbrisstudio.in">Email</a>
-                        <a href="/contact">Contact</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Teanbris Studio. All rights reserved.</p>
-                <p class="footer-location">Delhi, India | Serving Globally</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Firebase Modular SDK handles -->
+    <script>
+      (function () {
+        const TITLES = {
+          overview: 'Overview',
+          projects: 'Available Projects',
+          mywork: 'My Applications & Work',
+          submit: 'Submit Work',
+          payments: 'Payments & Docs',
+          messages: 'Messages',
+          profile: 'Profile & Skills'
+        };
+        document.addEventListener('DOMContentLoaded', function () {
+          const links = Array.from(document.querySelectorAll('[data-os-portal-link]'));
+          const titleEl = document.getElementById('portal-topbar-title');
+          function syncActive(tab) {
+            links.forEach(function (el) {
+              el.classList.toggle('is-active', el.getAttribute('data-os-portal-link') === tab);
+            });
+            if (titleEl && TITLES[tab]) titleEl.textContent = TITLES[tab];
+          }
+          links.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const tab = btn.getAttribute('data-os-portal-link');
+              const hiddenTab = document.querySelector('[data-portal-tabs] [data-tab="' + tab + '"]');
+              if (hiddenTab) hiddenTab.click();
+              syncActive(tab);
+              document.body.classList.remove('os-nav-open');
+            });
+          });
+          document.querySelectorAll('[data-portal-tabs] [data-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              syncActive(btn.getAttribute('data-tab'));
+            });
+          });
+        });
+      })();
+    </script>
     <script type="module" src="firebase-config.js"></script>
-    <script src="script.js" defer></script>
+    <script src="app-os-shell.js?v=1" defer></script>
     <script src="auth.js" defer></script>
     <script src="portal-helpers.js?v=20261106" defer></script>
-    <script src="spotlight.js" defer></script>
     <script src="portal.js?v=20261106" defer></script>
 </body>
 </html>

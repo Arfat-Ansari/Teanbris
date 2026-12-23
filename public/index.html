@@ -34,10 +34,13 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=4">
-    <link rel="stylesheet" href="site-system-2026.css?v=6">
+    <link rel="stylesheet" href="site-system-2026.css?v=8">
     <link rel="stylesheet" href="homepage-2026.css?v=13">
+    <link rel="stylesheet" href="teanbris-flagship-dark.css?v=1">
+    <link rel="stylesheet" href="teanbris-flagship-v3.css?v=4">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
     <script src="site-config.js?v=8" defer></script>
     <script src="site-monitor.js" defer></script>
     <script src="ai-watchdog.js" defer></script>
@@ -135,6 +138,40 @@
                         <b aria-hidden="true">Explore ↗</b>
                     </a>
                 </div>
+                <aside class="v3-hero-console" id="v3-hero-console" aria-label="Interactive operations pipeline preview">
+                    <div class="v3-hc__top">
+                        <span class="v3-hc__title"><i data-lucide="layers"></i><span>Live Program Operations</span></span>
+                        <span class="v3-hc__badge">2 active programs</span>
+                    </div>
+                    <div class="v3-hc__programs" role="tablist" aria-label="Verified operational projects">
+                        <button type="button" class="v3-hc-prog" role="tab" aria-selected="true" data-hc-prog="speech">
+                            <span class="v3-hc-prog__meta">
+                                <strong>Indian Language Speaker Registration</strong>
+                                <span>ID: lBpzydH2qehXGKxg8FlM</span>
+                            </span>
+                            <i data-lucide="mic"></i>
+                        </button>
+                        <button type="button" class="v3-hc-prog" role="tab" aria-selected="false" data-hc-prog="vision">
+                            <span class="v3-hc-prog__meta">
+                                <strong>Object Image Collection Project</strong>
+                                <span>ID: ljJmwNupnkkwFQw0EmAF</span>
+                            </span>
+                            <i data-lucide="scan-line"></i>
+                        </button>
+                    </div>
+                    <div class="v3-hc__stages" aria-label="Inspect pipeline stage">
+                        <button type="button" class="v3-hc-stage" aria-pressed="true" data-hc-stage="capture">1. Capture</button>
+                        <button type="button" class="v3-hc-stage" aria-pressed="false" data-hc-stage="review">2. Review</button>
+                        <button type="button" class="v3-hc-stage" aria-pressed="false" data-hc-stage="deliver">3. Deliver</button>
+                    </div>
+                    <div class="v3-hc__detail">
+                        <ul class="v3-hc__checks" id="v3-hc-checks"></ul>
+                    </div>
+                    <div class="v3-hc__foot">
+                        <span id="v3-hc-spec">WAV / FLAC · Speaker manifests</span>
+                        <a href="/vendor-ops" id="v3-hc-link">Open console <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i></a>
+                    </div>
+                </aside>
             </div>
             <div class="ts-shell ts-focus-strip" aria-label="Current operating focus">
                 <span>Current operating focus</span>
@@ -154,65 +191,76 @@
                     <h2>From field brief to final batch.</h2>
                     <span>Collection, annotation, evaluation, and delivery stay connected to the same operating plan.</span>
                 </header>
-                <div class="ts-capabilities">
-                    <article class="ts-capability ts-reveal">
-                        <span class="ts-capability__index">01</span>
-                        <div class="ts-capability__title"><h3>Real world collection</h3><p>Voice, image, text, and multimodal inputs gathered against explicit contributor and capture requirements.</p></div>
-                        <ul><li>Regional language speech</li><li>Smartphone object imagery</li><li>Structured prompts</li></ul>
-                        <a href="/ai-data-services">Explore collection <span aria-hidden="true">↗</span></a>
+                <div class="v3-bento">
+                    <article class="v3-bento-card v3-bento-card--wide ts-reveal">
+                        <div class="v3-bento-card__media">
+                            <picture>
+                                <source media="(max-width: 760px)" srcset="driver-images/web/08-field-imagery-camera-rig-capture-mobile.webp">
+                                <img src="driver-images/web/08-field-imagery-camera-rig-capture.webp" width="1264" height="848" alt="A field camera rig capturing real-world source imagery" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="v3-bento-card__body">
+                            <div class="v3-bento-card__head"><span class="v3-icon-badge"><i data-lucide="camera"></i></span><h3>Real world collection</h3></div>
+                            <p>Voice, image, text, and multimodal inputs gathered against explicit contributor eligibility and capture requirements.</p>
+                            <div class="v3-bento-tags"><span>Regional language speech</span><span>Smartphone object imagery</span><span>Structured prompts</span></div>
+                            <a href="/ai-data-services" class="v3-bento-link">Explore collection <i data-lucide="arrow-up-right"></i></a>
+                        </div>
                     </article>
-                    <article class="ts-capability ts-reveal">
-                        <span class="ts-capability__index">02</span>
-                        <div class="ts-capability__title"><h3>Annotation and evaluation</h3><p>Human judgment applied with clear guidelines, several review passes, and escalation paths for ambiguous cases.</p></div>
-                        <ul><li>Image and text labeling</li><li>Response evaluation</li><li>Consensus review</li></ul>
-                        <a href="/ai-data-services">See evaluation work <span aria-hidden="true">↗</span></a>
+                    <article class="v3-bento-card v3-bento-card--narrow ts-reveal">
+                        <div class="v3-bento-card__media">
+                            <picture>
+                                <source media="(max-width: 760px)" srcset="driver-images/web/13-consensus-review-dispute-adjudication-mobile.webp">
+                                <img src="driver-images/web/13-consensus-review-dispute-adjudication.webp" width="1376" height="768" alt="Two reviewers examining an annotation quality dashboard" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="v3-bento-card__body">
+                            <div class="v3-bento-card__head"><span class="v3-icon-badge"><i data-lucide="check-square"></i></span><h3>Annotation and evaluation</h3></div>
+                            <p>Human judgment applied with clear guidelines, multi-pass review, and escalation paths for ambiguous cases.</p>
+                            <div class="v3-bento-tags"><span>Image &amp; text labeling</span><span>RLHF evaluation</span><span>Consensus review</span></div>
+                            <a href="/human-evaluation-rlhf" class="v3-bento-link">See evaluation work <i data-lucide="arrow-up-right"></i></a>
+                        </div>
                     </article>
-                    <article class="ts-capability ts-reveal">
-                        <span class="ts-capability__index">03</span>
-                        <div class="ts-capability__title"><h3>Workflow infrastructure</h3><p>Practical systems for contributor access, task routing, schema checks, review queues, and batch visibility.</p></div>
-                        <ul><li>Contributor portal</li><li>Validation checks</li><li>Structured exports</li></ul>
-                        <a href="/services#software">View infrastructure <span aria-hidden="true">↗</span></a>
+                    <article class="v3-bento-card v3-bento-card--narrow ts-reveal">
+                        <div class="v3-bento-card__media">
+                            <picture>
+                                <source media="(max-width: 760px)" srcset="driver-images/web/17-hardware-chassis-sensor-array-mobile.webp">
+                                <img src="driver-images/web/17-hardware-chassis-sensor-array.webp" width="1600" height="1067" alt="Sensor and processor infrastructure hardware" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="v3-bento-card__body">
+                            <div class="v3-bento-card__head"><span class="v3-icon-badge"><i data-lucide="workflow"></i></span><h3>Workflow infrastructure</h3></div>
+                            <p>Practical systems for contributor access, partner intake links, schema validation, review queues, and batch visibility.</p>
+                            <div class="v3-bento-tags"><span>Unified portal</span><span>Vendor console</span><span>Structured exports</span></div>
+                            <a href="/vendor-ops" class="v3-bento-link">Open vendor console <i data-lucide="arrow-up-right"></i></a>
+                        </div>
                     </article>
-                    <article class="ts-capability ts-reveal">
-                        <span class="ts-capability__index">04</span>
-                        <div class="ts-capability__title"><h3>Program governance</h3><p>A defined owner, documented acceptance criteria, and a record of what was reviewed before delivery.</p></div>
-                        <ul><li>Scope control</li><li>Exception handling</li><li>Delivery records</li></ul>
-                        <a href="/process">Read our process <span aria-hidden="true">↗</span></a>
+                    <article class="v3-bento-card v3-bento-card--wide ts-reveal">
+                        <div class="v3-bento-card__media">
+                            <picture>
+                                <source media="(max-width: 760px)" srcset="driver-images/web/16-data-provenance-tamper-evident-export-mobile.webp">
+                                <img src="driver-images/web/16-data-provenance-tamper-evident-export.webp" width="1600" height="1067" alt="Controlled data export with provenance records" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="v3-bento-card__body">
+                            <div class="v3-bento-card__head"><span class="v3-icon-badge"><i data-lucide="shield-check"></i></span><h3>Program governance</h3></div>
+                            <p>A named owner, documented acceptance criteria, immutable audit trails, and a clear record of every accepted batch.</p>
+                            <div class="v3-bento-tags"><span>Scope control</span><span>Exception handling</span><span>Delivery records</span></div>
+                            <a href="/process" class="v3-bento-link">Read our process <i data-lucide="arrow-up-right"></i></a>
+                        </div>
                     </article>
                 </div>
-                <div class="ts-evidence-rail ts-reveal" aria-label="A data program from capture hardware to reviewed delivery">
-                    <div class="ts-evidence-rail__intro">
-                        <p>One connected operating line</p>
-                        <h3>Physical signals become reviewable, traceable data.</h3>
-                    </div>
-                    <figure class="ts-evidence-frame ts-evidence-frame--wide">
-                        <picture>
-                            <source media="(max-width: 760px)" srcset="driver-images/web/08-field-imagery-camera-rig-capture-mobile.webp">
-                            <img src="driver-images/web/08-field-imagery-camera-rig-capture.webp" width="1264" height="848" alt="A field camera rig capturing source imagery" loading="lazy" decoding="async">
-                        </picture>
-                        <figcaption><span>01 / Capture</span><strong>Field systems</strong></figcaption>
-                    </figure>
-                    <figure class="ts-evidence-frame">
-                        <picture>
-                            <source media="(max-width: 760px)" srcset="driver-images/web/17-hardware-chassis-sensor-array-mobile.webp">
-                            <img src="driver-images/web/17-hardware-chassis-sensor-array.webp" width="1600" height="1067" alt="Close view of sensor and processor hardware on a circuit board" loading="lazy" decoding="async">
-                        </picture>
-                        <figcaption><span>02 / Signal</span><strong>Sensor hardware</strong></figcaption>
-                    </figure>
-                    <figure class="ts-evidence-frame ts-evidence-frame--tall">
-                        <picture>
-                            <source media="(max-width: 760px)" srcset="driver-images/web/13-consensus-review-dispute-adjudication-mobile.webp">
-                            <img src="driver-images/web/13-consensus-review-dispute-adjudication.webp" width="1376" height="768" alt="Two reviewers examining an annotation quality dashboard together" loading="lazy" decoding="async">
-                        </picture>
-                        <figcaption><span>03 / Review</span><strong>Human verification</strong></figcaption>
-                    </figure>
-                    <figure class="ts-evidence-frame">
-                        <picture>
-                            <source media="(max-width: 760px)" srcset="driver-images/web/16-data-provenance-tamper-evident-export-mobile.webp">
-                            <img src="driver-images/web/16-data-provenance-tamper-evident-export.webp" width="1600" height="1067" alt="A controlled data export with provenance records" loading="lazy" decoding="async">
-                        </picture>
-                        <figcaption><span>04 / Deliver</span><strong>Recorded handover</strong></figcaption>
-                    </figure>
+                <nav class="ts-capability-links ts-reveal" aria-label="Specialized capability guides">
+                    <a href="/speech-data-collection">Speech data collection <span aria-hidden="true">↗</span></a>
+                    <a href="/image-video-annotation">Image &amp; video annotation <span aria-hidden="true">↗</span></a>
+                    <a href="/human-evaluation-rlhf">RLHF &amp; human evaluation <span aria-hidden="true">↗</span></a>
+                    <a href="/ai-data-quality-assurance">AI data quality assurance <span aria-hidden="true">↗</span></a>
+                    <a href="/ai-data-services">Technical architecture <span aria-hidden="true">↗</span></a>
+                </nav>
+                <div class="tf-spec-strip" aria-label="Supported technical delivery formats">
+                    <div><span>Speech &amp; Audio</span><strong>WAV · FLAC · JSONL manifests</strong></div>
+                    <div><span>Computer Vision</span><strong>COCO JSON · YOLO · Masks</strong></div>
+                    <div><span>RLHF &amp; Eval</span><strong>Pairwise · Rubric JSONL</strong></div>
+                    <div><span>Governance</span><strong>DPDP · GDPR · NDA-ready</strong></div>
                 </div>
             </div>
         </section>
@@ -313,67 +361,165 @@
                 <header class="ts-section-head ts-section-head--dark ts-reveal">
                     <p>Different data. One operating discipline.</p>
                     <h2>Built for each modality. Never forced into one task template.</h2>
-                    <span>Scroll through one connected object. Each face represents a different input, while the same review path keeps every decision traceable.</span>
+                    <span>Inspect how Teanbris structures real audio, visual, evaluation, and quality-gate artifacts—switch between workflow view and export schema.</span>
                 </header>
-                <div class="ts-modality-stage">
-                    <div class="ts-data-scene ts-reveal" data-active-face="0" aria-label="Interactive three dimensional data object. Move the cursor, drag, scroll, or use the controls to inspect all four faces.">
-                        <div class="ts-data-scene__halo" aria-hidden="true"></div>
-                        <p class="ts-data-instruction">Move cursor or drag to inspect every face.</p>
-                        <div class="ts-data-readout" aria-live="polite"><span>Active face</span><strong>01 / Voice</strong><small>Source and speaker context</small></div>
-                        <div class="ts-data-prism" aria-hidden="true">
-                            <!-- Internal Hardware Layers revealed during explosion -->
-                            <div class="ts-data-layer ts-data-layer--core ts-data-layer--wafer">
-                                <img src="assets/3d/hardware-core-wafer.webp" alt="Hardware core processor wafer" class="ts-data-layer__asset" width="1024" height="1024" loading="eager">
-                            </div>
-                            <div class="ts-data-layer ts-data-layer--chassis">
-                                <img src="assets/3d/hardware-chassis.webp" alt="Modular hardware chassis frame" class="ts-data-layer__asset" width="1024" height="1024" loading="eager">
-                            </div>
-
-                            <!-- Modality Face Plates separating outward along normal axes -->
-                            <div class="ts-data-face ts-data-face--front ts-data-layer--face" data-modality="voice">
-                                <img src="assets/3d/modality-voice.webp" alt="Voice modality acoustic plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
-                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
-                                <span>01</span>
-                                <small>source</small>
-                                <strong>VOICE</strong>
-                            </div>
-                            <div class="ts-data-face ts-data-face--back ts-data-layer--face" data-modality="review">
-                                <img src="assets/3d/modality-review.webp" alt="Review modality audit plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
-                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
-                                <span>04</span>
-                                <small>approve</small>
-                                <strong>REVIEW</strong>
-                            </div>
-                            <div class="ts-data-face ts-data-face--right ts-data-layer--face" data-modality="vision">
-                                <img src="assets/3d/modality-vision.webp" alt="Vision modality optical plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
-                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
-                                <span>02</span>
-                                <small>capture</small>
-                                <strong>VISION</strong>
-                            </div>
-                            <div class="ts-data-face ts-data-face--left ts-data-layer--face" data-modality="text">
-                                <img src="assets/3d/modality-text.webp" alt="Text modality semantic tokenizer plate" class="ts-data-face__asset" width="800" height="800" loading="eager">
-                                <div class="ts-data-face__sheen" aria-hidden="true"></div>
-                                <span>03</span>
-                                <small>judge</small>
-                                <strong>TEXT</strong>
-                            </div>
-                            <div class="ts-data-face ts-data-face--top"><strong>INPUT</strong></div>
-                            <div class="ts-data-face ts-data-face--bottom"><strong>DELIVER</strong></div>
-                            <div class="ts-data-core" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="tf-bench ts-reveal" id="tf-artifact-bench" data-bench-view="preview" aria-label="Interactive dataset and workflow artifact inspector">
+                    <div class="tf-bench__bar">
+                        <div class="tf-bench__tabs" role="tablist" aria-label="Dataset modalities">
+                            <button type="button" class="tf-bench__tab" role="tab" aria-selected="true" data-bench-tab="speech"><span>01</span>Speech</button>
+                            <button type="button" class="tf-bench__tab" role="tab" aria-selected="false" data-bench-tab="vision"><span>02</span>Vision</button>
+                            <button type="button" class="tf-bench__tab" role="tab" aria-selected="false" data-bench-tab="rlhf"><span>03</span>RLHF</button>
+                            <button type="button" class="tf-bench__tab" role="tab" aria-selected="false" data-bench-tab="qa"><span>04</span>Quality Gate</button>
                         </div>
-                        <div class="ts-data-axis" aria-hidden="true"><span>RAW INPUT</span><i></i><span>APPROVED BATCH</span></div>
-                        <div class="ts-data-controls" aria-label="Choose a data object face">
-                            <button type="button" class="is-active" data-data-face="0" data-angle="0" aria-pressed="true"><span>01</span>Voice</button>
-                            <button type="button" data-data-face="1" data-angle="-90" aria-pressed="false"><span>02</span>Vision</button>
-                            <button type="button" data-data-face="2" data-angle="90" aria-pressed="false"><span>03</span>Text</button>
-                            <button type="button" data-data-face="3" data-angle="180" aria-pressed="false"><span>04</span>Review</button>
+                        <div class="tf-bench__view-toggle" aria-label="Switch between visual preview and schema JSON">
+                            <button type="button" class="tf-bench__view-btn" aria-pressed="true" data-bench-view-btn="preview">Workflow</button>
+                            <button type="button" class="tf-bench__view-btn" aria-pressed="false" data-bench-view-btn="schema">Schema JSON</button>
                         </div>
                     </div>
-                    <div class="ts-modality-list">
-                        <article class="ts-modality-row ts-reveal"><span>01 / Voice</span><h3>Regional speech and conversational audio</h3><p>Speaker fit, recording instructions, pair coordination, and review rules designed around language and environment.</p></article>
-                        <article class="ts-modality-row ts-reveal"><span>02 / Vision</span><h3>Object and scene collection</h3><p>Capture guidance makes angle, lighting, framing, and object variation understandable in the field.</p></article>
-                        <article class="ts-modality-row ts-reveal"><span>03 / Text and evaluation</span><h3>Structured human judgment</h3><p>Clear rubrics, examples, consensus checks, and escalation for responses that do not fit the obvious case.</p></article>
+                    <div class="tf-bench__body">
+                        <div class="tf-bench__stage">
+                            <!-- Panel 01: Speech -->
+                            <div class="tf-bench__panel is-active" role="tabpanel" data-bench-panel="speech">
+                                <div class="tf-timeline" data-view="preview" style="position:relative;">
+                                    <div class="v3-play-cursor" id="v3-play-cursor"></div>
+                                    <div class="tf-timeline__track">
+                                        <span class="tf-timeline__label">Speaker A</span>
+                                        <div class="tf-timeline__lane">
+                                            <button type="button" class="tf-seg tf-seg--a v3-seg-btn is-selected" style="left:2%;width:35%;" data-seg-info="Speaker A (420–3890 ms): Prompt turn · Cleared acoustic check.">Prompt turn · ok</button>
+                                            <button type="button" class="tf-seg tf-seg--a v3-seg-btn" style="left:58%;width:38%;" data-seg-info="Speaker A (5200–8100 ms): Follow-up turn · Accepted.">Follow-up turn</button>
+                                        </div>
+                                    </div>
+                                    <div class="tf-timeline__track">
+                                        <span class="tf-timeline__label">Speaker B</span>
+                                        <div class="tf-timeline__lane">
+                                            <button type="button" class="tf-seg tf-seg--b v3-seg-btn" style="left:33%;width:32%;" data-seg-info="Speaker B (3720–6210 ms): Natural Hinglish reply · Accepted.">Natural reply</button>
+                                            <button type="button" class="tf-seg tf-seg--flag v3-seg-btn" style="left:69%;width:29%;" data-seg-info="Speaker B (6950–8420 ms): Minor overlap flagged → routed to native reviewer.">Overlap · review</button>
+                                        </div>
+                                    </div>
+                                    <div class="tf-timeline__track">
+                                        <span class="tf-timeline__label">Auto Gate</span>
+                                        <div class="tf-timeline__lane">
+                                            <div class="tf-seg tf-seg--b" style="left:2%;width:94%;">Format · Silence · Clipping · Consent passed</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="v3-playhead-bar" data-view="preview">
+                                    <span id="v3-speech-status">Speaker A (420–3890 ms): Prompt turn · Cleared acoustic check.</span>
+                                    <button type="button" class="v3-play-btn" id="v3-play-btn">Play sweep</button>
+                                </div>
+                                <pre class="tf-schema-pane" data-view="schema">{
+  "unit_id": "SP-HINGLISH-0042",
+  "language_pair": ["hi-IN", "en-IN"],
+  "capture_mode": "paired_conversational",
+  "audio_format": "wav_pcm_mono",
+  "consent_verified": true,
+  "turns": [
+    { "speaker": "A", "start_ms": 420, "end_ms": 3890, "qa": "accepted" },
+    { "speaker": "B", "start_ms": 3720, "end_ms": 6210, "qa": "accepted" }
+  ],
+  "exception": { "flag": "minor_overlap", "route": "native_reviewer" }
+}</pre>
+                                <p class="tf-bench__note">Interactive format sample. Click any segment bar or toggle Schema JSON.</p>
+                            </div>
+
+                            <!-- Panel 02: Vision -->
+                            <div class="tf-bench__panel" role="tabpanel" data-bench-panel="vision">
+                                <div class="tf-vision-frame" data-view="preview">
+                                    <img src="driver-images/web/07-retail-shelf-object-detection.webp" width="1200" height="800" alt="Sample retail aisle imagery illustrating structured object annotation boundaries" loading="lazy" decoding="async">
+                                    <button type="button" class="tf-box v3-box-btn is-selected" style="left:14%;top:22%;width:18%;height:42%;" data-box-info="sku_group · occlusion: none · geometry verified against tightness rule."><span>sku_group · tight</span></button>
+                                    <button type="button" class="tf-box tf-box--ok v3-box-btn" style="left:40%;top:18%;width:22%;height:46%;" data-box-info="shelf_row · occlusion: partial · passed second-pass review."><span>shelf_row · reviewed</span></button>
+                                    <button type="button" class="tf-box tf-box--esc v3-box-btn" style="left:69%;top:36%;width:16%;height:34%;" data-box-info="item_cluster · occlusion: heavy · escalated to adjudication queue."><span>occluded · escalate</span></button>
+                                </div>
+                                <div class="v3-playhead-bar" data-view="preview">
+                                    <span id="v3-vision-status">sku_group · occlusion: none · geometry verified against tightness rule.</span>
+                                </div>
+                                <pre class="tf-schema-pane" data-view="schema">{
+  "image_id": "CV-OBJ-0184",
+  "format": "coco_json",
+  "guideline_version": "v1.2",
+  "annotations": [
+    { "class": "sku_group", "occlusion": "none", "qa": "accepted" },
+    { "class": "shelf_row", "occlusion": "partial", "qa": "accepted" },
+    { "class": "item_cluster", "occlusion": "heavy", "route": "adjudication" }
+  ],
+  "ignore_regions": [],
+  "handoff_status": "pending_edge_case_review"
+}</pre>
+                                <p class="tf-bench__note">Click any bounding box to inspect its QA rule. Final classes and geometry match your spec.</p>
+                            </div>
+
+                            <!-- Panel 03: RLHF -->
+                            <div class="tf-bench__panel" role="tabpanel" data-bench-panel="rlhf">
+                                <div class="v3-rlhf-actions" data-view="preview" aria-label="Simulate pairwise evaluation choice">
+                                    <button type="button" class="v3-choice-btn" aria-pressed="false" data-rlhf-choice="response_a">Prefer Response A</button>
+                                    <button type="button" class="v3-choice-btn" aria-pressed="false" data-rlhf-choice="tie">Mark as Tie</button>
+                                    <button type="button" class="v3-choice-btn" aria-pressed="true" data-rlhf-choice="response_b">Prefer Response B</button>
+                                </div>
+                                <div class="tf-rlhf-grid" data-view="preview">
+                                    <article class="tf-rlhf-card" id="v3-rlhf-a">
+                                        <div class="tf-rlhf-head"><span>Response A (blind)</span><span class="tf-rlhf-pill" id="v3-rlhf-pill-a">Unselected</span></div>
+                                        <p>Summarizes the policy clause accurately but omits the cited exception condition and introduces an ungrounded timeframe.</p>
+                                        <div class="tf-rlhf-criteria"><span>Format: Pass</span><span>Grounded: Partial</span><span>Constraint: Missed</span></div>
+                                    </article>
+                                    <article class="tf-rlhf-card tf-rlhf-card--pref" id="v3-rlhf-b">
+                                        <div class="tf-rlhf-head"><span>Response B (blind)</span><span class="tf-rlhf-pill tf-rlhf-pill--mint" id="v3-rlhf-pill-b">Preferred</span></div>
+                                        <p>Preserves the exact exception clause, flags missing source context explicitly, and follows the requested structured output schema.</p>
+                                        <div class="tf-rlhf-criteria"><span>Format: Pass</span><span>Grounded: Pass</span><span>Constraint: Pass</span></div>
+                                    </article>
+                                </div>
+                                <pre class="tf-schema-pane" id="v3-rlhf-schema" data-view="schema">{
+  "task_id": "EV-PAIR-0912",
+  "rubric_version": "eval-rubric-v2",
+  "blind_order_randomized": true,
+  "preference": "response_b",
+  "tie_allowed": true,
+  "criteria": {
+    "groundedness": "pass",
+    "instruction_following": "pass"
+  },
+  "reviewer_note": "Response B preserves the source exception without inventing deadlines."
+}</pre>
+                                <p class="tf-bench__note">Try picking A, Tie, or B then switch to Schema JSON to see the live JSONL record update.</p>
+                            </div>
+
+                            <!-- Panel 04: Quality Gate -->
+                            <div class="tf-bench__panel" role="tabpanel" data-bench-panel="qa">
+                                <div class="tf-gate-list" data-view="preview">
+                                    <button type="button" class="tf-gate-row v3-gate-toggle" aria-pressed="true" data-gate-key="schema_file_validation" data-gate-on="Automated"><span class="tf-gate-num">01</span><div><strong>Schema &amp; File Validation</strong><small>Required fields, null checks, duplicates, format integrity</small></div><span class="tf-gate-state tf-gate-state--ok">Automated</span></button>
+                                    <button type="button" class="tf-gate-row v3-gate-toggle" aria-pressed="true" data-gate-key="coverage_check" data-gate-on="Verified"><span class="tf-gate-num">02</span><div><strong>Coverage Balance Check</strong><small>Language, speaker, class, and scene distribution vs brief</small></div><span class="tf-gate-state tf-gate-state--ok">Verified</span></button>
+                                    <button type="button" class="tf-gate-row v3-gate-toggle" aria-pressed="true" data-gate-key="human_review" data-gate-on="Reviewed"><span class="tf-gate-num">03</span><div><strong>Human Judgment Pass</strong><small>Meaning, boundary fidelity, rubric alignment, listening QA</small></div><span class="tf-gate-state tf-gate-state--ok">Reviewed</span></button>
+                                    <button type="button" class="tf-gate-row v3-gate-toggle" aria-pressed="true" data-gate-key="adjudication_log" data-gate-on="Escalation lane"><span class="tf-gate-num">04</span><div><strong>Edge-Case Adjudication</strong><small>Disagreements resolved against versioned guidance</small></div><span class="tf-gate-state tf-gate-state--esc">Escalation lane</span></button>
+                                </div>
+                                <pre class="tf-schema-pane" id="v3-qa-schema" data-view="schema">{
+  "batch_id": "BATCH-SAMPLE-01",
+  "guideline_version": "v1.4",
+  "gates": {
+    "schema_file_validation": "passed",
+    "coverage_check": "passed",
+    "human_review": "passed",
+    "adjudication_log": "passed"
+  },
+  "release_ready": true,
+  "traceable_to_brief": true
+}</pre>
+                                <p class="tf-bench__note">Click any gate row to toggle readiness and inspect the live release manifest in Schema JSON.</p>
+                            </div>
+                        </div>
+                        <aside class="tf-bench__side">
+                            <div>
+                                <p class="tf-bench__side-kicker" id="tf-side-kicker">01 · Speech and audio</p>
+                                <h3 id="tf-side-title">Turn-level speaker capture, ready for ASR and voice agents.</h3>
+                                <p id="tf-side-desc">Each utterance carries speaker context, acoustic environment notes, consent state, and exception flags for noisy or overlapping segments before final packaging.</p>
+                            </div>
+                            <div>
+                                <dl class="tf-bench__meta" id="tf-side-meta">
+                                    <div><dt>Capture modes</dt><dd>Read · Spontaneous · Paired</dd></div>
+                                    <div><dt>Audio formats</dt><dd>WAV / FLAC + JSONL manifest</dd></div>
+                                    <div><dt>Review path</dt><dd>Auto signal gate + native listening</dd></div>
+                                </dl>
+                                <a class="tf-bench__link" id="tf-side-link" href="/speech-data-collection" style="margin-top:18px;">Explore speech data guide ↗</a>
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </div>
@@ -411,7 +557,7 @@
             <div class="ts-footer__links">
                 <div><h3>Work</h3><a href="/ai-data-services">Capabilities</a><a href="https://services.teanbrisstudio.in">Creative Studio</a><a href="/process">Quality process</a><a href="/projects">Live projects</a></div>
                 <div><h3>Company</h3><a href="/about">About</a><a href="/arfat-ansari">Arfat Ansari</a><a href="/philosophy">Philosophy</a><a href="/contact">Contact</a></div>
-                <div><h3>Partner</h3><a href="/auth">Portal</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
+                <div><h3>Partner</h3><a href="/portal">Contributor portal</a><a href="/vendor-ops">Vendor console</a><a href="/auth?mode=register">Register</a><a href="mailto:official@teanbrisstudio.in">Email</a></div>
                 <div><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.linkedin.com/in/arfat-ansari-1851a0331/" target="_blank" rel="noopener">LinkedIn</a></div>
             </div>
             <div class="ts-footer__bottom"><span>© 2026 Teanbris Studio</span><span>Human work. Clear systems.</span></div>
@@ -421,5 +567,6 @@
     <script src="site-shell-2026.js?v=5" defer></script>
     <script src="home-projects.js?v=20261106" defer></script>
     <script src="homepage-2026.js?v=7" defer></script>
+    <script src="artifact-bench.js?v=2" defer></script>
 </body>
 </html>

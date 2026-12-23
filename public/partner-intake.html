@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S6PQSMFE0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5S6PQSMFE0');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Project Intake | Teanbris Studio</title>
+    <meta name="description" content="Enroll into a verified Teanbris Studio AI data collection program through an approved partner link.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-os.css?v=2">
+    <link rel="stylesheet" href="vendor-ops.css?v=4">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="os-body vo-body">
+    <header class="os-topbar">
+        <div class="os-topbar__left">
+            <a href="/" class="os-brand__link">
+                <img src="logo-icon-transparent.png" alt="Teanbris Studio" width="28" height="28">
+                <span class="os-brand__name">Teanbris Studio</span>
+            </a>
+            <span class="os-brand__tag">Intake</span>
+        </div>
+        <div class="os-topbar__right">
+            <a href="/vendor-ops" class="os-btn"><i data-lucide="building-2"></i><span>Vendor Ops</span></a>
+            <a href="/projects" class="os-btn"><i data-lucide="folder-open"></i><span>Live Projects</span></a>
+        </div>
+    </header>
+
+    <main class="os-content" id="main-content" style="max-width:680px;padding-top:42px;">
+        <section class="os-card" style="padding:30px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px;">
+                <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--os-accent-border);background:var(--os-accent-soft);font-size:0.75rem;color:var(--os-accent);font-weight:500;">1. Verify partner link</div>
+                <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--os-border);background:var(--os-surface-2);font-size:0.75rem;color:var(--os-muted);">2. Sign in securely</div>
+                <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--os-border);background:var(--os-surface-2);font-size:0.75rem;color:var(--os-muted);">3. Assign participant ID</div>
+            </div>
+
+            <h1 id="pi-title" style="margin:0 0 8px;font-size:1.55rem;font-weight:600;letter-spacing:-0.03em;color:var(--os-ink);">Confirm your program enrollment.</h1>
+            <p id="pi-desc" style="margin:0 0 22px;color:var(--os-muted);font-size:0.9rem;line-height:1.6;">Partner links bind your contributor record to an approved Teanbris Studio vendor and generate an atomic participant code for the selected project.</p>
+
+            <dl class="vo-dl" style="margin-bottom:22px;">
+                <div><dt>Partner Code</dt><dd id="pi-vendor-code" style="font-family:var(--os-mono);">—</dd></div>
+                <div><dt>Program</dt><dd id="pi-project-name">—</dd></div>
+                <div><dt>Account</dt><dd id="pi-account-status">Checking session...</dd></div>
+            </dl>
+
+            <div class="vo-note" id="pi-warning" hidden style="margin-bottom:18px;"></div>
+
+            <div id="pi-auth-cta" hidden style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="os-btn os-btn--primary" id="pi-signin-link" href="/auth">Sign in to continue</a>
+                <a class="os-btn" href="/projects">Browse open projects</a>
+            </div>
+
+            <form class="vo-form" id="pi-form" hidden>
+                <div class="vo-field">
+                    <label for="pi-name">Full Name</label>
+                    <input id="pi-name" type="text" maxlength="120" required placeholder="Your full legal name">
+                </div>
+                <div class="vo-field">
+                    <label for="pi-locale">Primary Language / Locale</label>
+                    <input id="pi-locale" type="text" maxlength="30" placeholder="e.g. hi-IN, en-IN, ta-IN">
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    <button class="os-btn os-btn--primary" type="submit" id="pi-submit-btn">Enroll with partner link</button>
+                    <a class="os-btn" href="/portal">Go to portal</a>
+                </div>
+            </form>
+
+            <div id="pi-result" hidden style="margin-top:20px;padding:18px;border-radius:12px;background:#121620;border:1px solid rgba(88,214,154,0.38);">
+                <p style="margin:0 0 6px;font-size:0.74rem;font-weight:600;color:#58d69a;">Enrollment Confirmed</p>
+                <p style="margin:0 0 12px;color:#f4f5f7;">Participant Code: <strong id="pi-participant-code" style="font-family:var(--os-mono);">—</strong></p>
+                <a class="os-btn os-btn--primary" href="/vendor-ops">Open Vendor Operations</a>
+            </div>
+
+            <p class="vo-status" id="pi-status" role="status" style="margin-top:14px;"></p>
+        </section>
+    </main>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script src="app-os-shell.js?v=1" defer></script>
+    <script src="partner-intake.js?v=1" defer></script>
+</body>
+</html>

@@ -1,6 +1,66 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Teanbris Studio + Vendor Operations OS)
+// ===============================================================
+//
+// Existing Collections (preserved):
+// - contact-submissions/{docId}: public website contact form drop-box (admin read/manage)
+// - registrations/{userId}: contributor registration profile (owner/admin, safe role only)
+// - signin-logs/{docId}: auth sign-in audit records (signed-in create, admin read/manage)
+// - live-projects/{docId}: public live project catalog (public read, admin write)
+// - projects/{docId}: public project catalog (public read, admin write)
+// - users/{userId}: user profile (owner/admin, sensitive vendor/admin fields protected)
+// - project-participants/{docId}: public/signed-in project interest applications
+// - participations/{docId}: contributor participation workflow records
+// - work-submissions/{docId}: contributor work submission records
+// - submissions/{docId}: legacy contributor submission records
+// - messages/{userId} & /items/{itemId}: user <-> admin messaging threads
+// - notifications/{docId}: broadcast or targeted user notifications (admin write)
+// - notification-reads/{docId}: per-user notification read receipts
+// - announcements/{docId}: admin announcements
+// - invoices/{docId}: contributor invoices (soft-void only; delete disabled)
+// - payouts/{docId}: legacy payout records (owner read, admin write)
+// - validations/{docId}: validation records (owner/email read, admin write)
+// - system-health-logs/{docId}: bounded client telemetry drop-box (admin read/manage)
+// - ai-health-reports/{docId}: admin-only health reports
+//
+// New Vendor Operations OS Collections (default-deny, no wildcards):
+// - payoutProfiles/{userId}: private bank/tax details separated from /users/{userId}
+//     Keys: accountHolderName, accountNumber, accountLast4, ifscOrSwift,
+//           branchName, payoutMethod, taxId, mobileNumber, currency, updatedAt
+// - assignments/{assignId}: project assignments
+//     Read: participant (userId == uid), approved vendor (vendorUid == uid), admin
+//     Write: admin only (production writes via Admin SDK transactions)
+// - projectReports/{projectId}: global project PII reports (strictly admin only)
+// - walletAccounts/{accountId}: per-currency wallet balances ({uid}_{currency})
+//     Read: owner (userId == uid) or admin; Write: admin only (Admin SDK in prod)
+// - walletLedger/{entryId}: append-only immutable wallet ledger
+//     Read: owner (userId == uid) or admin; Create: admin; Update/Delete: false
+// - payoutRequests/{reqId}: contributor/vendor payout requests
+//     Read: owner (userId == uid) or admin
+//     Create: owner only with status=='pending', positive bounded amount, valid currency
+//     Update: admin only (userId, amount, currency immutable); Delete: false
+// - consents/{consentId}: immutable legal consent records
+//     Read: owner (userId == uid) or admin; Create: owner only; Update/Delete: false
+// - auditLogs/{logId}: append-only immutable audit trail
+//     Read/Create: admin only; Update/Delete: false
+// - system/vendorConfig: signed-in read, admin write
+// - system/invoiceConfig: signed-in read, admin write
+// - system/counters: strictly admin read/write
+// - system/projectCodeConfig: strictly admin read/write
+// - vendorApplications/{uid}: vendor onboarding applications
+//     Read: owner or admin
+//     Create: owner (status=='pending', no review fields) or admin
+//     Update: owner (only while existing & new status=='pending', no review fields) or admin
+//     Delete: admin
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Core Auth & Authorization Helpers
+    // ===============================================================
     function signedIn() {
       return request.auth != null;
     }
@@ -29,6 +89,288 @@ service cloud.firestore {
         ];
     }
 
+    // Approved vendor check: prefers real-time /users/{uid} status when the
+    // profile exists (so suspensions/removals revoke access immediately), and
+    // falls back to the custom claim if no profile doc exists yet.
+    function isApprovedVendor() {
+      return signedIn()
+        && (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('vendorStatus', '') == 'approved'
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('suspended', false) == false)
+          || (!exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && request.auth.token != null
+            && 'vendorStatus' in request.auth.token
+            && request.auth.token.vendorStatus == 'approved')
+        );
+    }
+
+    // ===============================================================
+    // Generic Validation Helpers
+    // ===============================================================
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data)
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNullableString(data, field, maxLen) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidCurrencyCode(code) {
+      return code is string
+        && code.size() >= 3
+        && code.size() <= 6
+        && code.matches('^[A-Z]{3,6}$');
+    }
+
+    function isValidStringList(data, field, maxItems, maxItemLen) {
+      return !(field in data)
+        || (data[field] is list
+          && data[field].size() <= maxItems
+          && (data[field].size() == 0
+            || (data[field][0] is string && data[field][0].size() <= maxItemLen)));
+    }
+
+    // ===============================================================
+    // Domain Validators (called on BOTH create and update)
+    // ===============================================================
+    function sensitiveUserFields() {
+      return [
+        'vendorStatus', 'vendorTier', 'publicId', 'suspended',
+        'vendorUid', 'vendorPublicId', 'isVendorMember', 'msaVerified',
+        'vendorDecisionReason', 'vendorApprovedAt',
+        'isAdmin', 'isSuperAdmin', 'permissions', 'claims'
+      ];
+    }
+
+    function isValidUserProfileData(data) {
+      return isValidOptionalNullableString(data, 'name', 120)
+        && isValidOptionalNullableString(data, 'email', 180)
+        && isValidOptionalNullableString(data, 'phone', 40)
+        && isValidOptionalNullableString(data, 'companyName', 160)
+        && isValidOptionalNullableString(data, 'company', 160)
+        && isValidOptionalNullableString(data, 'bio', 2000)
+        && isValidOptionalNullableString(data, 'experience', 2000)
+        && isValidOptionalNullableString(data, 'cvUrl', 1000)
+        && isValidOptionalNullableString(data, 'cvName', 260)
+        && isValidStringList(data, 'languages', 50, 80)
+        && isValidStringList(data, 'skills', 50, 80);
+    }
+
+    function hasNoSensitiveUserFields() {
+      return !request.resource.data.keys().hasAny(sensitiveUserFields());
+    }
+
+    function sensitiveUserFieldsUnchanged() {
+      return areImmutableFieldsUnchanged(sensitiveUserFields());
+    }
+
+    function isValidOwnerUserWrite(userId) {
+      return isValidUserProfileData(request.resource.data)
+        && (
+          (resource == null
+            && hasNoSensitiveUserFields()
+            && (!('userId' in request.resource.data)
+              || request.resource.data.userId == userId))
+          || (resource != null
+            && sensitiveUserFieldsUnchanged()
+            && (!('userId' in resource.data)
+              || !('userId' in request.resource.data)
+              || request.resource.data.userId == resource.data.userId))
+        );
+    }
+
+    function isValidPayoutProfile(data) {
+      return data.keys().size() > 0
+        && hasOnlyAllowedFields([
+          'accountHolderName', 'accountNumber', 'accountLast4',
+          'ifscOrSwift', 'branchName', 'payoutMethod', 'taxId',
+          'mobileNumber', 'currency', 'updatedAt'
+        ])
+        && (!('accountHolderName' in data)
+          || (data.accountHolderName is string
+            && data.accountHolderName.size() >= 2
+            && data.accountHolderName.size() <= 120))
+        && (!('accountNumber' in data)
+          || (data.accountNumber is string
+            && data.accountNumber.size() >= 6
+            && data.accountNumber.size() <= 34))
+        && (!('accountLast4' in data)
+          || (data.accountLast4 is string
+            && data.accountLast4.size() == 4))
+        && (!('ifscOrSwift' in data)
+          || (data.ifscOrSwift is string
+            && data.ifscOrSwift.size() >= 8
+            && data.ifscOrSwift.size() <= 20))
+        && isValidOptionalString(data, 'branchName', 120)
+        && isValidOptionalString(data, 'payoutMethod', 40)
+        && isValidOptionalString(data, 'taxId', 40)
+        && isValidOptionalString(data, 'mobileNumber', 24)
+        && (!('currency' in data) || isValidCurrencyCode(data.currency))
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidWalletLedgerEntry(data) {
+      return hasOnlyAllowedFields([
+          'id', 'userId', 'currency', 'type', 'amount', 'pendingHold',
+          'reference', 'sourceId', 'createdBy', 'createdAt', 'note', 'balanceAfter'
+        ])
+        && data.userId is string
+        && data.userId.size() > 0
+        && data.userId.size() <= 128
+        && isValidCurrencyCode(data.currency)
+        && data.type is string
+        && data.type.size() > 0
+        && data.type.size() <= 64
+        && data.amount is number
+        && (!('pendingHold' in data) || data.pendingHold is number)
+        && (!('balanceAfter' in data) || data.balanceAfter is number)
+        && isValidOptionalString(data, 'id', 160)
+        && isValidOptionalString(data, 'reference', 200)
+        && isValidOptionalString(data, 'sourceId', 160)
+        && isValidOptionalString(data, 'createdBy', 128)
+        && isValidOptionalString(data, 'note', 500)
+        && (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidPayoutRequestCreate(data) {
+      return hasOnlyAllowedFields([
+          'userId', 'amount', 'currency', 'status', 'payoutMethod',
+          'note', 'notes', 'walletAccountId', 'requestedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId == request.auth.uid
+        && data.status == 'pending'
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 100000000
+        && data.currency is string
+        && data.currency.size() >= 3
+        && data.currency.size() <= 6
+        && data.currency.matches('^[A-Z]{3,6}$')
+        && isValidOptionalString(data, 'payoutMethod', 40)
+        && isValidOptionalString(data, 'note', 500)
+        && isValidOptionalString(data, 'notes', 500)
+        && isValidOptionalString(data, 'walletAccountId', 140)
+        && (!('requestedAt' in data) || data.requestedAt is timestamp)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPayoutRequestUpdate(data) {
+      return areImmutableFieldsUnchanged(['userId', 'amount', 'currency'])
+        && (!('status' in data)
+          || data.status in [
+            'pending', 'approved', 'processing', 'paid', 'rejected', 'cancelled'
+          ])
+        && isValidOptionalString(data, 'adminNote', 600)
+        && isValidOptionalString(data, 'note', 500)
+        && isValidOptionalString(data, 'notes', 500)
+        && isValidOptionalString(data, 'rejectionReason', 500)
+        && isValidOptionalString(data, 'transactionRef', 160)
+        && isValidOptionalString(data, 'utr', 120)
+        && isValidOptionalString(data, 'reviewedBy', 128)
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp)
+        && (!('paidAt' in data) || data.paidAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidConsent(data) {
+      return hasOnlyAllowedFields([
+          'userId', 'consentType', 'type', 'version', 'accepted',
+          'acceptedAt', 'acceptedName', 'documentUrl', 'projectId',
+          'participationId', 'assignmentId', 'ipHash', 'userAgent',
+          'createdAt', 'metadata'
+        ])
+        && data.userId == request.auth.uid
+        && isValidOptionalString(data, 'consentType', 80)
+        && isValidOptionalString(data, 'type', 80)
+        && isValidOptionalString(data, 'version', 40)
+        && (!('accepted' in data) || data.accepted is bool)
+        && (!('acceptedAt' in data)
+          || data.acceptedAt is timestamp
+          || (data.acceptedAt is string && data.acceptedAt.size() <= 40))
+        && isValidOptionalString(data, 'acceptedName', 120)
+        && isValidOptionalString(data, 'documentUrl', 500)
+        && isValidOptionalString(data, 'projectId', 160)
+        && isValidOptionalString(data, 'participationId', 160)
+        && isValidOptionalString(data, 'assignmentId', 160)
+        && isValidOptionalString(data, 'ipHash', 128)
+        && isValidOptionalString(data, 'userAgent', 300)
+        && (!('createdAt' in data)
+          || data.createdAt is timestamp
+          || (data.createdAt is string && data.createdAt.size() <= 40))
+        && (!('metadata' in data)
+          || (data.metadata is map && data.metadata.size() <= 20));
+    }
+
+    function isValidAuditLog(data) {
+      return hasOnlyAllowedFields([
+          'actorUid', 'actorEmail', 'action', 'entityType', 'entityId',
+          'details', 'createdAt', 'timestamp', 'message'
+        ])
+        && data.action is string
+        && data.action.size() > 0
+        && data.action.size() <= 100
+        && isValidOptionalString(data, 'actorUid', 128)
+        && isValidOptionalString(data, 'actorEmail', 180)
+        && isValidOptionalString(data, 'entityType', 80)
+        && isValidOptionalString(data, 'entityId', 160)
+        && isValidOptionalString(data, 'message', 500)
+        && (!('details' in data)
+          || (data.details is map && data.details.size() <= 50))
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('timestamp' in data) || data.timestamp is timestamp);
+    }
+
+    function isValidVendorApplicationOwnerData(data, uid) {
+      return hasOnlyAllowedFields([
+          'userId', 'uid', 'name', 'email', 'phone', 'companyName', 'company',
+          'website', 'portfolioUrl', 'country', 'city', 'languages',
+          'languageResources', 'teamSize', 'experience', 'bio', 'notes',
+          'status', 'submittedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.status == 'pending'
+        && (!('userId' in data) || data.userId == uid)
+        && (!('uid' in data) || data.uid == uid)
+        && isValidOptionalString(data, 'name', 120)
+        && isValidOptionalString(data, 'email', 180)
+        && isValidOptionalString(data, 'phone', 40)
+        && isValidOptionalString(data, 'companyName', 160)
+        && isValidOptionalString(data, 'company', 160)
+        && isValidOptionalString(data, 'website', 300)
+        && isValidOptionalString(data, 'portfolioUrl', 300)
+        && isValidOptionalString(data, 'country', 80)
+        && isValidOptionalString(data, 'city', 80)
+        && isValidStringList(data, 'languages', 50, 80)
+        && (!('languageResources' in data)
+          || (data.languageResources is list && data.languageResources.size() <= 50)
+          || (data.languageResources is map && data.languageResources.size() <= 50))
+        && (!('teamSize' in data)
+          || (data.teamSize is number && data.teamSize >= 0 && data.teamSize <= 1000000)
+          || (data.teamSize is string && data.teamSize.size() <= 40))
+        && isValidOptionalString(data, 'experience', 2000)
+        && isValidOptionalString(data, 'bio', 2000)
+        && isValidOptionalString(data, 'notes', 2000)
+        && (!('submittedAt' in data) || data.submittedAt is timestamp)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Existing Collections (preserved)
+    // ===============================================================
     match /contact-submissions/{docId} {
       allow create: if request.resource.data.keys().hasOnly([
           'name', 'email', 'phone', 'service', 'company', 'message',
@@ -100,7 +442,8 @@ service cloud.firestore {
 
     match /users/{userId} {
       allow create, update: if isAdmin()
-        || (isOwner(userId) && hasSafeContributorRole());
+        || (isOwner(userId) && hasSafeContributorRole()
+          && isValidOwnerUserWrite(userId));
       allow read: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
     }
@@ -216,7 +559,8 @@ service cloud.firestore {
             'submittedAt', 'updatedAt', 'paymentTermsDays',
             'maximumExceptionalDays'
           ]));
-      allow delete: if isAdmin();
+      // Hard delete disabled to preserve immutable accounting trails; use soft-void status.
+      allow delete: if false;
     }
 
     match /payouts/{docId} {
@@ -259,6 +603,108 @@ service cloud.firestore {
 
     match /ai-health-reports/{docId} {
       allow read, create, update, delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Teanbris Vendor Operations OS Collections
+    // ===============================================================
+
+    // Private bank/tax payout profile, strictly separated from /users/{userId}.
+    match /payoutProfiles/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if (isOwner(userId) || isAdmin())
+        && isValidPayoutProfile(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Project assignments: participant reads own, approved vendor reads team
+    // members scoped by vendorUid, admin manages all writes.
+    match /assignments/{assignId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid)
+        || (signedIn() && resource.data.vendorUid == request.auth.uid && isApprovedVendor());
+      allow write: if isAdmin();
+    }
+
+    // Global project reports contain aggregate PII; strictly admin-only.
+    // Vendors and contributors receive only server-filtered rows via API.
+    match /projectReports/{projectId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Per-currency wallet balances ({uid}_{currency}).
+    // Clients can never write; production writes go exclusively through Admin SDK
+    // Cloud Functions inside transactions. isAdmin() allows emulator/admin verification.
+    match /walletAccounts/{accountId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // Append-only immutable wallet ledger.
+    match /walletLedger/{entryId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() && isValidWalletLedgerEntry(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Payout requests: owners create pending requests only; admins process status.
+    match /payoutRequests/{reqId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isValidPayoutRequestCreate(request.resource.data);
+      allow update: if isAdmin() && isValidPayoutRequestUpdate(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Immutable consent records.
+    match /consents/{consentId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isValidConsent(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Append-only immutable audit trail.
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Explicit system config documents (no wildcard match on /system/*).
+    match /system/vendorConfig {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /system/invoiceConfig {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /system/counters {
+      allow read, write: if isAdmin();
+    }
+
+    match /system/projectCodeConfig {
+      allow read, write: if isAdmin();
+    }
+
+    // Vendor onboarding applications: owners may create and edit only while pending.
+    match /vendorApplications/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAdmin()
+        || (isOwner(uid) && isValidVendorApplicationOwnerData(request.resource.data, uid));
+      allow update: if isAdmin()
+        || (isOwner(uid)
+          && resource.data.status == 'pending'
+          && isValidVendorApplicationOwnerData(request.resource.data, uid)
+          && (!('createdAt' in resource.data)
+            || !('createdAt' in request.resource.data)
+            || request.resource.data.createdAt == resource.data.createdAt));
+      allow delete: if isAdmin();
     }
   }
 }
