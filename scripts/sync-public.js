@@ -74,7 +74,9 @@ const filesToSync = [
     'thank-you.html',
     'reset-password.html',
     'sitemap.xml',
-    'interactive-showcase.js'
+    'interactive-showcase.js',
+    '_headers',
+    '_redirects'
 ];
 
 filesToSync.forEach(file => {

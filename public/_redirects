@@ -1,0 +1,16 @@
+# Teanbris Studio — Cloudflare Pages Redirects
+# Cloudflare Pages automatically serves clean URLs (/about -> /about.html)
+# and serves /404.html for missing paths (no catch-all soft-404 rewrite).
+# Legacy aliases below mirror netlify.toml cleanly:
+
+/dashboard /portal 301
+/account /portal 301
+
+/vendor /auth 302
+/vendor-login /auth 302
+/vendor-dashboard /portal 302
+/vendor-projects /account/dashboard/projects 302
+/vendor-my-projects /account/dashboard/my-projects 302
+/vendor-submit-work /account/dashboard/submit-work 302
+/vendor-messages /account/dashboard/messages 302
+/vendor-profile /account/dashboard/profile 302

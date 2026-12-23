@@ -1,0 +1,11 @@
+name = "teanbris-api-proxy"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+FIREBASE_FUNCTIONS_ORIGIN = "https://us-central1-teanbris-studio.cloudfunctions.net"
+
+# Attach to your custom domain once teanbrisstudio.in DNS is on Cloudflare:
+# routes = [
+#   { pattern = "teanbrisstudio.in/api/*", zone_name = "teanbrisstudio.in" }
+# ]
